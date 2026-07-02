@@ -12,6 +12,9 @@ export default function SharinganButton() {
 
     audioRef.current.currentTime = 0;
     audioRef.current.play();
+    setTimeout(() => {
+    window.open("https://github.com/LumiNovryM?tab=repositories", "_blank");
+  }, 2000);
   };
 
   return (
