@@ -47,12 +47,12 @@ export function NavigationBar() {
           <NavigationMenuLink className="text-[12px]" render={<Link href="#home">Home</Link>} />
           <NavigationMenuLink className="text-[12px]" render={<Link href="#about">About</Link>} />
           <NavigationMenuLink className="text-[12px]" render={<Link href="#skills">Skills</Link>} />
-          <NavigationMenuLink className="text-[12px]" render={<Link href="#">Projects</Link>} />
-          <NavigationMenuLink className="text-[12px]" render={<Link href="#">Contact</Link>} />
+          <NavigationMenuLink className="text-[12px]" render={<Link href="#project">Projects</Link>} />
+          <NavigationMenuLink className="text-[12px]" render={<Link href="#contact">Contact</Link>} />
           {/* Sharinggan Icon */}
           <Image
             onClick={handleHover}
-            className="transition-transform duration-500 ease-in-out hover:rotate-360"
+            className="transition-transform duration-500 ease-in-out hover:rotate-360 cursor-pointer"
             src="/assets/Sharinggan-Image.png"
             alt="Sharingan Icon"
             width={35}

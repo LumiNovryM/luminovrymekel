@@ -132,7 +132,7 @@ export function AboutMe() {
             </div>
           </div>
         </div>
-        <Button onClick={downloadCV} className="group max-w-48 mt-6 px-4 py-[1.3rem] border-2 hover:bg-[#0c0a1b] bg-[#05040c] border-[#351d4f] text-[#b48fd5] flex items-center justify-between gap-2">
+        <Button onClick={downloadCV} className="group max-w-48 mt-6 px-4 py-[1.3rem] border-2 hover:bg-[#0c0a1b] bg-[#05040c] border-[#351d4f] text-[#b48fd5] flex items-center justify-between gap-2 cursor-pointer">
           Download CV
           <Image
             src="/assets/Fire-Chakra.png"
