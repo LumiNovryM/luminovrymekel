@@ -1,7 +1,8 @@
 import { NavigationBar } from "@/components/feature/navigation-bar";
 import { Jumbotron } from "@/components/feature/jumbotron";
-import {AboutMe} from "@/components/feature/about-me";
+import { AboutMe } from "@/components/feature/about-me";
 import { Skills } from "@/components/feature/skills";
+import { Footer } from "@/components/feature/footer";
 
 export default function Home() {
   return (
@@ -11,12 +12,16 @@ export default function Home() {
       <NavigationBar />
       {/* Main Content */}
       <main className="flex flex-1 w flex-col items-center justify-between w-full h-full  bg-[#bfbfdf] sm:items-start">
-      {/* Jumbotron Section */}
-      <Jumbotron />
-      {/* About Me Section */}
-      <AboutMe />
-      {/* Skills Section */}
-      <Skills />
+        {/* Jumbotron Section */}
+        <Jumbotron />
+        {/* About Me Section */}
+        <AboutMe />
+        {/* Skills Section */}
+        <Skills />
+        {/* Projects Section */}
+        {/* Contact Section */}
+        {/* Footer Section */}
+        <Footer />
       </main>
     </div>
   );
