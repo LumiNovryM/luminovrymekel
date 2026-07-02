@@ -36,7 +36,7 @@ export function AboutMe() {
         />
       </div>
       <div className="aboutme">
-        <p className="text-[#761dc2] text-[16px] my-4 flex items-center gap-2 font-bold">
+        <p className="text-[#a058e0] text-[16px] my-4 flex items-center gap-2 font-bold">
           {" "}
           <Image
             className="transition-transform duration-500 ease-in-out hover:rotate-360"
@@ -49,7 +49,7 @@ export function AboutMe() {
           ABOUT ME
         </p>
         <p className="text-2xl font-bold">
-          I walk my <span className="text-[#761dc2]">own path.</span>
+          I walk my <span className="text-[#a058e0]">own path.</span>
         </p>
         <p className="my-4 text-[#908ea1]">
           Fullstack Developer with 3+ years of experience building web
@@ -72,7 +72,7 @@ export function AboutMe() {
                 />
               </svg>
               <div className="name font-medium ">
-                <span className="text-[#761dc2]">Name</span>
+                <span className="text-[#a058e0]">Name</span>
                 <br />
                 <span className="">Lumi Novri Meckel</span>
               </div>
@@ -89,7 +89,7 @@ export function AboutMe() {
                 <path d="M13.14 11.949a.25.25 0 0 1-.302 0L6.183 6.83c-.358-.275-.155-.83.303-.83h13.028c.459 0 .661.555.303.83zM22 9.491v9.527c0 .54-.473.982-1.05.982H5.05C4.473 20 4 19.558 4 19.018V9.49c0-.413.515-.638.85-.383l7.982 5.971a.3.3 0 0 0 .336 0l7.981-5.971c.336-.255.851-.03.851.383" />
               </svg>
               <div className="name font-medium">
-                <span className="text-[#761dc2]">Email</span>
+                <span className="text-[#a058e0]">Email</span>
                 <br />
                 <span className="">luminovrymekel@gmail.com</span>
               </div>
@@ -108,7 +108,7 @@ export function AboutMe() {
                 <path d="M256 32C167.67 32 96 96.51 96 176c0 128 160 304 160 304s160-176 160-304c0-79.49-71.67-144-160-144m0 224a64 64 0 1 1 64-64a64.07 64.07 0 0 1-64 64" />
               </svg>
               <div className="name font-medium">
-                <span className="text-[#761dc2]">Location</span>
+                <span className="text-[#a058e0]">Location</span>
                 <br />
                 <span className="">Jakarta, Indonesia</span>
               </div>
@@ -125,7 +125,7 @@ export function AboutMe() {
                 <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2m4 11h-4a1 1 0 0 1-1-1V8a1 1 0 0 1 2 0v3h3a1 1 0 0 1 0 2" />
               </svg>
               <div className="name font-medium">
-                <span className="text-[#761dc2]">Availability</span>
+                <span className="text-[#a058e0]">Availability</span>
                 <br />
                 <span className="">Open to work immediately</span>
               </div>

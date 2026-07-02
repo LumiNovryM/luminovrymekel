@@ -32,7 +32,7 @@ export function Jumbotron() {
         height={45}
         priority
       />
-      <p className="text-[#761dc2] tracking-widest text-xl my-4">
+      <p className="text-[#a058e0] tracking-widest text-xl my-4">
         FULLSTACK DEVELOPER
       </p>
       <p className="text-[1rem] mt-6 text-[#aeacb9]">

@@ -2,10 +2,8 @@
 
 import bg from "../../public/assets/Skills-BG.png";
 import Image from "next/image";
-import  AutoSliderCards  from "../ui/Autoslidercards";
+import AutoSliderCards from "../ui/Autoslidercards";
 export function Skills() {
-
-
   return (
     <div
       id="skills"
@@ -17,18 +15,25 @@ export function Skills() {
         backgroundSize: "cover",
       }}
     >
-      <p className="text-[#761dc2] text-[16px] my-4 flex items-center gap-2 font-bold">
-        {" "}
-        <Image
-          className="transition-transform duration-500 ease-in-out hover:rotate-360"
-          src="/assets/Sharinggan-Image.png"
-          alt="Sharingan Icon"
-          width={28}
-          height={28}
-          priority
-        />
-        SKILLS
-      </p>
+      {/* Heading */}
+      <div className="flex flex-col items-center justify-center">
+        <p className="text-[#a058e0] text-[16px] my-4 flex items-center gap-2 font-bold">
+          {" "}
+          <Image
+            className="transition-transform duration-500 ease-in-out hover:rotate-360"
+            src="/assets/Sharinggan-Image.png"
+            alt="Sharingan Icon"
+            width={28}
+            height={28}
+            priority
+          />
+          SKILLS
+        </p>
+        <p className="text-[#a058e0] text-[16px] my-4 flex items-center gap-2 font-thin">
+          I LIVE FOR REVENGE
+        </p>
+      </div>
+
       {/* Auto Slider Cards */}
       <AutoSliderCards />
     </div>
