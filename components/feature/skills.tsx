@@ -7,7 +7,7 @@ export function Skills() {
   return (
     <div
       id="skills"
-      className="text-white py-24 px-28 w-full h-screen relative flex items-center flex-col -top-20 "
+      className="text-white py-24 px-28 w-full h-screen relative flex items-center flex-col"
       style={{
         backgroundImage: `url(${bg.src})`,
         width: "100%",

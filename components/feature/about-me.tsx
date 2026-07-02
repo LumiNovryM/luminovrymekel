@@ -17,7 +17,7 @@ export function AboutMe() {
   return (
     <div
       id="about"
-      className="text-white py-24 px-64 w-full h-screen relative -top-20 flex items-center justify-center gap-20"
+      className="text-white py-24 px-64 w-full h-screen relative flex items-center justify-center gap-20"
       style={{
         backgroundImage: `url(${bg.src})`,
         width: "100%",
