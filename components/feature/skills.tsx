@@ -36,7 +36,7 @@ export function Skills() {
             priority
           />
         <p className="text-[#a058e0] text-[16px] flex items-center gap-2 font-thin">
-          I LIVE FOR REVENGE
+          Skills Across Frontend, Backend, Infrastructure/DevOps, & AI
         </p>
       </div>
       {/* Auto Slider Cards */}

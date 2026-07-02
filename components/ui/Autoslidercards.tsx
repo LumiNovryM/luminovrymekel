@@ -74,67 +74,68 @@ const BackendCards = [
     id: 1,
     title: "Node.js",
     desc: "Develop scalable server-side applications.",
-    imagePath: "",
+    imagePath: "node",
   },
   {
     id: 2,
-    title: "Express.js",
-    desc: "Build lightweight and fast REST APIs.",
-    imagePath: "",
+    title: "Laravel",
+    desc: "Develop robust backend systems with PHP.",
+    imagePath: "laravel",
   },
   {
     id: 3,
     title: "Python",
     desc: "Building AI, automation, and intelligent systems.",
-    imagePath: "",
+    imagePath: "python",
   },
   {
     id: 4,
     title: "FastAPI",
     desc: "Serving AI models through high-performance APIs.",
-    imagePath: "",
+    imagePath: "fastapi",
   },
   {
     id: 5,
     title: "ASP.NET Core",
     desc: "Develop enterprise-grade backend applications.",
-    imagePath: "",
+    imagePath: "aspnet",
   },
   {
     id: 6,
-    title: "REST API",
-    desc: "Connect applications through standardized endpoints.",
-    imagePath: "",
+    title: "Express.js",
+    desc: "Build lightweight and fast REST APIs.",
+    imagePath: "express",
   },
   {
     id: 7,
     title: "MySQL",
     desc: "Manage structured relational databases efficiently.",
-    imagePath: "",
+    imagePath: "mysql",
   },
   {
     id: 8,
     title: "PostgreSQL",
     desc: "Handle advanced relational database workloads.",
-    imagePath: "",
+    imagePath: "postgresql",
   },
   {
     id: 9,
     title: "MongoDB",
     desc: "Store flexible NoSQL document-based data.",
-    imagePath: "",
+    imagePath: "mongodb",
   },
   {
     id: 10,
     title: "Firebase",
     desc: "Integrate authentication, database, and hosting.",
-    imagePath: "",
+    imagePath: "firebase",
   },
   {
     id: 12,
-    title: "Laravel",
-    desc: "Develop robust backend systems with PHP.",
-    imagePath: "",
+
+    title: "REST API",
+    desc: "Connect applications through standardized endpoints.",
+    imagePath: "restapi",
   },
 ];
 
@@ -144,61 +145,61 @@ const InfraCards = [
     id: 1,
     title: "Docker",
     desc: "Containerizing applications for reliable deployments.",
-    imagePath: "",
+    imagePath: "docker",
   },
   {
     id: 2,
     title: "Git",
     desc: "Track source code changes efficiently.",
-    imagePath: "",
+    imagePath: "git",
   },
   {
     id: 3,
     title: "GitHub",
     desc: "Collaborate and manage software projects.",
-    imagePath: "",
+    imagePath: "github",
   },
   {
     id: 4,
     title: "GitHub Actions",
     desc: "Automate build, testing, and deployment workflows.",
-    imagePath: "",
+    imagePath: "githubactions",
   },
   {
     id: 5,
     title: "Linux",
     desc: "Manage servers and development environments.",
-    imagePath: "",
+    imagePath: "linux",
   },
   {
     id: 6,
     title: "Nginx",
     desc: "Serve applications with high-performance routing.",
-    imagePath: "",
+    imagePath: "nginx",
   },
   {
     id: 7,
     title: "Vercel",
     desc: "Deploy frontend applications with ease.",
-    imagePath: "",
+    imagePath: "vercel",
   },
   {
     id: 8,
     title: "Cloudflare",
     desc: "Improve security, DNS, and application performance.",
-    imagePath: "",
+    imagePath: "cloudflare",
   },
   {
     id: 9,
     title: "Azure",
     desc: "Deploy and manage cloud-based infrastructure.",
-    imagePath: "",
+    imagePath: "azure",
   },
   {
     id: 10,
     title: "Postman",
     desc: "Test and document API endpoints efficiently.",
-    imagePath: "",
+    imagePath: "postman",
   },
 ];
 
@@ -208,50 +209,56 @@ const AICards = [
     id: 1,
     title: "OpenAI API",
     desc: "Integrate powerful GPT models into applications.",
-    imagePath: "",
+    imagePath: "openapi",
   },
   {
     id: 2,
     title: "Gemini API",
     desc: "Build AI features with Google's multimodal models.",
-    imagePath: "",
+    imagePath: "gemini",
   },
   {
     id: 3,
     title: "LangChain",
     desc: "Orchestrate LLM workflows and AI agents.",
-    imagePath: "",
+    imagePath: "langchain",
   },
   {
     id: 4,
     title: "RAG",
     desc: "Enhance AI responses with external knowledge.",
-    imagePath: "",
+    imagePath: "rag",
   },
   {
     id: 5,
     title: "Prompt Engineering",
     desc: "Design prompts for reliable AI outputs.",
-    imagePath: "",
+    imagePath: "promtengineering",
   },
   {
     id: 6,
-    title: "Vector Database",
-    desc: "Store and retrieve semantic embeddings efficiently.",
-    imagePath: "",
+    title: "MCP",
+    desc: "Connect AI models with external tools securely.",
+    imagePath: "mcp",
   },
   {
     id: 7,
-    title: "Embeddings",
-    desc: "Convert text into semantic vector representations.",
-    imagePath: "",
+    title: "AI Agents",
+    desc: "Create autonomous AI agents for tasks.",
+    imagePath: "aiagent",
   },
   {
     id: 8,
-    title: "MCP",
-    desc: "Connect AI models with external tools securely.",
-    imagePath: "",
+    title: "Codex",
+    desc: "Efficient coding and software development.",
+    imagePath: "codex",
   },
+  {
+    id: 9,
+    title: "Claude Code",
+    desc: "Efficient coding, debugging, and codebase navigation.",
+    imagePath: "claude",
+  }
 ];
 
 const CARD_WIDTH = 250;
@@ -264,10 +271,27 @@ export default function AutoSliderCards() {
     VISIBLE_CARDS * CARD_WIDTH + (VISIBLE_CARDS - 1) * CARD_GAP,
   );
 
-  // Duplikat card supaya loop-nya mulus (seamless)
-  const loopedCards = [...FrontendCards, ...FrontendCards];
-  const singleSetWidth = FrontendCards.length * (CARD_WIDTH + CARD_GAP);
-  const duration = singleSetWidth / SPEED;
+  // Frontend Cards
+  const loopedFrontendCards = [...FrontendCards, ...FrontendCards];
+  const singleSetWidthFrontEndCards =
+    FrontendCards.length * (CARD_WIDTH + CARD_GAP);
+  const durationFrontEndCards = singleSetWidthFrontEndCards / SPEED;
+
+  // Backend Cards
+  const loopedBackendCards = [...BackendCards, ...BackendCards];
+  const singleSetWidthBackendCards =
+    BackendCards.length * (CARD_WIDTH + CARD_GAP);
+  const durationBackendCards = singleSetWidthBackendCards / SPEED;
+
+  // Infra Cards
+  const loopedInfraCards = [...InfraCards, ...InfraCards];
+  const singleSetWidthInfraCards = InfraCards.length * (CARD_WIDTH + CARD_GAP);
+  const durationInfraCards = singleSetWidthInfraCards / SPEED;
+
+  // AI Cards
+  const loopedAICards = [...AICards, ...AICards];
+  const singleSetWidthAICards = AICards.length * (CARD_WIDTH + CARD_GAP);
+  const durationAICards = singleSetWidthAICards / SPEED;
 
   return (
     <div
@@ -282,24 +306,24 @@ export default function AutoSliderCards() {
         <motion.div
           className="flex"
           style={{ gap: CARD_GAP, width: "max-content" }}
-          animate={{ x: [0, -singleSetWidth] }}
+          animate={{ x: [0, -singleSetWidthFrontEndCards] }}
           transition={{
             x: {
-              duration: duration,
+              duration: durationFrontEndCards,
               ease: "linear",
               repeat: Infinity,
               repeatType: "loop",
             },
           }}
         >
-          {loopedCards.map((card, i) => (
+          {loopedFrontendCards.map((card, i) => (
             <div
               key={`${card.id}-${i}`}
               className="flex flex-col items-start gap-2 shrink-0 rounded-2xl p-5 bg-[#060219]/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[9.1px] border border-[#060219]/40"
-              style={{ width: CARD_WIDTH, height: 150 }}
+              style={{ width: CARD_WIDTH, height: 180 }}
             >
               <Image
-                className="drop-shadow-[0_0_20px_rgba(94,45,172)] mb-1"
+                className="drop-shadow-[0_0_15px_rgba(94,45,172)] mb-1"
                 src={`/assets/skills-logo/frontend/${card.imagePath}.png`}
                 alt={`${card.title} Logo`}
                 width={30}
@@ -323,25 +347,25 @@ export default function AutoSliderCards() {
         <motion.div
           className="flex"
           style={{ gap: CARD_GAP, width: "max-content" }}
-          animate={{ x: [-singleSetWidth, 0] }}
+          animate={{ x: [-singleSetWidthBackendCards, 0] }}
           transition={{
             x: {
-              duration: duration,
+              duration: durationBackendCards,
               ease: "linear",
               repeat: Infinity,
               repeatType: "loop",
             },
           }}
         >
-          {loopedCards.map((card, i) => (
+          {loopedBackendCards.map((card, i) => (
             <div
               key={`${card.id}-${i}`}
               className="flex flex-col items-start gap-2 shrink-0 rounded-2xl p-5 bg-[#060219]/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[9.1px] border border-[#060219]/40"
-              style={{ width: CARD_WIDTH, height: 150 }}
+              style={{ width: CARD_WIDTH, height: 180 }}
             >
               <Image
-                className="drop-shadow-[0_0_20px_rgba(94,45,172)] mb-1"
-                src={`/assets/skills-logo/frontend/${card.imagePath}.png`}
+                className="drop-shadow-[0_0_15px_rgba(94,45,172)] mb-1"
+                src={`/assets/skills-logo/backend/${card.imagePath}.png`}
                 alt={`${card.title} Logo`}
                 width={30}
                 height={30}
@@ -364,25 +388,25 @@ export default function AutoSliderCards() {
         <motion.div
           className="flex"
           style={{ gap: CARD_GAP, width: "max-content" }}
-          animate={{ x: [0, -singleSetWidth] }}
+          animate={{ x: [0, -singleSetWidthInfraCards] }}
           transition={{
             x: {
-              duration: duration,
+              duration: durationInfraCards,
               ease: "linear",
               repeat: Infinity,
               repeatType: "loop",
             },
           }}
         >
-          {loopedCards.map((card, i) => (
+          {loopedInfraCards.map((card, i) => (
             <div
               key={`${card.id}-${i}`}
               className="flex flex-col items-start gap-2 shrink-0 rounded-2xl p-5 bg-[#060219]/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[9.1px] border border-[#060219]/40"
-              style={{ width: CARD_WIDTH, height: 150 }}
+              style={{ width: CARD_WIDTH, height: 180 }}
             >
               <Image
-                className="drop-shadow-[0_0_20px_rgba(94,45,172)] mb-1"
-                src={`/assets/skills-logo/frontend/${card.imagePath}.png`}
+                className="drop-shadow-[0_0_15px_rgba(94,45,172)] mb-1"
+                src={`/assets/skills-logo/infra/${card.imagePath}.png`}
                 alt={`${card.title} Logo`}
                 width={30}
                 height={30}
@@ -398,6 +422,45 @@ export default function AutoSliderCards() {
       </div>
 
       {/* AI Cards */}
+      <div className="relative overflow-hidden py-6">
+        <div className="pointer-events-none absolute left-0 top-0 h-full w-16 z-10 bg-linear-to-r from-[#060219] to-transparent dark:from-neutral-950" />
+        <div className="rounded-md pointer-events-none absolute right-0 top-0 h-full w-16 z-10 bg-linear-to-l from-[#060219] to-transparent dark:from-neutral-950" />
+
+        <motion.div
+          className="flex"
+          style={{ gap: CARD_GAP, width: "max-content" }}
+          animate={{ x: [-singleSetWidthAICards, 0] }}
+          transition={{
+            x: {
+              duration: durationAICards,
+              ease: "linear",
+              repeat: Infinity,
+              repeatType: "loop",
+            },
+          }}
+        >
+          {loopedAICards.map((card, i) => (
+            <div
+              key={`${card.id}-${i}`}
+              className="flex flex-col items-start gap-2 shrink-0 rounded-2xl p-5 bg-[#060219]/40 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[9.1px] border border-[#060219]/40"
+              style={{ width: CARD_WIDTH, height: 180 }}
+            >
+              <Image
+                className="drop-shadow-[0_0_15px_rgba(94,45,172)] mb-1"
+                src={`/assets/skills-logo/ai/${card.imagePath}.png`}
+                alt={`${card.title} Logo`}
+                width={30}
+                height={30}
+                priority
+              />
+              <h5 className="mb-1 text-[14px] font-semibold text-[#a058e0]">
+                {card.title}
+              </h5>
+              <p className="text-[12px] text-white">{card.desc}</p>
+            </div>
+          ))}
+        </motion.div>
+      </div>
     </div>
   );
 }
