@@ -2,6 +2,7 @@ import { NavigationBar } from "@/components/feature/navigation-bar";
 import { Jumbotron } from "@/components/feature/jumbotron";
 import { AboutMe } from "@/components/feature/about-me";
 import { Skills } from "@/components/feature/skills";
+import { Projects } from "@/components/feature/project";
 import { Footer } from "@/components/feature/footer";
 
 export default function Home() {
@@ -19,6 +20,7 @@ export default function Home() {
         {/* Skills Section */}
         <Skills />
         {/* Projects Section */}
+        <Projects />
         {/* Contact Section */}
         {/* Footer Section */}
         <Footer />

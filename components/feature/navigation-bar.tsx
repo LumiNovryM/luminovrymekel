@@ -47,7 +47,7 @@ export function NavigationBar() {
           <NavigationMenuLink className="text-[12px]" render={<Link href="#home">Home</Link>} />
           <NavigationMenuLink className="text-[12px]" render={<Link href="#about">About</Link>} />
           <NavigationMenuLink className="text-[12px]" render={<Link href="#skills">Skills</Link>} />
-          <NavigationMenuLink className="text-[12px]" render={<Link href="#project">Projects</Link>} />
+          <NavigationMenuLink className="text-[12px]" render={<Link href="#projects">Projects</Link>} />
           <NavigationMenuLink className="text-[12px]" render={<Link href="#contact">Contact</Link>} />
           {/* Sharinggan Icon */}
           <Image
