@@ -1,13 +1,14 @@
-import { NavigationBar } from "@/components/feature/navigation-bar";
-import { Jumbotron } from "@/components/feature/jumbotron";
-import { AboutMe } from "@/components/feature/about-me";
-import { Skills } from "@/components/feature/skills";
-import { Projects } from "@/components/feature/project";
-import { Footer } from "@/components/feature/footer";
+import NavigationBar from "@/components/feature/navigation-bar";
+import Jumbotron from "@/components/feature/jumbotron";
+import AboutMe from "@/components/feature/about-me";
+import Skills from "@/components/feature/skills";
+import Projects from "@/components/feature/project";
+import Footer from "@/components/feature/footer";
 
-export default function Home() {
+
+const Home = () => {
   return (
-    // Body
+     // Body
     <div className="flex flex-col flex-1 items-center justify-center bg-[#05050d] font-inter relative">
       {/* Navigation Bar */}
       <NavigationBar />
@@ -22,9 +23,12 @@ export default function Home() {
         {/* Projects Section */}
         <Projects />
         {/* Contact Section */}
+        {/* Contact Section Coming Soon */}
         {/* Footer Section */}
         <Footer />
       </main>
     </div>
-  );
+  )
 }
+
+export default Home;

@@ -11,7 +11,7 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 
-export function NavigationBar() {
+export default function NavigationBar () {
     const audioRef = useRef<HTMLAudioElement>(null);
 
   const handleHover = () => {

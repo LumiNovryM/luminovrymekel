@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 
-export function Footer() {
+const Footer = () => {
   return (
     <div className="w-full h-20 bg-[#05050d] text-white flex items-center justify-between px-6">
       <p className="font-inter text-[#8c8cad] text-[12px]">
@@ -18,3 +18,5 @@ export function Footer() {
     </div>
   );
 }
+
+export default Footer;

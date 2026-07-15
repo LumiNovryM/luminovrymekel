@@ -22,7 +22,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export function Jumbotron() {
+const Jumbotron = () => {
   return (
     <div
       id="home"
@@ -175,3 +175,5 @@ export function Jumbotron() {
     </div>
   );
 }
+
+export default Jumbotron;

@@ -3,7 +3,7 @@
 import bg from "../../public/assets/Skills-BG.png";
 import Image from "next/image";
 import AutoSliderCards from "../ui/Autoslidercards";
-export function Skills() {
+const Skills = () => {
   return (
     <div
       id="skills"
@@ -44,3 +44,5 @@ export function Skills() {
     </div>
   );
 }
+
+export default Skills;

@@ -4,7 +4,7 @@ import bg from "../../public/assets/Aboutme-BG.png";
 import Image from "next/image";
 import { Button } from "@/components/ui/button";
 
-export function AboutMe() {
+const AboutMe = () => {
   const downloadCV = () => {
     const link = document.createElement("a");
     link.href = "/assets/document/CV_ATS_LumiNovriMeckel.pdf";
@@ -146,3 +146,6 @@ export function AboutMe() {
     </div>
   );
 }
+
+
+export default AboutMe;

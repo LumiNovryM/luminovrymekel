@@ -26,14 +26,14 @@ function getCategoryStyle(category: string) {
   );
 }
 
-export default function ProjectCard({
+const ProjectCard = ({
   image,
   category,
   title,
   description,
   stack,
   href,
-}: ProjectCardProps) {
+}: ProjectCardProps) => {
   const CardWrapper = href ? "a" : "div";
 
   return (
@@ -80,3 +80,5 @@ export default function ProjectCard({
     </CardWrapper>
   );
 }
+
+export default ProjectCard;

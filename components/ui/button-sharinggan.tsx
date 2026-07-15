@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { Button } from "@/components/ui/button";
 import Image from "next/image";
 
-export default function SharinganButton() {
+const SharinganButton = () => {
   const audioRef = useRef<HTMLAudioElement>(null);
 
   const handleHover = () => {
@@ -42,3 +42,5 @@ export default function SharinganButton() {
     </>
   );
 }
+
+export default SharinganButton;

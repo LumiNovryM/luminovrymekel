@@ -62,7 +62,7 @@ const projects = [
   },
 ];
 
-export function Projects() {
+const Projects = () => {
   return (
     <div
       id="projects"
@@ -120,3 +120,5 @@ export function Projects() {
     </div>
   );
 }
+
+export default Projects;

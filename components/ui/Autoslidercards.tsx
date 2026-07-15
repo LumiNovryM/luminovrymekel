@@ -266,7 +266,7 @@ const CARD_GAP = 24;
 const VISIBLE_CARDS = 4;
 const SPEED = 40;
 
-export default function AutoSliderCards() {
+const AutoSliderCards = () => {
   const [containerWidth] = useState(
     VISIBLE_CARDS * CARD_WIDTH + (VISIBLE_CARDS - 1) * CARD_GAP,
   );
@@ -464,3 +464,5 @@ export default function AutoSliderCards() {
     </div>
   );
 }
+
+export default AutoSliderCards
