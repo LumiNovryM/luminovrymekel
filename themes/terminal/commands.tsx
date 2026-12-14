@@ -88,6 +88,7 @@ type Command = {
 const FILES: Record<string, string> = {
   "about.txt": "about",
   "experience.log": "experience",
+  "education.md": "education",
   "skills/": "skills",
   "projects/": "projects",
   "contact.vcf": "contact",
@@ -239,6 +240,7 @@ export const COMMANDS: Record<string, Command> = {
             <Dim>{index + 1}.</Dim>
             <div>
               <Cmd run={`project ${index + 1}`}>{project.title}</Cmd>
+              {project.context && <Dim> · {project.context}</Dim>}
               <p>
                 <Dim>{project.category} · </Dim>
                 {project.description}
@@ -275,15 +277,53 @@ export const COMMANDS: Record<string, Command> = {
           <Rows
             rows={[
               ["type", project.category],
+              ...(project.context ? [["for", project.context] as [ReactNode, ReactNode]] : []),
+              ...(project.period ? [["when", project.period] as [ReactNode, ReactNode]] : []),
               ["about", project.description],
               ["stack", <Blue key="stack">{project.stack.join(", ")}</Blue>],
               ...(project.href ? [["live", <ExtLink key="live" href={project.href}>{project.href}</ExtLink>] as [ReactNode, ReactNode]] : []),
               ...(project.repo ? [["repo", <ExtLink key="repo" href={project.repo}>{project.repo}</ExtLink>] as [ReactNode, ReactNode]] : []),
             ]}
           />
+          {project.highlights && (
+            <ul>
+              {project.highlights.map((highlight) => (
+                <li key={highlight}>
+                  <Dim>- </Dim>
+                  {highlight}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       );
     },
+  },
+
+  education: {
+    description: "School, leadership and certifications",
+    run: ({ data }) => (
+      <div className="grid max-w-[80ch] gap-3">
+        {data.education.map((item) => (
+          <p key={item.school}>
+            <Accent>{item.school}</Accent> · {item.major}
+            <br />
+            <Dim>{[item.period, item.note].filter(Boolean).join(" · ")}</Dim>
+          </p>
+        ))}
+        {data.leadership.map((item) => (
+          <p key={item.role}>
+            <Accent>{item.role}</Accent> · {item.organization} <Dim>({item.period})</Dim>
+            <br />
+            {item.highlights.join(" ")}
+          </p>
+        ))}
+        <p>
+          <Dim>certs: </Dim>
+          {data.certifications.join(", ")}
+        </p>
+      </div>
+    ),
   },
 
   contact: {

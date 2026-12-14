@@ -46,7 +46,7 @@ export type Skill = {
 };
 
 export type SkillCategory = {
-  id: "frontend" | "backend" | "infra" | "ai" | "design";
+  id: "frontend" | "backend" | "database" | "infra" | "ai" | "design";
   label: string;
   skills: Skill[];
 };
@@ -55,11 +55,32 @@ export type Project = {
   slug: string;
   title: string;
   category: "Fullstack" | "Backend" | "Frontend" | "Design" | "AI";
+  /** Untuk siapa / konteks project, mis. "Telkomsel via PT Klik Digital Sinergi" */
+  context?: string;
+  period?: string;
   description: string;
-  image: string;
+  /** Poin detail (opsional), tampil di halaman detail / versi simpel */
+  highlights?: string[];
+  /** Screenshot di /public. Kosong = tema menampilkan sampul buatan sendiri */
+  image?: string;
   stack: string[];
   href?: string;
   repo?: string;
+};
+
+export type Education = {
+  school: string;
+  major: string;
+  period: string;
+  location?: string;
+  note?: string;
+};
+
+export type Leadership = {
+  role: string;
+  organization: string;
+  period: string;
+  highlights: string[];
 };
 
 export type Portfolio = {
@@ -68,6 +89,9 @@ export type Portfolio = {
   experience: Experience[];
   skills: SkillCategory[];
   projects: Project[];
+  education: Education[];
+  leadership: Leadership[];
+  certifications: string[];
   cv: {
     href: string;
     fileName: string;

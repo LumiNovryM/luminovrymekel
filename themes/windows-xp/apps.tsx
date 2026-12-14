@@ -122,6 +122,19 @@ const About = ({ data, open }: AppContext) => {
         <legend>Summary</legend>
         <p style={{ margin: 0, lineHeight: 1.55 }}>{profile.summary}</p>
       </fieldset>
+      <fieldset className={styles.fieldset}>
+        <legend>Education & certifications</legend>
+        {data.education.map((item) => (
+          <p key={item.school} style={{ margin: "0 0 8px" }}>
+            <strong>{item.school}</strong>, {item.major}
+            <br />
+            <span style={{ color: "#6f6f6f" }}>
+              {[item.period, item.note].filter(Boolean).join(" · ")}
+            </span>
+          </p>
+        ))}
+        <p style={{ margin: 0, lineHeight: 1.5, color: "#333" }}>{data.certifications.join(" · ")}</p>
+      </fieldset>
       <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "flex-end", gap: 6 }}>
         <button type="button" className={styles.button} onClick={() => open("experience")}>
           Experience…
@@ -154,6 +167,14 @@ const ExperienceApp = (ctx: AppContext) => (
         </ul>
         {item.stack && <p style={{ margin: "8px 0 0", color: "#215dc6" }}>{item.stack.join(", ")}</p>}
       </article>
+    ))}
+    <h3 className={styles.groupTitle}>Leadership</h3>
+    {ctx.data.leadership.map((item) => (
+      <p key={item.role} style={{ margin: "0 0 10px", lineHeight: 1.5 }}>
+        <strong>{item.role}</strong>, {item.organization} <span style={{ color: "#6f6f6f" }}>({item.period})</span>
+        <br />
+        {item.highlights.join(" ")}
+      </p>
     ))}
   </Explorer>
 );
@@ -217,7 +238,13 @@ const ProjectsApp = (ctx: AppContext) => (
           onPointerUp={(event) => event.pointerType === "touch" && ctx.open("project", project.slug)}
         >
           <span className={styles.thumbFrame}>
-            <Image src={project.image} alt="" fill sizes="200px" style={{ objectFit: "cover" }} />
+            {project.image ? (
+              <Image src={project.image} alt="" fill sizes="200px" style={{ objectFit: "cover" }} />
+            ) : (
+              <span style={{ position: "absolute", inset: "22%", display: "block" }}>
+                <Icon name="projects" />
+              </span>
+            )}
           </span>
           <span>{project.title}</span>
         </button>
@@ -231,12 +258,23 @@ const ProjectApp = ({ data, payload }: AppContext) => {
   if (!project) return <p style={{ padding: 16 }}>File not found.</p>;
   return (
     <div style={{ background: "#fff", minHeight: "100%", padding: 16, display: "grid", gap: 12 }}>
-      <div style={{ position: "relative", aspectRatio: "16 / 9", border: "1px solid #c7c7c7" }}>
-        <Image src={project.image} alt={project.title} fill sizes="600px" style={{ objectFit: "cover" }} />
-      </div>
+      {project.image && (
+        <div style={{ position: "relative", aspectRatio: "16 / 9", border: "1px solid #c7c7c7" }}>
+          <Image src={project.image} alt={project.title} fill sizes="600px" style={{ objectFit: "cover" }} />
+        </div>
+      )}
       <h3 style={{ margin: 0, fontSize: 17 }}>{project.title}</h3>
-      <p style={{ margin: 0, color: "#6f6f6f" }}>{project.category}</p>
+      <p style={{ margin: 0, color: "#6f6f6f" }}>
+        {[project.category, project.context, project.period].filter(Boolean).join(" · ")}
+      </p>
       <p style={{ margin: 0, lineHeight: 1.55 }}>{project.description}</p>
+      {project.highlights && (
+        <ul style={{ margin: 0, paddingLeft: 18, lineHeight: 1.55 }}>
+          {project.highlights.map((highlight) => (
+            <li key={highlight}>{highlight}</li>
+          ))}
+        </ul>
+      )}
       <p style={{ margin: 0, color: "#215dc6" }}>{project.stack.join(" · ")}</p>
       {(project.href || project.repo) && (
         <div style={{ display: "flex", gap: 6 }}>
@@ -373,7 +411,7 @@ const RecycleApp = () => (
 );
 
 export const APPS: Record<AppId, AppDefinition> = {
-  about: { title: () => "System Properties: About Me", icon: "about", size: { w: 460, h: 520 }, render: (ctx) => <About {...ctx} /> },
+  about: { title: () => "System Properties: About Me", icon: "about", size: { w: 480, h: 600 }, render: (ctx) => <About {...ctx} /> },
   experience: {
     title: () => "Experience",
     icon: "experience",

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Sharingan from "@/components/art/sharingan";
 import type { Project } from "@/content/types";
 
 const categoryStyles: Record<string, string> = {
@@ -15,7 +16,7 @@ function getCategoryStyle(category: string) {
 }
 
 const ProjectCard = ({ project }: { project: Project }) => {
-  const { image, category, title, description, stack, href } = project;
+  const { image, category, title, description, stack, href, context, period } = project;
   const CardWrapper = href ? "a" : "div";
 
   return (
@@ -25,13 +26,23 @@ const ProjectCard = ({ project }: { project: Project }) => {
     >
       {/* Preview image */}
       <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl bg-white/5">
-        <Image
-          src={image}
-          alt={title}
-          fill
-          sizes="(min-width: 1024px) 380px, 100vw"
-          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        {image ? (
+          <Image
+            src={image}
+            alt={title}
+            fill
+            sizes="(min-width: 1024px) 380px, 100vw"
+            className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          // Sampul untuk project tanpa screenshot
+          <div className="absolute inset-0 flex items-end overflow-hidden bg-gradient-to-br from-[#1a0d2e] to-[#07051a] p-5">
+            <Sharingan spin="none" className="absolute -right-10 -top-10 h-44 w-44 opacity-25" />
+            <span className="relative text-[40px] font-semibold leading-none tracking-[-0.03em] text-[#c9a8ff]">
+              {title}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Content */}
@@ -44,7 +55,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
           {category}
         </span>
 
-        <h3 className="text-lg font-semibold text-white">{title}</h3>
+        <div>
+          <h3 className="text-lg font-semibold text-white">{title}</h3>
+          {(context || period) && (
+            <p className="mt-1 text-[13px] text-[#908ea1]">
+              {[context, period].filter(Boolean).join(" · ")}
+            </p>
+          )}
+        </div>
 
         <p className="text-sm leading-relaxed text-slate-400">{description}</p>
 

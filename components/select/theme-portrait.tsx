@@ -103,9 +103,9 @@ const TerminalPortrait = () => (
       <text x="44" y="84" fill="#8fd694">~ $ <tspan fill="#cfd6d0">whoami</tspan></text>
       <text x="44" y="104" fill="#cfd6d0">lumi novri meckel</text>
       <text x="44" y="130" fill="#8fd694">~ $ <tspan fill="#cfd6d0">ls projects/</tspan></text>
-      <text x="44" y="150" fill="#7fb7e0">monster-backup  lacima  e-commerce</text>
-      <text x="44" y="176" fill="#8fd694">~ $ <tspan fill="#cfd6d0">cat skills.txt | wc -l</tspan></text>
-      <text x="44" y="196" fill="#cfd6d0">44</text>
+      <text x="44" y="150" fill="#7fb7e0">lacima  monster-backup  starabsen</text>
+      <text x="44" y="176" fill="#8fd694">~ $ <tspan fill="#cfd6d0">cat role.txt</tspan></text>
+      <text x="44" y="196" fill="#cfd6d0">software consultant, .net</text>
       <text x="44" y="222" fill="#8fd694">~ $</text>
     </g>
     <rect x="76" y="211" width="8" height="14" fill="#cfd6d0" className="caret-blink" />

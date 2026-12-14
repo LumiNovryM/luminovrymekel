@@ -1,12 +1,18 @@
 import Image from "next/image";
 import Sharingan from "@/components/art/sharingan";
-import type { Experience as ExperienceItem } from "@/content/types";
+import type { Experience as ExperienceItem, Portfolio } from "@/content/types";
 
 /**
  * Experience: garis waktu vertikal. Tiap titik adalah Sharingan
  * dengan jumlah tomoe bertambah seiring waktu (paling baru = 3 tomoe).
  */
-const Experience = ({ experience }: { experience: ExperienceItem[] }) => {
+type ExperienceProps = {
+  experience: ExperienceItem[];
+  education: Portfolio["education"];
+  certifications: string[];
+};
+
+const Experience = ({ experience, education, certifications }: ExperienceProps) => {
   const total = experience.length;
 
   return (
@@ -25,7 +31,7 @@ const Experience = ({ experience }: { experience: ExperienceItem[] }) => {
             The path <span className="text-[#a058e0]">so far.</span>
           </h2>
           <p className="mt-4 max-w-sm text-[15px] text-[#908ea1]">
-            Every role sharpened a different skill, from enterprise .NET systems to the pixels people actually touch.
+            From database administration and high-availability setups to enterprise .NET systems and the pixels people actually touch.
           </p>
         </header>
 
@@ -69,6 +75,31 @@ const Experience = ({ experience }: { experience: ExperienceItem[] }) => {
             );
           })}
         </ol>
+      </div>
+
+      {/* Pendidikan & sertifikasi */}
+      <div className="mx-auto mt-20 grid max-w-6xl gap-8 border-t border-[#351d4f] pt-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-12">
+        <div>
+          <h3 className="text-[13px] font-semibold text-[#c9a8ff]">Education</h3>
+          {education.map((item) => (
+            <p key={item.school} className="mt-2 text-[15px]">
+              {item.school}, {item.major}
+              <span className="block text-[13px] text-[#908ea1]">
+                {[item.period, item.note].filter(Boolean).join(" · ")}
+              </span>
+            </p>
+          ))}
+        </div>
+        <div>
+          <h3 className="text-[13px] font-semibold text-[#c9a8ff]">Certifications</h3>
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {certifications.map((cert) => (
+              <li key={cert} className="rounded-md border border-white/10 bg-white/5 px-2.5 py-1 text-xs text-slate-300">
+                {cert}
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </section>
   );

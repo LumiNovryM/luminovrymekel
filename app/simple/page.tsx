@@ -12,7 +12,7 @@ export const metadata: Metadata = {
  * Server Component murni: tanpa animasi, tanpa JS tema, ramah print.
  */
 const SimplePage = () => {
-  const { profile, socials, experience, skills, projects, cv } = portfolio;
+  const { profile, socials, experience, skills, projects, education, leadership, certifications, cv } = portfolio;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 print:bg-white">
@@ -104,7 +104,19 @@ const SimplePage = () => {
                 )}{" "}
                 <span className="text-sm font-normal text-neutral-500">· {project.category}</span>
               </h3>
+              {(project.context || project.period) && (
+                <p className="text-sm text-neutral-500">
+                  {[project.context, project.period].filter(Boolean).join(" · ")}
+                </p>
+              )}
               <p className="text-neutral-700">{project.description}</p>
+              {project.highlights && (
+                <ul className="list-disc space-y-1 pl-5 text-neutral-700">
+                  {project.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+              )}
               <p className="text-sm text-neutral-500">{project.stack.join(" · ")}</p>
             </article>
           ))}
@@ -114,6 +126,36 @@ const SimplePage = () => {
           >
             View all projects on GitHub
           </a>
+        </section>
+
+        {/* Education, leadership, certifications */}
+        <section id="education" aria-labelledby="education-title" className="flex flex-col gap-4">
+          <h2 id="education-title" className="border-b border-neutral-200 pb-2 text-xl font-bold">
+            Education & leadership
+          </h2>
+          {education.map((item) => (
+            <div key={item.school}>
+              <h3 className="font-semibold">
+                {item.school} · {item.major}
+              </h3>
+              <p className="text-sm text-neutral-500">
+                {[item.period, item.location, item.note].filter(Boolean).join(" · ")}
+              </p>
+            </div>
+          ))}
+          {leadership.map((item) => (
+            <div key={item.role}>
+              <h3 className="font-semibold">
+                {item.role} · {item.organization}
+              </h3>
+              <p className="text-sm text-neutral-500">{item.period}</p>
+              <p className="text-neutral-700">{item.highlights.join(" ")}</p>
+            </div>
+          ))}
+          <div>
+            <h3 className="font-semibold">Certifications</h3>
+            <p className="text-neutral-700">{certifications.join(", ")}</p>
+          </div>
         </section>
 
         {/* Contact */}
