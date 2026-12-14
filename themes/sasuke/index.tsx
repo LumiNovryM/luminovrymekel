@@ -25,7 +25,7 @@ const SasukeTheme = ({ data }: ThemeProps) => {
       <main className="-mt-20 flex w-full flex-1 flex-col">
         <Jumbotron profile={data.profile} socials={data.socials} allProjectsHref={data.allProjectsHref} />
         <AboutMe profile={data.profile} cv={data.cv} />
-        <Services services={data.services} availability={data.profile.availability} />
+        <Services services={data.services} availability={data.profile.availability} freelance={data.freelance} />
         <Experience experience={data.experience} education={data.education} certifications={data.certifications} />
         <Skills categories={data.skills} />
         <Projects projects={data.projects} allProjectsHref={data.allProjectsHref} />

@@ -69,10 +69,36 @@ export type Project = {
 };
 
 export type Service = {
-  id: "web" | "backend" | "design" | "database";
+  id: "web" | "scraping" | "data" | "gis" | "ai" | "design" | "assignments" | "database";
   title: string;
   description: string;
   tools: string[];
+};
+
+/** Satu job freelance yang sudah selesai. Tanpa nama klien. */
+export type FreelanceJob = {
+  /** Nomor urut job, mis. "#006" */
+  code: string;
+  title: string;
+  /** Jenis pekerjaan, cocok dengan judul salah satu service */
+  field: string;
+  summary: string;
+  /** Hasil yang diserahkan ke klien */
+  deliverables: string;
+  tools: string[];
+};
+
+export type FreelanceStep = {
+  title: string;
+  detail: string;
+};
+
+export type Freelance = {
+  intro: string;
+  /** Bahasa yang dipakai dengan klien */
+  languages: string;
+  process: FreelanceStep[];
+  jobs: FreelanceJob[];
 };
 
 export type Education = {
@@ -95,6 +121,8 @@ export type Portfolio = {
   socials: SocialLink[];
   /** Jasa freelance yang ditawarkan */
   services: Service[];
+  /** Detail freelance: cara kerja + job yang sudah selesai */
+  freelance: Freelance;
   experience: Experience[];
   skills: SkillCategory[];
   projects: Project[];

@@ -182,6 +182,35 @@ const ServicesApp = (ctx: AppContext) => (
         <p style={{ margin: 0, color: "#215dc6" }}>{service.tools.join(", ")}</p>
       </section>
     ))}
+
+    <section style={{ marginBottom: 18 }}>
+      <h3 className={styles.groupTitle}>How it works</h3>
+      <p style={{ margin: "0 0 8px", lineHeight: 1.55 }}>{ctx.data.freelance.intro}</p>
+      <ol style={{ margin: 0, paddingLeft: 18, lineHeight: 1.55 }}>
+        {ctx.data.freelance.process.map((step) => (
+          <li key={step.title}>
+            <b>{step.title}.</b> {step.detail}
+          </li>
+        ))}
+      </ol>
+      <p style={{ margin: "6px 0 0", color: "#6f6f6f" }}>{ctx.data.freelance.languages}</p>
+    </section>
+
+    <section style={{ marginBottom: 18 }}>
+      <h3 className={styles.groupTitle}>Recent jobs (client names kept private)</h3>
+      {ctx.data.freelance.jobs.map((job) => (
+        <div key={job.code} style={{ marginBottom: 10 }}>
+          <p style={{ margin: 0, fontWeight: 700 }}>
+            {job.code} {job.title}
+          </p>
+          <p style={{ margin: "1px 0", color: "#6f6f6f" }}>{job.field}</p>
+          <p style={{ margin: 0, lineHeight: 1.5 }}>
+            {job.summary} <span style={{ color: "#215dc6" }}>{job.tools.join(", ")}</span>
+          </p>
+        </div>
+      ))}
+    </section>
+
     <button type="button" className={styles.button} onClick={() => ctx.open("contact")}>
       Start a project…
     </button>

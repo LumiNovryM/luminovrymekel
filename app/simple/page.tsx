@@ -12,7 +12,7 @@ export const metadata: Metadata = {
  * Server Component murni: tanpa animasi, tanpa JS tema, ramah print.
  */
 const SimplePage = () => {
-  const { profile, socials, services, experience, skills, projects, education, leadership, certifications, cv } = portfolio;
+  const { profile, socials, services, freelance, experience, skills, projects, education, leadership, certifications, cv } = portfolio;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 print:bg-white">
@@ -63,6 +63,41 @@ const SimplePage = () => {
           >
             Start a project
           </a>
+        </section>
+
+        {/* Freelance */}
+        <section id="freelance" aria-labelledby="freelance-title" className="flex flex-col gap-4">
+          <h2 id="freelance-title" className="border-b border-neutral-200 pb-2 text-xl font-bold">
+            Freelance
+          </h2>
+          <p className="leading-relaxed text-neutral-700">{freelance.intro}</p>
+          <ol className="grid gap-1 text-sm text-neutral-700 sm:grid-cols-2">
+            {freelance.process.map((step, index) => (
+              <li key={step.title}>
+                <span className="font-semibold">
+                  {index + 1}. {step.title}.
+                </span>{" "}
+                {step.detail}
+              </li>
+            ))}
+          </ol>
+          <p className="text-sm text-neutral-500">{freelance.languages}</p>
+          <h3 className="mt-2 font-semibold">Recent jobs (client names kept private)</h3>
+          <ul className="flex flex-col gap-3">
+            {freelance.jobs.map((job) => (
+              <li key={job.code}>
+                <p>
+                  <span className="text-neutral-500">{job.code}</span>{" "}
+                  <span className="font-semibold">{job.title}</span>{" "}
+                  <span className="text-sm text-neutral-500">· {job.field}</span>
+                </p>
+                <p className="text-neutral-700">{job.summary}</p>
+                <p className="text-sm text-neutral-500">
+                  {job.deliverables} · {job.tools.join(" · ")}
+                </p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         {/* Experience */}

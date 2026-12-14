@@ -87,6 +87,82 @@ export const Services = ({ data }: { data: Portfolio }) => (
   </section>
 );
 
+/* ───────────────────────── Freelance ───────────────────────── */
+
+export const Freelance = ({ data }: { data: Portfolio }) => {
+  const { freelance } = data;
+  return (
+    <section id="freelance" className="scroll-mt-20 bg-[#06052a] py-[clamp(80px,12vw,160px)]">
+      <div className={shell}>
+        <SectionTitle count={freelance.jobs.length}>Freelance log</SectionTitle>
+
+        <div className="mt-12 grid gap-10 lg:grid-cols-[1.4fr_1fr] lg:gap-24">
+          <Reveal>
+            <p className="font-[family-name:var(--dn-display)] text-[clamp(24px,2.6vw,34px)] font-extralight leading-[1.25] tracking-[-0.02em] text-[#ececf6]">
+              {freelance.intro}
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <dl className="border-t border-white/12">
+              {[
+                ["Status", data.profile.availability],
+                ["Languages", freelance.languages],
+                ["Contact", data.profile.email],
+              ].map(([term, value]) => (
+                <div key={term} className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-4">
+                  <dt>
+                    <Label className="pt-1">{term}</Label>
+                  </dt>
+                  <dd className="break-words font-[family-name:var(--dn-sans)] text-[15px] text-[#ececf6]">{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
+        </div>
+
+        {/* Cara kerja */}
+        <ol className="mt-20 grid gap-px overflow-hidden border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
+          {freelance.process.map((step, index) => (
+            <li key={step.title} className="bg-[#06052a] p-6">
+              <Label>Step {String(index + 1).padStart(2, "0")}</Label>
+              <p className="mt-5 font-[family-name:var(--dn-display)] text-[28px] font-light tracking-[-0.03em] text-[#f0f0f8]">
+                {step.title}
+              </p>
+              <p className="mt-2 font-[family-name:var(--dn-sans)] text-[14px] leading-relaxed text-[#c9c9e6]">{step.detail}</p>
+            </li>
+          ))}
+        </ol>
+
+        {/* Job yang sudah selesai */}
+        <div className="mt-20">
+          <Label>{"// "}Recent jobs · client names kept private</Label>
+          <ol className="mt-6 border-t border-white/12">
+            {freelance.jobs.map((job) => (
+              <li
+                key={job.code}
+                className="grid gap-3 border-b border-white/12 py-7 md:grid-cols-[90px_minmax(0,1.3fr)_minmax(0,1fr)] md:gap-10"
+              >
+                <Label className="pt-1.5">{job.code}</Label>
+                <div>
+                  <h3 className="font-[family-name:var(--dn-display)] text-[clamp(24px,2.4vw,30px)] font-light leading-tight tracking-[-0.03em] text-[#f0f0f8]">
+                    {job.title}
+                  </h3>
+                  <p className={`mt-2 max-w-[56ch] ${body}`}>{job.summary}</p>
+                </div>
+                <div className="md:pt-1.5">
+                  <Label>{job.field}</Label>
+                  <p className="mt-3 font-[family-name:var(--dn-sans)] text-[14px] text-[#c9c9e6]">{job.deliverables}</p>
+                  <p className="mt-2 font-[family-name:var(--dn-mono)] text-[12px] text-[#8f8fff]">{job.tools.join(" / ")}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 /* ───────────────────────── Work ───────────────────────── */
 
 const Cover = ({ project }: { project: Project }) => (
@@ -128,7 +204,7 @@ const WorkItem = ({ project, index }: { project: Project; index: number }) => {
 };
 
 export const Work = ({ data }: { data: Portfolio }) => (
-  <section id="work" className="scroll-mt-20 bg-[#06052a] py-[clamp(80px,12vw,160px)]">
+  <section id="work" className="scroll-mt-20 bg-[#0d0c38] py-[clamp(80px,12vw,160px)]">
     <div className={shell}>
       <SectionTitle count={data.projects.length}>Selected work</SectionTitle>
       <div className="mt-16 grid gap-x-16 gap-y-24 md:grid-cols-2">
@@ -155,7 +231,7 @@ export const Work = ({ data }: { data: Portfolio }) => (
 /* ───────────────────────── Record ───────────────────────── */
 
 export const Record = ({ data }: { data: Portfolio }) => (
-  <section id="record" className="scroll-mt-20 bg-[#0d0c38] py-[clamp(80px,12vw,160px)]">
+  <section id="record" className="scroll-mt-20 bg-[#06052a] py-[clamp(80px,12vw,160px)]">
     <div className={shell}>
       <SectionTitle count={data.experience.length}>Record</SectionTitle>
 
@@ -242,7 +318,7 @@ export const Record = ({ data }: { data: Portfolio }) => (
 /* ───────────────────────── Arsenal (skills) ───────────────────────── */
 
 export const Arsenal = ({ data }: { data: Portfolio }) => (
-  <section id="arsenal" className="scroll-mt-20 bg-[#06052a] py-[clamp(80px,12vw,160px)]">
+  <section id="arsenal" className="scroll-mt-20 bg-[#0d0c38] py-[clamp(80px,12vw,160px)]">
     <div className={shell}>
       <SectionTitle count={data.skills.reduce((total, group) => total + group.skills.length, 0)}>Arsenal</SectionTitle>
       <div className="mt-16 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
