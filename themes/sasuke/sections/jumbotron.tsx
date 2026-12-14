@@ -47,11 +47,11 @@ const Jumbotron = ({ profile, socials, allProjectsHref }: JumbotronProps) => {
       <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05050d] via-[#05050d]/70 to-transparent lg:via-transparent" />
       <div className="relative">
       <Image
-        className="h-[37px] w-[220px] sm:h-[45px] sm:w-[270px]"
+        className="-ml-2 h-auto w-[230px] sm:w-[290px]"
         src="/assets/Jumbotron-Name.png"
         alt={profile.name}
-        width={270}
-        height={45}
+        width={698}
+        height={357}
         priority
       />
       <h1 className="my-2 max-w-xl text-lg tracking-[0.12em] text-[#a058e0] sm:text-xl">

@@ -21,7 +21,7 @@ const Prompt = () => (
     <span className="text-[#8fd694]">lumi@portfolio</span>
     <span className="text-[#6b7570]">:</span>
     <span className="text-[#7fb7e0]">~</span>
-    <span className="text-[#6b7570]"> $ </span>
+    <span className="text-[#6b7570]">{"\u00a0$\u00a0"}</span>
   </span>
 );
 

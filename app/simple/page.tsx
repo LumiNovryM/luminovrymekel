@@ -18,7 +18,7 @@ const SimplePage = () => {
     <div className="min-h-screen bg-white text-neutral-900 print:bg-white">
       <nav className="sticky top-0 z-10 border-b border-neutral-200 bg-white/90 backdrop-blur print:hidden">
         <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-3 text-sm">
-          <Link href="/" className="font-medium text-neutral-600 hover:text-neutral-900">
+          <Link href="/?select" className="font-medium text-neutral-600 hover:text-neutral-900">
             ← Lihat versi bertema
           </Link>
           <a

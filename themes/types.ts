@@ -24,8 +24,11 @@ export type ThemeMeta = {
   status: "ready" | "wip";
   /** Cara utama berinteraksi, tampil di character select */
   controls: string;
-  /** Posisi tombol "Ganti tema" supaya tidak menabrak UI tema */
-  switcher: "bottom-right" | "top-right";
+  /**
+   * Posisi tombol "Ganti tema" supaya tidak menabrak UI tema.
+   * "none" = tema punya cara ganti tema sendiri (mis. Start menu XP).
+   */
+  switcher: "bottom-right" | "top-right" | "none";
   /** Warna untuk kartu pilihan tema & switcher */
   preview: {
     background: string;

@@ -28,7 +28,7 @@ export const THEMES = [
     description: "Boot screen, ikon desktop, jendela yang bisa digeser, Start menu, dan taskbar.",
     status: "ready",
     controls: "Double-click & drag",
-    switcher: "top-right",
+    switcher: "none",
     preview: { background: "#245edb", foreground: "#ffffff", accent: "#3a9a2f" },
   },
   {

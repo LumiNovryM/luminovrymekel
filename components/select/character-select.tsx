@@ -108,7 +108,7 @@ const CharacterSelect = ({ name }: { name: string }) => {
             Pilih tema
           </h1>
           <p className="mt-2 text-[15px] text-white/60">
-            Isinya sama di semua tema. Bisa diganti kapan saja lewat tombol di pojok.
+            Isinya sama di semua tema, dan bisa diganti kapan saja.
           </p>
         </header>
 

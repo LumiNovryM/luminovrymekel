@@ -34,7 +34,7 @@ const SasukePortrait = () => (
     <foreignObject x="226" y="61" width="88" height="88">
       <Sharingan spin="slow" style={{ width: "100%", height: "100%" }} />
     </foreignObject>
-    <path d="M70 40 L92 92 L78 96 L104 150 M300 180 L330 150 L322 146 L356 112" fill="none" stroke="#d9c4ff" strokeWidth="1.6" opacity="0.8" />
+    <path d="M58 30 L66 52 L58 55 L72 80 L64 83 L84 118 M66 52 L80 58 M72 80 L58 98 M318 196 L330 178 L324 175 L340 156 L334 152 L352 128 M330 178 L344 186" fill="none" stroke="#d9c4ff" strokeWidth="1.4" strokeLinejoin="bevel" opacity="0.85" />
     {/* atap jauh */}
     <path d="M0 230 L40 214 L80 226 L120 206 L170 222 L210 200 L260 218 L300 204 L350 220 L400 208 L400 300 L0 300 Z" fill="#140a2e" />
     {/* atap dekat */}
