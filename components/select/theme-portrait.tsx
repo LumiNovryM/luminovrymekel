@@ -112,10 +112,27 @@ const TerminalPortrait = () => (
   </svg>
 );
 
+const DunePortrait = () => (
+  <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" className="h-full w-full" aria-hidden>
+    <image href="/assets/dune/saint-laurent-thumb.webp" x="-40" y="-20" width="480" height="300" preserveAspectRatio="xMidYMid slice" />
+    <rect width="400" height="300" fill="url(#dn-fade)" />
+    <defs>
+      <linearGradient id="dn-fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0.55" stopColor="#06052a" stopOpacity="0" />
+        <stop offset="1" stopColor="#06052a" stopOpacity="0.85" />
+      </linearGradient>
+    </defs>
+    <text x="200" y="272" textAnchor="middle" fill="#f4f4fb" fontSize="30" fontWeight="200" letterSpacing="-1.5" fontFamily="Oswald, 'Arial Narrow', sans-serif">
+      SAINT LAURENT
+    </text>
+  </svg>
+);
+
 export const THEME_PORTRAITS: Record<ThemeId, () => ReactElement> = {
   sasuke: SasukePortrait,
   "windows-xp": XpPortrait,
   terminal: TerminalPortrait,
+  dune: DunePortrait,
 };
 
 const ThemePortrait = ({ id }: { id: ThemeId }) => {

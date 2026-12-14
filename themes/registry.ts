@@ -41,6 +41,16 @@ export const THEMES = [
     switcher: "top-right",
     preview: { background: "#13161a", foreground: "#cfd6d0", accent: "#8fd694" },
   },
+  {
+    id: "dune",
+    name: "Dune",
+    tagline: "Saint Laurent. Dingin, tajam, dan sunyi di bawah matahari.",
+    description: "Editorial gelap: tipografi tipis, art engraving biru, gerak pelan.",
+    status: "ready",
+    controls: "Scroll",
+    switcher: "bottom-right",
+    preview: { background: "#06052a", foreground: "#ececf6", accent: "#2a22ff" },
+  },
 ] as const satisfies readonly ThemeMeta[];
 
 export type ThemeId = (typeof THEMES)[number]["id"];

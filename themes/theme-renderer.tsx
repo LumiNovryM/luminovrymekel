@@ -16,6 +16,7 @@ const THEME_LOADERS: Record<ThemeId, ThemeComponent> = {
   sasuke: dynamic(() => import("./sasuke")),
   "windows-xp": dynamic(() => import("./windows-xp")),
   terminal: dynamic(() => import("./terminal")),
+  dune: dynamic(() => import("./dune")),
 };
 
 const ThemeRenderer = ({ themeId, data }: { themeId: ThemeId; data: Portfolio }) => {
