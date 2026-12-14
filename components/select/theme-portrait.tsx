@@ -1,6 +1,7 @@
 import Image, { type StaticImageData } from "next/image";
 import type { ThemeId } from "@/themes/registry";
 import dune from "@/public/assets/previews/dune.webp";
+import multiverse from "@/public/assets/previews/multiverse.webp";
 import sasuke from "@/public/assets/previews/sasuke.webp";
 import terminal from "@/public/assets/previews/terminal.webp";
 import windowsXp from "@/public/assets/previews/windows-xp.webp";
@@ -17,6 +18,7 @@ export const THEME_PREVIEWS: Record<ThemeId, StaticImageData> = {
   "windows-xp": windowsXp,
   terminal,
   dune,
+  multiverse,
 };
 
 const ThemePortrait = ({
