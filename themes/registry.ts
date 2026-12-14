@@ -51,6 +51,16 @@ export const THEMES = [
     switcher: "bottom-right",
     preview: { background: "#06052a", foreground: "#ececf6", accent: "#2a22ff" },
   },
+  {
+    id: "multiverse",
+    name: "Multiverse",
+    tagline: "Neon magenta dan cyan ala Spider-Verse, tetap tajam dan rapi.",
+    description: "Editorial gelap dengan portal neon, halftone, dan cetak meleset magenta-cyan.",
+    status: "ready",
+    controls: "Scroll",
+    switcher: "bottom-right",
+    preview: { background: "#07040f", foreground: "#f4f0ff", accent: "#ff2bd6" },
+  },
 ] as const satisfies readonly ThemeMeta[];
 
 export type ThemeId = (typeof THEMES)[number]["id"];

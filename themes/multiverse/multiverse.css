@@ -1,0 +1,54 @@
+/* Efek khas tema Multiverse. Semua kelas diawali mv- supaya tidak bocor ke tema lain. */
+
+/* Cetak meleset: bayangan magenta & cyan bergeser, makin lebar saat hover */
+.mv-split {
+  text-shadow:
+    -0.035em 0 0 rgba(255, 43, 214, 0.75),
+    0.035em 0 0 rgba(30, 232, 255, 0.75);
+  transition: text-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mv-split:hover {
+  text-shadow:
+    -0.07em 0.01em 0 rgba(255, 43, 214, 0.85),
+    0.07em -0.01em 0 rgba(30, 232, 255, 0.85);
+}
+
+/* Bingkai offset magenta di belakang gambar, seperti plat cetak yang tidak pas */
+.mv-misprint {
+  box-shadow:
+    -6px 6px 0 #ff2bd6,
+    6px -6px 0 #1ee8ff;
+  transition: box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.group:hover .mv-misprint {
+  box-shadow:
+    -10px 10px 0 #ff2bd6,
+    10px -10px 0 #1ee8ff;
+}
+
+/* Titik halftone di pojok section, memudar ke tengah */
+.mv-halftone {
+  position: relative;
+  isolation: isolate;
+}
+
+.mv-halftone::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(circle, rgba(255, 43, 214, 0.32) 1.3px, transparent 1.6px);
+  background-size: 10px 10px;
+  -webkit-mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 55%);
+  mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 55%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-split,
+  .mv-misprint {
+    transition: none;
+  }
+}
