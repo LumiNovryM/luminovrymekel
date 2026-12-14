@@ -26,7 +26,7 @@ const Jumbotron = () => {
   return (
     <div
       id="home"
-      className="text-white py-24 px-52 w-full h-screen relative"
+      className="text-white py-50 px-52 w-full h-screen relative"
       style={{
         backgroundImage: `url(${bg.src})`,
         width: "100%",
@@ -42,17 +42,17 @@ const Jumbotron = () => {
         height={45}
         priority
       />
-      <p className="text-[#a058e0] tracking-widest text-xl my-4">
+      <p className="text-[#a058e0] tracking-widest text-xl my-2 ">
         FULLSTACK DEVELOPER
       </p>
-      <p className="text-[1rem] mt-6 text-[#aeacb9]">
+      <p className="text-[1rem] mt-4 text-[#aeacb9]">
         I build modern and scalable web applications <br /> with clean and sharp
         focus.
       </p>
       {/* Sharinggan Button */}
       <SharinganButton />
       {/* List Icon */}
-      <NavigationMenu className="mt-16">
+      <NavigationMenu className="mt-4">
         {/* Menu List */}
         <NavigationMenuList className="flex items-center justify-between gap-4">
           <NavigationMenuItem className="flex items-center justify-center gap-8">
