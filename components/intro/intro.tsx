@@ -145,11 +145,10 @@ const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) =>
               className="absolute inset-0"
               style={{ visibility: index === cut ? "visible" : "hidden" }}
             >
-              <ThemePortrait id={theme.id} />
-              <p
-                className="absolute bottom-[12vh] left-[max(6vw,20px)] font-[family-name:var(--font-inter-tight)] text-[clamp(36px,8vw,112px)] font-semibold leading-none tracking-[-0.03em]"
-                style={{ color: theme.preview.foreground }}
-              >
+              <div className="absolute left-1/2 top-[42%] aspect-[16/10] w-[min(78vw,calc(58vh*1.6))] -translate-x-1/2 -translate-y-1/2 overflow-hidden ring-1 ring-white/15">
+                <ThemePortrait id={theme.id} sizes="80vw" priority />
+              </div>
+              <p className="absolute bottom-[8vh] left-[max(6vw,20px)] font-[family-name:var(--font-inter-tight)] text-[clamp(44px,9vw,132px)] font-extralight leading-none tracking-[-0.045em] text-[#f2eee8]">
                 {theme.name}
               </p>
             </div>

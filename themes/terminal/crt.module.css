@@ -1,0 +1,177 @@
+/* Monitor CRT fosfor hijau: bezel, kaca melengkung, scanline, glow, flicker tipis */
+
+.room {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  background: radial-gradient(ellipse at 50% 40%, #1b1c18 0%, #0b0b09 70%);
+}
+
+@media (min-width: 640px) {
+  .room {
+    padding: 28px;
+  }
+}
+
+.bezel {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+}
+
+@media (min-width: 640px) {
+  .bezel {
+    padding: 26px;
+    border-radius: 22px;
+    background: linear-gradient(160deg, #2b2a25 0%, #1d1c19 45%, #141310 100%);
+    box-shadow:
+      inset 0 2px 0 rgba(255, 255, 255, 0.06),
+      inset 0 -3px 6px rgba(0, 0, 0, 0.6),
+      0 30px 60px rgba(0, 0, 0, 0.6);
+  }
+
+  /* label & LED power */
+  .bezel::after {
+    content: "";
+    position: absolute;
+    right: 34px;
+    bottom: 9px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #6dff8f;
+    box-shadow: 0 0 6px #6dff8f;
+  }
+}
+
+.screen {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 45%, #06210f 0%, #031309 60%, #010803 100%);
+  color: #8dffaa;
+  text-shadow:
+    0 0 1px rgba(160, 255, 185, 0.9),
+    0 0 6px rgba(70, 255, 120, 0.45);
+}
+
+@media (min-width: 640px) {
+  .screen {
+    border-radius: 18px / 22px;
+    box-shadow:
+      inset 0 0 70px rgba(0, 0, 0, 0.85),
+      inset 0 0 12px rgba(0, 0, 0, 0.9);
+  }
+}
+
+/* scanline + vignette + pantulan kaca di atas konten, tidak menghalangi klik */
+.screen::before,
+.screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.screen::before {
+  background: repeating-linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.32) 0px,
+    rgba(0, 0, 0, 0.32) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: flicker 6s steps(1) infinite;
+}
+
+.screen::after {
+  background:
+    radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, 0.06) 0%, transparent 40%),
+    radial-gradient(ellipse at 50% 50%, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  47% { opacity: 0.86; }
+  48% { opacity: 1; }
+  83% { opacity: 0.92; }
+  84% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen::before {
+    animation: none;
+  }
+}
+
+/* baris status inverse video, khas terminal lama */
+.status a:hover,
+.status a:focus-visible {
+  outline: none;
+  text-decoration: underline;
+}
+
+.status {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 2px 14px;
+  background: #8dffaa;
+  color: #031309;
+  text-shadow: none;
+  box-shadow: 0 0 10px rgba(70, 255, 120, 0.45);
+}
+
+.key {
+  flex-shrink: 0;
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid rgba(141, 255, 170, 0.45);
+  color: #8dffaa;
+}
+
+.key:hover,
+.key:focus-visible {
+  outline: none;
+  background: #8dffaa;
+  color: #031309;
+  text-shadow: none;
+}
+
+.key b {
+  font-weight: 400;
+  opacity: 0.6;
+  margin-right: 6px;
+}
+
+.input {
+  caret-color: transparent;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1em;
+  margin-left: -0.05em;
+  vertical-align: -0.12em;
+  background: #8dffaa;
+  box-shadow: 0 0 8px rgba(70, 255, 120, 0.6);
+  animation: blink 1.06s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cursor {
+    animation: none;
+  }
+}

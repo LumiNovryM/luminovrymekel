@@ -20,18 +20,18 @@ export const Cmd = ({ run, children }: { run: string; children?: ReactNode }) =>
         event.stopPropagation();
         execute(run);
       }}
-      className="text-[#8fd694] underline decoration-[#8fd694]/40 underline-offset-4 hover:decoration-[#8fd694] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#8fd694]"
+      className="text-[#c6ffcf] underline decoration-[#c6ffcf]/40 underline-offset-4 hover:decoration-[#c6ffcf] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#c6ffcf]"
     >
       {children ?? run}
     </button>
   );
 };
 
-const Dim = ({ children }: { children: ReactNode }) => <span className="text-[#6b7570]">{children}</span>;
-const Accent = ({ children }: { children: ReactNode }) => <span className="text-[#8fd694]">{children}</span>;
-const Blue = ({ children }: { children: ReactNode }) => <span className="text-[#7fb7e0]">{children}</span>;
-const Warn = ({ children }: { children: ReactNode }) => <span className="text-[#e5b567]">{children}</span>;
-const Err = ({ children }: { children: ReactNode }) => <span className="text-[#e57b7b]">{children}</span>;
+const Dim = ({ children }: { children: ReactNode }) => <span className="text-[#3f9a5a]">{children}</span>;
+const Accent = ({ children }: { children: ReactNode }) => <span className="text-[#c6ffcf]">{children}</span>;
+const Blue = ({ children }: { children: ReactNode }) => <span className="text-[#7dffa0]">{children}</span>;
+const Warn = ({ children }: { children: ReactNode }) => <span className="text-[#e4ffb8]">{children}</span>;
+const Err = ({ children }: { children: ReactNode }) => <span className="text-[#ffffff]">{children}</span>;
 
 const ExtLink = ({ href, children }: { href: string; children: ReactNode }) => (
   <a
@@ -39,7 +39,7 @@ const ExtLink = ({ href, children }: { href: string; children: ReactNode }) => (
     target={href.startsWith("mailto:") ? undefined : "_blank"}
     rel="noreferrer"
     onClick={(event) => event.stopPropagation()}
-    className="text-[#7fb7e0] underline decoration-[#7fb7e0]/40 underline-offset-4 hover:decoration-[#7fb7e0]"
+    className="text-[#7dffa0] underline decoration-[#7dffa0]/40 underline-offset-4 hover:decoration-[#7dffa0]"
   >
     {children}
   </a>
@@ -50,7 +50,7 @@ const Rows = ({ rows, keyWidth = "12ch" }: { rows: [ReactNode, ReactNode][]; key
   <dl className="grid gap-x-4 gap-y-0.5" style={{ gridTemplateColumns: `${keyWidth} minmax(0,1fr)` }}>
     {rows.map(([key, value], index) => (
       <div key={index} className="contents">
-        <dt className="text-[#6b7570]">{key}</dt>
+        <dt className="text-[#3f9a5a]">{key}</dt>
         <dd className="min-w-0 break-words">{value}</dd>
       </div>
     ))}
@@ -458,7 +458,7 @@ export const COMMANDS: Record<string, Command> = {
       const stack = data.skills.flatMap((category) => category.skills.slice(0, 2).map((skill) => skill.name));
       return (
         <div className="flex flex-wrap items-start gap-x-8 gap-y-3">
-          <pre aria-hidden className="hidden text-[#8fd694] sm:block">
+          <pre aria-hidden className="hidden text-[#c6ffcf] sm:block">
             {LOGO}
           </pre>
           <div className="min-w-0 flex-1">
@@ -480,11 +480,6 @@ export const COMMANDS: Record<string, Command> = {
                 ["shell", "portfolio-sh 1.0"],
               ]}
             />
-            <p className="mt-2 flex gap-1" aria-hidden>
-              {["#13161a", "#e57b7b", "#8fd694", "#e5b567", "#7fb7e0", "#c39ce0", "#7fd4c9", "#cfd6d0"].map((color) => (
-                <span key={color} className="inline-block h-3 w-6" style={{ background: color }} />
-              ))}
-            </p>
           </div>
         </div>
       );

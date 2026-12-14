@@ -1,0 +1,41 @@
+<html><body style="margin:0"><svg width="1920" height="1200" viewBox="0 0 1920 1200" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#0a47b8"/><stop offset="0.35" stop-color="#2f78dc"/><stop offset="0.62" stop-color="#7fb6ef"/><stop offset="0.8" stop-color="#c3e0fa"/>
+ </linearGradient>
+ <filter id="clouds" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.0022 0.0068" numOctaves="6" seed="7"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -2.6 1.55"/>
+  <feGaussianBlur stdDeviation="1.2"/>
+ </filter>
+ <filter id="clouds2" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.016" numOctaves="5" seed="21"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -3.2 1.75"/>
+ </filter>
+ <linearGradient id="cloudMask" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0.25"/><stop offset="0.25" stop-color="#fff" stop-opacity="1"/><stop offset="0.62" stop-color="#fff" stop-opacity="0.9"/><stop offset="0.75" stop-color="#fff" stop-opacity="0"/></linearGradient>
+ <mask id="cm"><rect width="1920" height="1200" fill="url(#cloudMask)"/></mask>
+ <linearGradient id="hill" x1="0.3" y1="0" x2="0.45" y2="1">
+  <stop offset="0" stop-color="#9ad85a"/><stop offset="0.18" stop-color="#5fb32c"/><stop offset="0.55" stop-color="#2f8417"/><stop offset="1" stop-color="#16520a"/>
+ </linearGradient>
+ <radialGradient id="sun" cx="0.38" cy="0.48" r="0.6"><stop offset="0" stop-color="#e9ff9a" stop-opacity="0.55"/><stop offset="1" stop-color="#e9ff9a" stop-opacity="0"/></radialGradient>
+ <filter id="grass" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.9 0.08" numOctaves="3" seed="3"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.05  0 0 0 0 0.2  0 0 0 0 0.02  0 0 0 0.9 -0.35"/>
+ </filter>
+ <filter id="lumps" x="0" y="0" width="100%" height="100%">
+  <feTurbulence type="fractalNoise" baseFrequency="0.006 0.012" numOctaves="3" seed="9"/>
+  <feColorMatrix type="matrix" values="0 0 0 0 0.85  0 0 0 0 1  0 0 0 0 0.4  0 0 0 1.4 -0.75"/>
+ </filter>
+ <clipPath id="hc"><path d="M-40 820 C 260 640 640 560 1000 600 C 1360 640 1640 760 1960 840 L1960 1200 L-40 1200 Z"/></clipPath>
+ <clipPath id="hf"><path d="M-40 860 C 400 760 900 760 1300 780 C 1600 795 1800 760 1960 730 L1960 1200 L-40 1200 Z"/></clipPath>
+</defs>
+<rect width="1920" height="1200" fill="url(#sky)"/>
+<g mask="url(#cm)"><rect width="1920" height="1200" filter="url(#clouds)" opacity="0.95"/><rect width="1920" height="1200" filter="url(#clouds2)" opacity="0.55"/></g>
+<g clip-path="url(#hf)"><rect width="1920" height="1200" fill="#3d8a20"/><rect width="1920" height="1200" filter="url(#grass)"/></g>
+<g clip-path="url(#hc)">
+ <rect width="1920" height="1200" fill="url(#hill)"/>
+ <rect width="1920" height="1200" filter="url(#lumps)" opacity="0.14"/>
+ <rect width="1920" height="1200" filter="url(#grass)" opacity="0.9"/>
+ <rect width="1920" height="1200" fill="url(#sun)"/>
+</g>
+</svg></body></html>
