@@ -1,12 +1,11 @@
-import ThemePicker from "@/components/theme/theme-picker";
+import Entry from "@/components/entry/entry";
+import { portfolio } from "@/content/portfolio";
 
 /**
- * Halaman pertama.
- * Tahap 1: pemilih tema sederhana.
- * Tahap 2: intro sinematik (bisa di-skip) -> character select.
+ * Halaman pertama: intro sinematik (bisa di-skip) -> character select.
  */
 const Home = () => {
-  return <ThemePicker />;
+  return <Entry profile={portfolio.profile} />;
 };
 
 export default Home;

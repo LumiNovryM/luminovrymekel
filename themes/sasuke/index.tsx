@@ -1,6 +1,7 @@
 "use client";
 
 import type { ThemeProps } from "@/themes/types";
+import CrowTransition from "./effects/crow-transition";
 import NavigationBar from "./sections/navigation-bar";
 import Jumbotron from "./sections/jumbotron";
 import AboutMe from "./sections/about-me";
@@ -16,10 +17,11 @@ import Footer from "./sections/footer";
  */
 const SasukeTheme = ({ data }: ThemeProps) => {
   return (
-    // -mt-20: navbar sticky menimpa jumbotron (sebelumnya ada di <body>)
-    <div className="-mt-20 flex flex-col flex-1 items-center justify-center bg-[#05050d] font-inter font-medium relative">
+    <div className="relative flex flex-1 flex-col bg-[#05050d] font-inter font-medium text-white">
+      <CrowTransition />
       <NavigationBar />
-      <main className="flex flex-1 flex-col items-center justify-between w-full h-full bg-[#bfbfdf] sm:items-start">
+      {/* -mt-20: navbar sticky menimpa hero */}
+      <main className="-mt-20 flex w-full flex-1 flex-col">
         <Jumbotron profile={data.profile} socials={data.socials} allProjectsHref={data.allProjectsHref} />
         <AboutMe profile={data.profile} cv={data.cv} />
         <Experience experience={data.experience} />

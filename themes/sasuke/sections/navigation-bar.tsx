@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { summonCrows } from "../effects/crow-transition";
 import {
   NavigationMenu,
   NavigationMenuItem,
@@ -28,24 +29,30 @@ export default function NavigationBar() {
   const handleHover = () => {
     if (!audioRef.current) return;
     audioRef.current.currentTime = 0;
-    audioRef.current.play();
+    audioRef.current.play().catch(() => {});
   };
 
   const SharinganIcon = (
     <>
-      <Image
+      <button
+        type="button"
         onClick={handleHover}
-        className="transition-transform duration-500 ease-in-out hover:rotate-360 cursor-pointer"
-        src="/assets/Sharinggan-Image.png"
-        alt="Sharingan Icon"
-        width={35}
-        height={35}
-        priority
-      />
+        aria-label="Aktifkan Sharingan"
+        className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a058e0]"
+      >
+        <Image
+          className="transition-transform duration-500 ease-in-out hover:rotate-360"
+          src="/assets/Sharinggan-Image.png"
+          alt=""
+          width={35}
+          height={35}
+          priority
+        />
+      </button>
       <audio
         ref={audioRef}
         src="/assets/sound/sharinggan-effect.mp3"
-        preload="auto"
+        preload="none"
       />
     </>
   );
@@ -72,7 +79,7 @@ export default function NavigationBar() {
             width={100}
             height={45}
             priority
-            className="hidden xs:block w-20 h-9 lg:w-25 lg:h-11.5"
+            className="hidden sm:block w-20 h-9 lg:w-25 lg:h-11.5"
           />
         </NavigationMenuItem>
 
@@ -81,8 +88,12 @@ export default function NavigationBar() {
           {NAV_LINKS.map((link) => (
             <NavigationMenuLink
               key={link.href}
-              className="text-[12px]"
-              render={<Link href={link.href}>{link.label}</Link>}
+              className="text-[13px] hover:text-[#c9a8ff]"
+              render={
+                <Link href={link.href} onClick={summonCrows}>
+                  {link.label}
+                </Link>
+              }
             />
           ))}
           {SharinganIcon}
@@ -118,8 +129,11 @@ export default function NavigationBar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  onClick={() => setIsOpen(false)}
-                  className="text-[13px]"
+                  onClick={() => {
+                    setIsOpen(false);
+                    summonCrows();
+                  }}
+                  className="text-[15px]"
                 >
                   {link.label}
                 </Link>

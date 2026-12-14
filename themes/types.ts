@@ -22,6 +22,10 @@ export type ThemeMeta = {
   description: string;
   /** "ready" = sudah jadi, "wip" = masih placeholder */
   status: "ready" | "wip";
+  /** Cara utama berinteraksi, tampil di character select */
+  controls: string;
+  /** Posisi tombol "Ganti tema" supaya tidak menabrak UI tema */
+  switcher: "bottom-right" | "top-right";
   /** Warna untuk kartu pilihan tema & switcher */
   preview: {
     background: string;

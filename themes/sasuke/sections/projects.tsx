@@ -12,24 +12,23 @@ const Projects = ({ projects, allProjectsHref }: ProjectsProps) => {
   return (
     <div
       id="projects"
-      className="text-white py-16 px-28 w-full relative flex flex-col"
+      className="relative flex w-full flex-col px-6 py-20 text-white sm:px-16 lg:px-28"
       style={{
         backgroundImage: `url(${bg.src})`,
-        width: "100%",
-        height: "fit-content",
         backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       {/* Projects Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-4">
           <p className="text-[#a058e0] text-[16px] flex items-center gap-2 font-bold">
             <Image src="/assets/Sharinggan-Image.png" alt="" width={28} height={28} />
             Projects
           </p>
-          <p className="text-white text-[32px] flex items-center gap-2 font-medium">
+          <h2 className="text-white text-[28px] sm:text-[32px] font-medium">
             Some of my <span className="text-[#a058e0]">works.</span>
-          </p>
+          </h2>
         </div>
         <a
           href={allProjectsHref}

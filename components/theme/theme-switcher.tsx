@@ -3,8 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, FileText, Palette, X } from "lucide-react";
+import { Check, FileText, LayoutGrid, Palette, X } from "lucide-react";
 import {
+  SELECT_HREF,
   SIMPLE_VIEW_HREF,
   THEMES,
   themeHref,
@@ -17,7 +18,13 @@ import {
  * Tema boleh menyembunyikan ini dan bikin switcher versinya sendiri
  * (mis. Start menu di Windows XP) dengan memakai THEMES + themeHref.
  */
-const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
+const ThemeSwitcher = ({
+  currentTheme,
+  position = "bottom-right",
+}: {
+  currentTheme: ThemeId;
+  position?: "bottom-right" | "top-right";
+}) => {
   const [open, setOpen] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
 
@@ -40,7 +47,9 @@ const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
   return (
     <div
       ref={panelRef}
-      className="fixed bottom-4 right-4 z-[1000] flex flex-col items-end gap-2 font-sans"
+      className={`fixed right-3 z-[1000] flex items-end gap-2 font-sans ${
+        position === "top-right" ? "top-3 flex-col-reverse" : "bottom-3 flex-col"
+      }`}
     >
       <AnimatePresence>
         {open && (
@@ -54,8 +63,8 @@ const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
             transition={{ duration: 0.18 }}
             className="w-64 rounded-xl border border-white/10 bg-neutral-950/95 p-2 text-sm text-neutral-100 shadow-2xl backdrop-blur"
           >
-            <p className="px-2 pb-2 pt-1 text-xs uppercase tracking-wider text-neutral-400">
-              Pilih tema
+            <p className="px-2 pb-2 pt-1 text-[13px] text-neutral-400">
+              Ganti tema
             </p>
             <ul className="flex flex-col gap-1">
               {THEMES.map((theme) => {
@@ -77,11 +86,6 @@ const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
                       />
                       <span className="flex-1">
                         {theme.name}
-                        {theme.status === "wip" && (
-                          <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-neutral-300">
-                            WIP
-                          </span>
-                        )}
                       </span>
                       {active && <Check size={16} aria-hidden />}
                     </Link>
@@ -90,6 +94,14 @@ const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
               })}
             </ul>
             <div className="my-2 h-px bg-white/10" />
+            <Link
+              href={SELECT_HREF}
+              onClick={() => setOpen(false)}
+              className="flex items-center gap-3 rounded-lg px-2 py-2 hover:bg-white/10 focus-visible:bg-white/10 focus-visible:outline-none"
+            >
+              <LayoutGrid size={18} aria-hidden />
+              Layar pilih tema
+            </Link>
             <Link
               href={SIMPLE_VIEW_HREF}
               onClick={() => setOpen(false)}
@@ -107,7 +119,7 @@ const ThemeSwitcher = ({ currentTheme }: { currentTheme: ThemeId }) => {
         onClick={() => setOpen((prev) => !prev)}
         aria-expanded={open}
         aria-controls="theme-switcher-panel"
-        className="flex items-center gap-2 rounded-full border border-white/15 bg-neutral-950/90 px-4 py-2.5 text-sm text-neutral-100 shadow-xl backdrop-blur hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        className="flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-neutral-950/85 px-4 py-2 text-sm text-neutral-100 shadow-xl backdrop-blur hover:bg-neutral-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
         {open ? <X size={16} aria-hidden /> : <Palette size={16} aria-hidden />}
         Ganti tema

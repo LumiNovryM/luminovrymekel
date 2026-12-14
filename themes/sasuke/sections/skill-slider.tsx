@@ -24,8 +24,8 @@ const SkillRow = ({
   const duration = singleSetWidth / SPEED;
 
   return (
-    <div className="relative overflow-hidden py-6">
-      <p className="sr-only">{category.label}</p>
+    <div className="relative overflow-hidden py-5">
+      <p className="mb-3 px-1 text-[13px] font-semibold text-[#c9a8ff]">{category.label}</p>
       <div className="pointer-events-none absolute left-0 top-0 h-full w-16 z-10 bg-linear-to-r from-[#060219] to-transparent" />
       <div className="rounded-md pointer-events-none absolute right-0 top-0 h-full w-16 z-10 bg-linear-to-l from-[#060219] to-transparent" />
 

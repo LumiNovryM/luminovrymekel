@@ -36,32 +36,34 @@ const Jumbotron = ({ profile, socials, allProjectsHref }: JumbotronProps) => {
   return (
     <div
       id="home"
-      className="text-white py-50 px-52 w-full h-screen relative"
+      className="relative flex min-h-dvh w-full flex-col justify-center overflow-hidden px-6 pb-16 pt-32 text-white sm:px-16 lg:px-52"
       style={{
         backgroundImage: `url(${bg.src})`,
-        width: "100%",
-        height: "100vh",
         backgroundSize: "cover",
+        backgroundPosition: "72% center",
       }}
     >
+      {/* gelapkan sisi kiri di layar kecil supaya teks terbaca di atas karakter */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#05050d] via-[#05050d]/70 to-transparent lg:via-transparent" />
+      <div className="relative">
       <Image
-        className="mt-6"
+        className="h-[37px] w-[220px] sm:h-[45px] sm:w-[270px]"
         src="/assets/Jumbotron-Name.png"
         alt={profile.name}
         width={270}
         height={45}
         priority
       />
-      <p className="text-[#a058e0] tracking-widest text-xl my-2 uppercase">
+      <h1 className="my-2 max-w-xl text-lg tracking-[0.12em] text-[#a058e0] sm:text-xl">
+        <span className="sr-only">{profile.name}, </span>
         {profile.role}
-      </p>
-      <p className="text-[1rem] mt-4 text-[#aeacb9] max-w-md">
-        {profile.tagline}
-      </p>
+      </h1>
+      <p className="mt-1 text-[15px] text-[#c9a8ff]/80">{profile.secondaryRole}</p>
+      <p className="mt-4 max-w-md text-[1rem] text-[#aeacb9]">{profile.tagline}</p>
       {/* Sharinggan Button */}
       <SharinganButton href={allProjectsHref} />
       {/* List Icon */}
-      <NavigationMenu className="mt-4">
+      <NavigationMenu className="mt-6">
         <NavigationMenuList className="flex items-center justify-between gap-4">
           <NavigationMenuItem className="flex items-center justify-center gap-8">
             {externalLinks.map((social) => (
@@ -111,8 +113,9 @@ const Jumbotron = ({ profile, socials, allProjectsHref }: JumbotronProps) => {
           </NavigationMenuItem>
         </NavigationMenuList>
       </NavigationMenu>
+      </div>
       <Image
-        className="absolute left-10 top-70"
+        className="absolute left-4 top-70 hidden lg:block"
         src="/assets/Katakana-Left.png"
         alt=""
         width={80}
@@ -120,7 +123,7 @@ const Jumbotron = ({ profile, socials, allProjectsHref }: JumbotronProps) => {
         priority
       />
       <Image
-        className="absolute right-5 top-28"
+        className="absolute right-5 top-28 hidden lg:block"
         src="/assets/Katakana-Right.png"
         alt=""
         width={60}

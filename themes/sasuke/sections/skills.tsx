@@ -10,12 +10,11 @@ const Skills = ({ categories }: { categories: SkillCategory[] }) => {
   return (
     <div
       id="skills"
-      className="text-white py-24 px-28 w-full relative flex items-center flex-col"
+      className="relative flex w-full flex-col items-center px-4 py-24 text-white sm:px-16 lg:px-28"
       style={{
         backgroundImage: `url(${bg.src})`,
-        width: "100%",
-        height: "fit-content",
         backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
       {/* Heading */}
@@ -25,6 +24,7 @@ const Skills = ({ categories }: { categories: SkillCategory[] }) => {
           SKILLS
         </p>
         <Image
+          className="h-auto w-full max-w-[500px]"
           src="/assets/Skills-Japanese-Quote.png"
           alt=""
           width={500}

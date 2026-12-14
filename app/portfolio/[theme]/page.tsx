@@ -31,7 +31,7 @@ const ThemePage = async (props: PageProps<"/portfolio/[theme]">) => {
     <>
       <RememberTheme themeId={theme} />
       <ThemeRenderer themeId={theme} data={portfolio} />
-      <ThemeSwitcher currentTheme={theme} />
+      <ThemeSwitcher currentTheme={theme} position={getTheme(theme).switcher} />
     </>
   );
 };

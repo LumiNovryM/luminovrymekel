@@ -1,44 +1,53 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui/button";
+import Chidori from "../effects/chidori";
 
+/**
+ * Tombol utama hero. Hover/fokus = chidori menyala, klik = suara Sharingan.
+ * Pakai <a> biasa supaya tab baru tidak diblokir browser.
+ */
 const SharinganButton = ({ href }: { href: string }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
+  const [charged, setCharged] = useState(false);
 
-  const handleClick = () => {
-    if (!audioRef.current) return;
-
-    audioRef.current.currentTime = 0;
-    audioRef.current.play();
-    setTimeout(() => {
-      window.open(href, "_blank");
-    }, 2000);
+  const playSound = () => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = 0;
+    audio.play().catch(() => {
+      // autoplay diblokir: abaikan
+    });
   };
 
   return (
     <>
-      <Button
-        onClick={handleClick}
-        className="cursor-pointer group max-w-48 mt-4 px-4 py-[1.3rem] border-2 hover:bg-[#0c0a1b] bg-[#05040c] border-[#351d4f] text-[#b48fd5] flex items-center justify-between gap-2"
-      >
-        View My Work
-        <Image
-          className="transition-transform duration-500 ease-in-out group-hover:rotate-360"
-          src="/assets/Sharinggan-Image.png"
-          alt="Sharingan Icon"
-          width={35}
-          height={35}
-          priority
-        />
-      </Button>
+      <Chidori active={charged} className="mt-6">
+        <a
+          href={href}
+          target="_blank"
+          rel="noreferrer"
+          onClick={playSound}
+          onMouseEnter={() => setCharged(true)}
+          onMouseLeave={() => setCharged(false)}
+          onFocus={() => setCharged(true)}
+          onBlur={() => setCharged(false)}
+          className="group relative flex min-h-12 items-center justify-between gap-3 rounded-lg border-2 border-[#351d4f] bg-[#05040c] px-4 text-sm font-medium text-[#b48fd5] transition-colors hover:border-[#a058e0] hover:bg-[#0c0a1b] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a058e0]"
+        >
+          View my work
+          <Image
+            className="transition-transform duration-500 ease-in-out group-hover:rotate-360"
+            src="/assets/Sharinggan-Image.png"
+            alt=""
+            width={35}
+            height={35}
+            priority
+          />
+        </a>
+      </Chidori>
 
-      <audio
-        ref={audioRef}
-        src="/assets/sound/sharinggan-effect.mp3"
-        preload="auto"
-      />
+      <audio ref={audioRef} src="/assets/sound/sharinggan-effect.mp3" preload="none" />
     </>
   );
 };

@@ -7,32 +7,39 @@ import type { ThemeMeta } from "./types";
  * 1. Bikin folder themes/<id>/ dengan index.tsx (default export komponen tema).
  * 2. Tambah metadata di THEMES bawah ini.
  * 3. Tambah loader di themes/theme-renderer.tsx.
- * TypeScript akan error kalau langkah 2 dan 3 tidak sinkron.
+ * 4. Tambah ilustrasi preview di components/select/theme-portrait.tsx.
+ * TypeScript akan error kalau langkah 2, 3, dan 4 tidak sinkron.
  */
 export const THEMES = [
   {
     id: "sasuke",
     name: "Sasuke",
-    tagline: "Sharingan, chidori, dan transisi gagak.",
-    description: "Tema anime gelap dengan aksen ungu dan efek Sharingan.",
+    tagline: "Malam di Konoha, mata Sharingan, dan kawanan gagak.",
+    description: "Scroll panjang yang sinematik. Gagak membuka halaman, chidori menyala di tombol utama.",
     status: "ready",
-    preview: { background: "#05050d", foreground: "#ffffff", accent: "#a058e0" },
+    controls: "Scroll & klik",
+    switcher: "bottom-right",
+    preview: { background: "#07051a", foreground: "#f4f1ff", accent: "#a058e0" },
   },
   {
     id: "windows-xp",
     name: "Windows XP",
-    tagline: "Boot screen, desktop, dan window yang bisa digeser.",
-    description: "Portfolio sebagai desktop klasik lengkap dengan Start menu.",
-    status: "wip",
-    preview: { background: "#245edb", foreground: "#ffffff", accent: "#3c9a2e" },
+    tagline: "Nyalakan PC tahun 2003. Semua isi portfolio ada di desktop.",
+    description: "Boot screen, ikon desktop, jendela yang bisa digeser, Start menu, dan taskbar.",
+    status: "ready",
+    controls: "Double-click & drag",
+    switcher: "top-right",
+    preview: { background: "#245edb", foreground: "#ffffff", accent: "#3a9a2f" },
   },
   {
     id: "terminal",
     name: "Terminal",
-    tagline: "Ketik help, about, projects, contact.",
-    description: "Jelajahi portfolio lewat command line.",
-    status: "wip",
-    preview: { background: "#0c0c0c", foreground: "#d4d4d4", accent: "#39ff14" },
+    tagline: "Satu prompt. Ketik help, sisanya terserah lu.",
+    description: "Portfolio sebagai shell: history, tab completion, dan beberapa command tersembunyi.",
+    status: "ready",
+    controls: "Keyboard",
+    switcher: "top-right",
+    preview: { background: "#13161a", foreground: "#cfd6d0", accent: "#8fd694" },
   },
 ] as const satisfies readonly ThemeMeta[];
 
@@ -57,3 +64,6 @@ export function themeHref(id: ThemeId) {
 }
 
 export const SIMPLE_VIEW_HREF = "/simple";
+
+/** Kembali ke character select tanpa memutar intro lagi */
+export const SELECT_HREF = "/?select";

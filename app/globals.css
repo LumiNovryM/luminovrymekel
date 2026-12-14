@@ -150,3 +150,55 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Sharingan: putaran tomoe (dimatikan oleh blok reduced-motion di atas) */
+@keyframes sharingan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sharingan-spin {
+  animation: sharingan-spin 6s linear infinite;
+}
+
+.sharingan-spin-fast {
+  animation: sharingan-spin 0.9s linear infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+/* Tema Sasuke: tirai pembuka (CSS murni, tetap jalan walau JS telat) */
+@keyframes sasuke-veil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.sasuke-veil {
+  animation: sasuke-veil 0.9s 0.35s ease-out forwards;
+}
+
+@keyframes crow-flap {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+.crow-flap {
+  animation: crow-flap 0.22s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}

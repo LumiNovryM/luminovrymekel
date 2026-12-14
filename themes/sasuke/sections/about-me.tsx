@@ -40,7 +40,7 @@ const Detail = ({
     >
       <path d={DETAIL_ICONS[icon].d} />
     </svg>
-    <div className="name font-medium">
+    <div className="name min-w-0 font-medium break-words">
       <span className="text-[#a058e0]">{label}</span>
       <br />
       <span>{value}</span>
@@ -52,25 +52,25 @@ const AboutMe = ({ profile, cv }: AboutMeProps) => {
   return (
     <div
       id="about"
-      className="text-white py-24 px-64 w-full h-screen relative flex items-center justify-center gap-20"
+      className="relative flex min-h-dvh w-full flex-col items-center justify-center gap-10 px-6 py-24 text-white sm:px-16 lg:flex-row lg:gap-20 lg:px-32 xl:px-64"
       style={{
         backgroundImage: `url(${bg.src})`,
-        width: "100%",
-        height: "100vh",
         backgroundSize: "cover",
+        backgroundPosition: "center",
       }}
     >
-      <div className="image">
+      <div className="w-full max-w-[280px] shrink-0 sm:max-w-[360px] lg:max-w-[480px]">
         <Image
+          className="h-auto w-full"
           src="/assets/Sasuke-Image.png"
           alt={profile.name}
           width={1000}
           height={1000}
-          quality={100}
-          priority
+          quality={90}
+          sizes="(min-width: 1024px) 480px, 360px"
         />
       </div>
-      <div className="aboutme">
+      <div className="w-full max-w-xl">
         <p className="text-[#a058e0] text-[16px] my-4 flex items-center gap-2 font-bold">
           <Image
             className="transition-transform duration-500 ease-in-out hover:rotate-360"
@@ -82,11 +82,11 @@ const AboutMe = ({ profile, cv }: AboutMeProps) => {
           />
           ABOUT ME
         </p>
-        <p className="text-2xl font-bold">
+        <h2 className="text-2xl font-bold sm:text-3xl">
           I walk my <span className="text-[#a058e0]">own path.</span>
-        </p>
+        </h2>
         <p className="my-4 text-[#908ea1]">{profile.summary}</p>
-        <div className="details flex items-center justify-between gap-8 text-[11px]">
+        <div className="grid grid-cols-1 gap-4 text-[13px] sm:grid-cols-2 sm:gap-8">
           <div className="details-item-1">
             <Detail icon="name" label="Name" value={profile.name} bordered />
             <Detail icon="email" label="Email" value={profile.email} />
@@ -99,7 +99,7 @@ const AboutMe = ({ profile, cv }: AboutMeProps) => {
         <a
           href={cv.href}
           download={cv.fileName}
-          className="group max-w-48 mt-6 px-4 py-2 rounded-lg border-2 hover:bg-[#0c0a1b] bg-[#05040c] border-[#351d4f] text-[#b48fd5] text-sm flex items-center justify-between gap-2 cursor-pointer"
+          className="group mt-8 inline-flex min-h-12 w-fit px-4 py-1 rounded-lg border-2 hover:bg-[#0c0a1b] bg-[#05040c] border-[#351d4f] text-[#b48fd5] text-sm flex items-center justify-between gap-2 cursor-pointer"
         >
           Download CV
           <Image
