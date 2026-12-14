@@ -6,7 +6,16 @@ import Header from "./header";
 import Hero from "./hero";
 import { Grain } from "./parts";
 import "./multiverse.css";
-import { Arsenal, Contact, Dossier, Footer, Freelance, Record, Services, Work } from "./sections";
+import {
+  Arsenal,
+  Contact,
+  Dossier,
+  Footer,
+  Freelance,
+  Record,
+  Services,
+  Work,
+} from "./sections";
 
 /**
  * Tema Multiverse: struktur editorial yang sama tajamnya dengan Dune,
@@ -28,7 +37,7 @@ const MultiverseTheme = ({ data }: ThemeProps) => (
       <Arsenal data={data} />
       <Contact data={data} />
     </main>
-    <Footer data={data} />
+    <Footer data={data} themeId="multiverse" />
     <Grain />
   </div>
 );

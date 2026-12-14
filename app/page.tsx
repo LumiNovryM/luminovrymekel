@@ -1,11 +1,11 @@
 import Entry from "@/components/entry/entry";
-import { portfolio } from "@/content/portfolio";
+import { getPortfolio } from "@/content";
 
 /**
- * Halaman pertama: intro sinematik (bisa di-skip) -> character select.
+ * Halaman pertama: pilih bahasa -> intro sinematik (bisa di-skip) -> character select.
  */
 const Home = () => {
-  return <Entry profile={portfolio.profile} />;
+  return <Entry profiles={{ en: getPortfolio("en").profile, id: getPortfolio("id").profile }} />;
 };
 
 export default Home;

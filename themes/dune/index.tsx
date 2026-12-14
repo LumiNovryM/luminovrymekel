@@ -5,7 +5,16 @@ import { display, mono, sans } from "./fonts";
 import Header from "./header";
 import Hero from "./hero";
 import { Grain } from "./parts";
-import { Arsenal, Contact, Dossier, Footer, Freelance, Record, Services, Work } from "./sections";
+import {
+  Arsenal,
+  Contact,
+  Dossier,
+  Footer,
+  Freelance,
+  Record,
+  Services,
+  Work,
+} from "./sections";
 
 /**
  * Tema Dune: alter ego Saint Laurent.
@@ -26,7 +35,7 @@ const DuneTheme = ({ data }: ThemeProps) => (
       <Arsenal data={data} />
       <Contact data={data} />
     </main>
-    <Footer data={data} />
+    <Footer data={data} themeId="dune" />
     <Grain />
   </div>
 );

@@ -1,5 +1,7 @@
 import Image from "next/image";
 import type { Freelance, Service } from "@/content/types";
+import { useCopy } from "@/lib/i18n/locale-context";
+import { COPY } from "../copy";
 
 /**
  * Jasa freelance. Daftar baris (bukan kartu) supaya cepat dipindai klien:
@@ -14,6 +16,7 @@ const Services = ({
   availability: string;
   freelance: Freelance;
 }) => {
+  const t = useCopy(COPY);
   return (
     <section
       id="services"
@@ -24,11 +27,20 @@ const Services = ({
         <header className="flex flex-wrap items-end justify-between gap-6">
           <div>
             <p className="flex items-center gap-2 text-[16px] font-bold text-[#a058e0]">
-              <Image src="/assets/Sharinggan-Image.png" alt="" width={28} height={28} />
-              SERVICES
+              <Image
+                src="/assets/Sharinggan-Image.png"
+                alt=""
+                width={28}
+                height={28}
+              />
+              {t.servicesKicker}
             </p>
-            <h2 id="sasuke-services-title" className="mt-4 text-[28px] font-medium sm:text-[32px]">
-              What I can build <span className="text-[#a058e0]">for you.</span>
+            <h2
+              id="sasuke-services-title"
+              className="mt-4 text-[28px] font-medium sm:text-[32px]"
+            >
+              {t.servicesTitle[0]}
+              <span className="text-[#a058e0]">{t.servicesTitle[1]}</span>
             </h2>
           </div>
           <a
@@ -46,10 +58,16 @@ const Services = ({
               key={service.id}
               className="grid gap-3 border-b border-[#351d4f] py-8 transition-colors hover:bg-white/[0.02] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-12"
             >
-              <h3 className="text-xl font-semibold sm:text-2xl">{service.title}</h3>
+              <h3 className="text-xl font-semibold sm:text-2xl">
+                {service.title}
+              </h3>
               <div>
-                <p className="text-[16px] leading-relaxed text-[#c4c1d4]">{service.description}</p>
-                <p className="mt-3 text-[13px] text-[#c9a8ff]">{service.tools.join("  ·  ")}</p>
+                <p className="text-[16px] leading-relaxed text-[#c4c1d4]">
+                  {service.description}
+                </p>
+                <p className="mt-3 text-[13px] text-[#c9a8ff]">
+                  {service.tools.join("  ·  ")}
+                </p>
               </div>
             </li>
           ))}
@@ -58,21 +76,30 @@ const Services = ({
         {/* Detail freelance: cara kerja + job yang sudah selesai */}
         <div id="freelance" className="mt-24 scroll-mt-24">
           <p className="text-[16px] font-bold text-[#a058e0]">FREELANCE</p>
-          <p className="mt-4 max-w-3xl text-[20px] leading-relaxed text-[#e4e0f0] sm:text-[22px]">{freelance.intro}</p>
-          <p className="mt-3 text-[14px] text-[#9d97b3]">{freelance.languages}</p>
+          <p className="mt-4 max-w-3xl text-[20px] leading-relaxed text-[#e4e0f0] sm:text-[22px]">
+            {freelance.intro}
+          </p>
+          <p className="mt-3 text-[14px] text-[#9d97b3]">
+            {freelance.languages}
+          </p>
 
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {freelance.process.map((step, index) => (
               <li key={step.title} className="border-t-2 border-[#a058e0] pt-4">
                 <p className="text-[13px] text-[#c9a8ff]">0{index + 1}</p>
                 <p className="mt-1 text-lg font-semibold">{step.title}</p>
-                <p className="mt-1 text-[15px] leading-relaxed text-[#c4c1d4]">{step.detail}</p>
+                <p className="mt-1 text-[15px] leading-relaxed text-[#c4c1d4]">
+                  {step.detail}
+                </p>
               </li>
             ))}
           </ol>
 
           <h3 className="mt-16 text-[20px] font-medium sm:text-[24px]">
-            Recent jobs <span className="text-[15px] text-[#9d97b3]">· client names kept private</span>
+            {t.recentJobs}{" "}
+            <span className="text-[15px] text-[#9d97b3]">
+              {t.clientsPrivate}
+            </span>
           </h3>
           <ul className="mt-6 border-t border-[#351d4f]">
             {freelance.jobs.map((job) => (
@@ -83,12 +110,16 @@ const Services = ({
                 <span className="text-[14px] text-[#c9a8ff]">{job.code}</span>
                 <div>
                   <p className="text-lg font-semibold">{job.title}</p>
-                  <p className="mt-1 text-[15px] leading-relaxed text-[#c4c1d4]">{job.summary}</p>
+                  <p className="mt-1 text-[15px] leading-relaxed text-[#c4c1d4]">
+                    {job.summary}
+                  </p>
                 </div>
                 <div className="text-[14px]">
                   <p className="text-[#c9a8ff]">{job.field}</p>
                   <p className="mt-1 text-[#c4c1d4]">{job.deliverables}</p>
-                  <p className="mt-1 text-[13px] text-[#9d97b3]">{job.tools.join("  ·  ")}</p>
+                  <p className="mt-1 text-[13px] text-[#9d97b3]">
+                    {job.tools.join("  ·  ")}
+                  </p>
                 </div>
               </li>
             ))}

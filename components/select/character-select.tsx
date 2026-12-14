@@ -6,19 +6,49 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useLastTheme } from "@/lib/theme/use-last-theme";
 import { saveLastTheme } from "@/lib/theme/storage";
-import {
-  SIMPLE_VIEW_HREF,
-  THEMES,
-  themeHref,
-  type ThemeId,
-} from "@/themes/registry";
+import { LOCALES, type Locale } from "@/lib/i18n/locale";
+import { THEMES, simpleHref, themeHref, type ThemeId } from "@/themes/registry";
 import ThemePortrait from "./theme-portrait";
+
+const COPY = {
+  en: {
+    preview: "Preview",
+    lastUsed: " · last used",
+    title: "Choose a theme",
+    lede: "Same content in every theme, switch any time.",
+    themes: "Themes",
+    enter: "Enter",
+    keys: "↑ ↓ choose · Enter to open",
+    simple: "Simple view →",
+    language: "Language",
+  },
+  id: {
+    preview: "Preview",
+    lastUsed: " · terakhir dipakai",
+    title: "Pilih tema",
+    lede: "Isinya sama di semua tema, dan bisa diganti kapan saja.",
+    themes: "Tema",
+    enter: "Masuk ke",
+    keys: "↑ ↓ pilih · Enter masuk",
+    simple: "Versi simpel →",
+    language: "Bahasa",
+  },
+} satisfies Record<Locale, Record<string, string>>;
 
 /**
  * Character select: pilih tema seperti memilih petarung.
  * Keyboard: ←/→/↑/↓ atau angka 1-9 untuk pilih, Enter untuk masuk.
  */
-const CharacterSelect = ({ name }: { name: string }) => {
+const CharacterSelect = ({
+  name,
+  locale,
+  onLocaleChange,
+}: {
+  name: string;
+  locale: Locale;
+  onLocaleChange: (locale: Locale) => void;
+}) => {
+  const t = COPY[locale];
   const router = useRouter();
   const reduceMotion = useReducedMotion();
   const lastTheme = useLastTheme();
@@ -31,17 +61,20 @@ const CharacterSelect = ({ name }: { name: string }) => {
 
   // Prefetch tema yang sedang disorot supaya masuknya instan
   useEffect(() => {
-    router.prefetch(themeHref(activeId));
-  }, [activeId, router]);
+    router.prefetch(themeHref(activeId, locale));
+  }, [activeId, locale, router]);
 
   const choose = useCallback(
     (id: ThemeId) => {
       if (chosen) return;
       setChosen(id);
       saveLastTheme(id);
-      window.setTimeout(() => router.push(themeHref(id)), reduceMotion ? 0 : 650);
+      window.setTimeout(
+        () => router.push(themeHref(id, locale)),
+        reduceMotion ? 0 : 650,
+      );
     },
-    [chosen, reduceMotion, router],
+    [chosen, locale, reduceMotion, router],
   );
 
   useEffect(() => {
@@ -73,12 +106,15 @@ const CharacterSelect = ({ name }: { name: string }) => {
   return (
     <main className="relative grid min-h-dvh grid-rows-[auto_auto] bg-[#08080a] text-[#f2eee8] lg:grid-cols-[minmax(0,1.65fr)_minmax(360px,1fr)] lg:h-dvh lg:grid-rows-1">
       {/* Panggung: screenshot asli tema yang disorot, dibingkai seperti layar */}
-      <section aria-live="polite" className="relative flex min-h-0 flex-col gap-6 overflow-hidden p-[max(4vw,20px)] lg:gap-10">
+      <section
+        aria-live="polite"
+        className="relative flex min-h-0 flex-col gap-6 overflow-hidden p-[max(4vw,20px)] lg:gap-10"
+      >
         <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] flex justify-between text-white/50">
           <span>
             {pad(activeIndex + 1)} / {pad(THEMES.length)}
           </span>
-          <span className="hidden sm:inline">Preview</span>
+          <span className="hidden sm:inline">{t.preview}</span>
         </p>
 
         <div className="relative flex min-h-0 flex-1 items-center justify-center">
@@ -96,7 +132,11 @@ const CharacterSelect = ({ name }: { name: string }) => {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.45, ease: "easeOut" }}
               >
-                <ThemePortrait id={active.id} sizes="(min-width: 1024px) 60vw, 100vw" priority />
+                <ThemePortrait
+                  id={active.id}
+                  sizes="(min-width: 1024px) 60vw, 100vw"
+                  priority
+                />
               </motion.div>
             </AnimatePresence>
           </motion.div>
@@ -115,10 +155,12 @@ const CharacterSelect = ({ name }: { name: string }) => {
               {active.name}
             </h2>
             <div className="lg:max-w-[42%] lg:pb-2 lg:text-right">
-              <p className="text-[16px] leading-relaxed text-white/75">{active.tagline}</p>
+              <p className="text-[16px] leading-relaxed text-white/75">
+                {active.tagline[locale]}
+              </p>
               <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] mt-2 text-white/45">
-                {active.controls}
-                {lastTheme === active.id && " · terakhir dipakai"}
+                {active.controls[locale]}
+                {lastTheme === active.id && t.lastUsed}
               </p>
             </div>
           </motion.div>
@@ -128,18 +170,53 @@ const CharacterSelect = ({ name }: { name: string }) => {
       {/* Roster */}
       <aside className="flex flex-col gap-8 border-t border-white/10 p-[max(5vw,20px)] lg:border-l lg:border-t-0 lg:p-10">
         <header>
-          <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] text-white/45">{name}</p>
+          <div className="flex items-center justify-between gap-4">
+            <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] text-white/45">
+              {name}
+            </p>
+            <div
+              role="group"
+              aria-label={t.language}
+              className="flex font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em]"
+            >
+              {LOCALES.map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  lang={option}
+                  aria-pressed={option === locale}
+                  onClick={() => onLocaleChange(option)}
+                  className={`min-h-8 px-2.5 uppercase ring-1 ring-inset transition-colors focus-visible:outline focus-visible:outline-1 focus-visible:outline-white ${
+                    option === locale
+                      ? "bg-[#f2eee8] text-black ring-[#f2eee8]"
+                      : "text-white/55 ring-white/15 hover:text-white"
+                  }`}
+                >
+                  {option}
+                </button>
+              ))}
+            </div>
+          </div>
           <h1 className="mt-3 font-[family-name:var(--font-inter-tight)] text-[40px] font-extralight leading-none tracking-[-0.04em]">
-            Pilih tema
+            {t.title}
           </h1>
-          <p className="mt-3 text-[15px] text-white/55">Isinya sama di semua tema, dan bisa diganti kapan saja.</p>
+          <p className="mt-3 text-[15px] text-white/55">{t.lede}</p>
         </header>
 
-        <ul className="flex flex-col border-t border-white/10" role="listbox" aria-label="Tema">
+        <ul
+          className="flex flex-col border-t border-white/10"
+          role="listbox"
+          aria-label={t.themes}
+        >
           {THEMES.map((theme, index) => {
             const isActive = theme.id === activeId;
             return (
-              <li key={theme.id} role="option" aria-selected={isActive} className="border-b border-white/10">
+              <li
+                key={theme.id}
+                role="option"
+                aria-selected={isActive}
+                className="border-b border-white/10"
+              >
                 <button
                   type="button"
                   onMouseEnter={() => setFocusId(theme.id)}
@@ -153,10 +230,16 @@ const CharacterSelect = ({ name }: { name: string }) => {
                     aria-hidden
                     className={`absolute inset-y-0 left-0 w-px bg-white transition-opacity ${isActive ? "opacity-100" : "opacity-0"}`}
                   />
-                  <span className={`font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] pl-3 ${isActive ? "text-white" : "text-white/40"}`}>{pad(index + 1)}</span>
+                  <span
+                    className={`font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] pl-3 ${isActive ? "text-white" : "text-white/40"}`}
+                  >
+                    {pad(index + 1)}
+                  </span>
                   <span
                     className={`relative block aspect-[16/10] overflow-hidden ring-1 transition-[filter] ${
-                      isActive ? "ring-white/40" : "ring-white/10 grayscale-[0.6] group-hover:grayscale-0"
+                      isActive
+                        ? "ring-white/40"
+                        : "ring-white/10 grayscale-[0.6] group-hover:grayscale-0"
                     }`}
                   >
                     <ThemePortrait id={theme.id} sizes="208px" />
@@ -165,7 +248,9 @@ const CharacterSelect = ({ name }: { name: string }) => {
                     <span className="block font-[family-name:var(--font-inter-tight)] text-[22px] font-light leading-tight tracking-[-0.02em]">
                       {theme.name}
                     </span>
-                    <span className="mt-0.5 block truncate text-[13px] text-white/50">{theme.description}</span>
+                    <span className="mt-0.5 block truncate text-[13px] text-white/50">
+                      {theme.description[locale]}
+                    </span>
                   </span>
                 </button>
               </li>
@@ -178,16 +263,24 @@ const CharacterSelect = ({ name }: { name: string }) => {
           onClick={() => choose(activeId)}
           className="group flex min-h-13 items-center justify-between bg-[#f2eee8] px-5 py-3.5 text-[16px] font-medium text-black transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          Masuk ke {active.name}
-          <span aria-hidden className="transition-transform group-hover:translate-x-1">
+          {t.enter} {active.name}
+          <span
+            aria-hidden
+            className="transition-transform group-hover:translate-x-1"
+          >
             →
           </span>
         </button>
 
         <div className="mt-auto flex flex-wrap items-center justify-between gap-3">
-          <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] hidden text-white/40 sm:block">↑ ↓ pilih · Enter masuk</p>
-          <Link href={SIMPLE_VIEW_HREF} className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] text-white/55 underline-offset-4 hover:text-white hover:underline">
-            Versi simpel →
+          <p className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] hidden text-white/40 sm:block">
+            {t.keys}
+          </p>
+          <Link
+            href={simpleHref(locale)}
+            className="font-[family-name:var(--font-mono-code)] text-[11px] uppercase tracking-[0.12em] text-white/55 underline-offset-4 hover:text-white hover:underline"
+          >
+            {t.simple}
           </Link>
         </div>
       </aside>
@@ -198,7 +291,10 @@ const CharacterSelect = ({ name }: { name: string }) => {
           <motion.div
             aria-hidden
             className="pointer-events-none fixed inset-0 z-40"
-            style={{ background: THEMES.find((theme) => theme.id === chosen)?.preview.background }}
+            style={{
+              background: THEMES.find((theme) => theme.id === chosen)?.preview
+                .background,
+            }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 0.5, delay: 0.15 }}

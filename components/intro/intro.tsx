@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { Profile } from "@/content/types";
+import type { Locale } from "@/lib/i18n/locale";
 import ThemePortrait from "@/components/select/theme-portrait";
 import { THEMES } from "@/themes/registry";
 
@@ -28,7 +29,20 @@ const TIMELINE: { phase: Phase; at: number }[] = [
 const CUT_MS = 520;
 const END_MS = 5900;
 
-const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) => {
+const SKIP_LABEL: Record<Locale, string> = {
+  en: "Skip intro",
+  id: "Lewati intro",
+};
+
+const Intro = ({
+  profile,
+  locale,
+  onDone,
+}: {
+  profile: Profile;
+  locale: Locale;
+  onDone: () => void;
+}) => {
   const reduceMotion = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("line");
   const [cut, setCut] = useState(0);
@@ -45,9 +59,13 @@ const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) =>
       finish();
       return;
     }
-    const timers = TIMELINE.map(({ phase: next, at }) => window.setTimeout(() => setPhase(next), at));
+    const timers = TIMELINE.map(({ phase: next, at }) =>
+      window.setTimeout(() => setPhase(next), at),
+    );
     THEMES.forEach((_, index) => {
-      timers.push(window.setTimeout(() => setCut(index), 3300 + index * CUT_MS));
+      timers.push(
+        window.setTimeout(() => setCut(index), 3300 + index * CUT_MS),
+      );
     });
     timers.push(window.setTimeout(finish, END_MS));
     return () => timers.forEach(window.clearTimeout);
@@ -81,7 +99,10 @@ const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) =>
           scaleX: phase === "line" ? 1 : 1,
           opacity: phase === "line" ? 1 : 0,
         }}
-        transition={{ duration: phase === "line" ? 0.65 : 0.2, ease: [0.7, 0, 0.2, 1] }}
+        transition={{
+          duration: phase === "line" ? 0.65 : 0.2,
+          ease: [0.7, 0, 0.2, 1],
+        }}
       />
 
       {/* 2. nama, di balik kelopak */}
@@ -99,9 +120,17 @@ const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) =>
                     className="block"
                     initial={{ y: "105%" }}
                     animate={{ y: phase === "open" ? "0%" : "105%" }}
-                    transition={{ duration: 0.9, delay: 0.25 + lineIndex * 0.14, ease: [0.2, 0.8, 0.2, 1] }}
+                    transition={{
+                      duration: 0.9,
+                      delay: 0.25 + lineIndex * 0.14,
+                      ease: [0.2, 0.8, 0.2, 1],
+                    }}
                   >
-                    {lineIndex === 1 ? <span className="font-semibold">{line}</span> : line}
+                    {lineIndex === 1 ? (
+                      <span className="font-semibold">{line}</span>
+                    ) : (
+                      line
+                    )}
                   </motion.span>
                 </span>
               ))}
@@ -173,7 +202,7 @@ const Intro = ({ profile, onDone }: { profile: Profile; onDone: () => void }) =>
         }}
         className="absolute right-4 top-4 z-10 min-h-11 rounded-full border border-white/25 bg-black/40 px-5 text-sm text-white/80 backdrop-blur hover:bg-white hover:text-black focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
       >
-        Lewati intro
+        {SKIP_LABEL[locale]}
       </button>
     </div>
   );

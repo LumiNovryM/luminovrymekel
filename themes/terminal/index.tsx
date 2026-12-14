@@ -1,10 +1,26 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { useRouter } from "next/navigation";
 import type { ThemeProps } from "@/themes/types";
-import { SELECT_HREF, SIMPLE_VIEW_HREF, themeHref } from "@/themes/registry";
-import { COMMANDS, Cmd, NotFound, TerminalContext, complete } from "./commands";
+import { useCopy, useLocale } from "@/lib/i18n/locale-context";
+import type { Locale } from "@/lib/i18n/locale";
+import { selectHref, simpleHref, themeHref } from "@/themes/registry";
+import {
+  COMMANDS,
+  Cmd,
+  NotFound,
+  T,
+  TerminalContext,
+  complete,
+} from "./commands";
 import styles from "./crt.module.css";
 import { vt } from "./fonts";
 
@@ -16,7 +32,18 @@ import { vt } from "./fonts";
 
 type Entry = { id: number; input?: string; output: ReactNode };
 
-const QUICK = ["help", "services", "jobs", "projects", "hire", "about", "experience", "skills", "cv", "themes"];
+const QUICK = [
+  "help",
+  "services",
+  "jobs",
+  "projects",
+  "hire",
+  "about",
+  "experience",
+  "skills",
+  "cv",
+  "themes",
+];
 
 const Prompt = () => (
   <span className="shrink-0 select-none">
@@ -30,7 +57,7 @@ const Prompt = () => (
 const NOOP = () => {};
 
 /** Layar pembuka: neofetch + petunjuk */
-const welcomeEntries = (data: ThemeProps["data"]): Entry[] => [
+const welcomeEntries = (data: ThemeProps["data"], locale: Locale): Entry[] => [
   {
     id: 0,
     input: "neofetch",
@@ -44,10 +71,17 @@ const welcomeEntries = (data: ThemeProps["data"]): Entry[] => [
           goTheme: NOOP,
           goSimple: NOOP,
           goSelect: NOOP,
+          locale,
+          goLocale: NOOP,
         })}
         <p>
-          Need something built? Try <Cmd run="services" /> or <Cmd run="hire" />. Type <Cmd run="help" /> for
-          everything else, or click any underlined word.
+          {T[locale].welcomeA}
+          <Cmd run="services" />
+          {T[locale].welcomeB}
+          <Cmd run="hire" />
+          {T[locale].welcomeC}
+          <Cmd run="help" />
+          {T[locale].welcomeD}
         </p>
       </div>
     ),
@@ -56,11 +90,15 @@ const welcomeEntries = (data: ThemeProps["data"]): Entry[] => [
 
 const TerminalTheme = ({ data }: ThemeProps) => {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useCopy(T);
   const inputRef = useRef<HTMLInputElement>(null);
   const bottomRef = useRef<HTMLDivElement>(null);
   const nextId = useRef(1);
   const [value, setValue] = useState("");
-  const [entries, setEntries] = useState<Entry[]>(() => welcomeEntries(data));
+  const [entries, setEntries] = useState<Entry[]>(() =>
+    welcomeEntries(data, locale),
+  );
   const [history, setHistory] = useState<string[]>([]);
   const [cursor, setCursor] = useState<number | null>(null);
 
@@ -83,7 +121,7 @@ const TerminalTheme = ({ data }: ThemeProps) => {
       const [name, ...args] = input.split(/\s+/);
       const command = COMMANDS[name.toLowerCase()];
       if (!command) {
-        push({ input, output: <NotFound name={name} /> });
+        push({ input, output: <NotFound name={name} locale={locale} /> });
         return;
       }
       let cleared = false;
@@ -94,9 +132,11 @@ const TerminalTheme = ({ data }: ThemeProps) => {
         clear: () => {
           cleared = true;
         },
-        goTheme: (id) => router.push(themeHref(id)),
-        goSimple: () => router.push(SIMPLE_VIEW_HREF),
-        goSelect: () => router.push(SELECT_HREF),
+        goTheme: (id) => router.push(themeHref(id, locale)),
+        goSimple: () => router.push(simpleHref(locale)),
+        goSelect: () => router.push(selectHref(locale)),
+        locale,
+        goLocale: (next) => router.push(themeHref("terminal", next)),
       });
       if (cleared) {
         setEntries([]);
@@ -104,7 +144,7 @@ const TerminalTheme = ({ data }: ThemeProps) => {
       }
       push({ input, output });
     },
-    [data, history, push, router],
+    [data, history, locale, push, router],
   );
 
   useEffect(() => {
@@ -120,7 +160,8 @@ const TerminalTheme = ({ data }: ThemeProps) => {
     if (event.key === "ArrowUp") {
       event.preventDefault();
       if (history.length === 0) return;
-      const next = cursor === null ? history.length - 1 : Math.max(0, cursor - 1);
+      const next =
+        cursor === null ? history.length - 1 : Math.max(0, cursor - 1);
       setCursor(next);
       setValue(history[next]);
     } else if (event.key === "ArrowDown") {
@@ -139,7 +180,12 @@ const TerminalTheme = ({ data }: ThemeProps) => {
       const result = complete(value, data);
       setValue(result.value);
       if (result.options.length > 1) {
-        push({ input: value, output: <p className="text-[#3f9a5a]">{result.options.join("   ")}</p> });
+        push({
+          input: value,
+          output: (
+            <p className="text-[#3f9a5a]">{result.options.join("   ")}</p>
+          ),
+        });
       }
     } else if (event.ctrlKey && event.key.toLowerCase() === "l") {
       event.preventDefault();
@@ -154,7 +200,9 @@ const TerminalTheme = ({ data }: ThemeProps) => {
 
   return (
     <TerminalContext.Provider value={{ execute }}>
-      <div className={`${styles.room} ${vt.variable} font-[family-name:var(--font-vt)] text-[19px] leading-[1.25] sm:text-[22px]`}>
+      <div
+        className={`${styles.room} ${vt.variable} font-[family-name:var(--font-vt)] text-[19px] leading-[1.25] sm:text-[22px]`}
+      >
         <h1 className="sr-only">
           {data.profile.name}, {data.profile.role}
         </h1>
@@ -162,12 +210,20 @@ const TerminalTheme = ({ data }: ThemeProps) => {
           <div className={styles.screen}>
             {/* Baris status */}
             <header className={styles.status}>
-              <span className="truncate">LUMI-PORTFOLIO  TTY1</span>
+              <span className="truncate">LUMI-PORTFOLIO TTY1</span>
               <span className="flex shrink-0 gap-5">
-                <a href={SIMPLE_VIEW_HREF} className="hidden sm:inline">
-                  SIMPLE VIEW
+                <a href={simpleHref(locale)} className="hidden sm:inline">
+                  {t.statusSimple}
                 </a>
-                <a href={SELECT_HREF}>SWITCH THEME</a>
+                <button
+                  type="button"
+                  onClick={() =>
+                    execute(`lang ${locale === "en" ? "id" : "en"}`)
+                  }
+                >
+                  {locale === "en" ? "ID" : "EN"}
+                </button>
+                <a href={selectHref(locale)}>{t.statusSwitch}</a>
               </span>
             </header>
 
@@ -175,7 +231,8 @@ const TerminalTheme = ({ data }: ThemeProps) => {
             <main
               className="relative z-[1] min-h-0 flex-1 overflow-y-auto px-4 py-4 sm:px-7 sm:py-5"
               onClick={() => {
-                if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
+                if (!window.getSelection()?.toString())
+                  inputRef.current?.focus({ preventScroll: true });
               }}
             >
               <div className="grid gap-4">
@@ -187,7 +244,9 @@ const TerminalTheme = ({ data }: ThemeProps) => {
                         <span className="break-all">{entry.input}</span>
                       </p>
                     )}
-                    {entry.output && <div className="min-w-0">{entry.output}</div>}
+                    {entry.output && (
+                      <div className="min-w-0">{entry.output}</div>
+                    )}
                   </section>
                 ))}
 
@@ -201,7 +260,7 @@ const TerminalTheme = ({ data }: ThemeProps) => {
                 >
                   <label htmlFor="terminal-input">
                     <Prompt />
-                    <span className="sr-only">Command</span>
+                    <span className="sr-only">{t.command}</span>
                   </label>
                   <span className="relative min-w-0 flex-1">
                     <span aria-hidden className="whitespace-pre">
@@ -232,11 +291,16 @@ const TerminalTheme = ({ data }: ThemeProps) => {
 
             {/* Command cepat, gaya tombol fungsi terminal lama */}
             <nav
-              aria-label="Quick commands"
+              aria-label={t.quickCommands}
               className="relative z-[1] flex shrink-0 gap-2 overflow-x-auto border-t border-[#8dffaa]/25 px-3 py-2 sm:px-6"
             >
               {QUICK.map((command, index) => (
-                <button key={command} type="button" onClick={() => execute(command)} className={styles.key}>
+                <button
+                  key={command}
+                  type="button"
+                  onClick={() => execute(command)}
+                  className={styles.key}
+                >
                   <b>F{index + 1}</b>
                   {command.toUpperCase()}
                 </button>
