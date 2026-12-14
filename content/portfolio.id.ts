@@ -163,6 +163,12 @@ export const portfolioId: Portfolio = {
     intro:
       "Di luar pekerjaan full-time, saya menerima freelance: website, scraping, olah data, peta, AI, sampai joki tugas dan dokumen. Kirim brief singkat, nanti saya balas dengan scope, harga, dan timeline.",
     languages: "Bahasa Indonesia & English",
+    stats: [
+      { value: "4+", label: "tahun membangun web app" },
+      { value: "3+", label: "tahun freelance di Upwork" },
+      { value: "7", label: "job freelance selesai" },
+      { value: "15", label: "project di portfolio ini" },
+    ],
     process: [
       {
         title: "Brief",
@@ -369,6 +375,83 @@ export const portfolioId: Portfolio = {
       ...en.projects[4],
       description:
         "Dashboard admin untuk mengelola produk, pesanan, dan pelanggan.",
+    },
+    {
+      ...en.projects[5],
+      context: "Frontend Next.js dan API .NET 8, dua repository",
+      description: "Sistem manajemen karyawan dengan tabel data responsif di atas API ASP.NET Core yang terpisah.",
+      highlights: [
+        "Pagination, pencarian, sorting, dan filter di sisi server lewat EF Core, jadi hanya halaman yang diminta yang keluar dari database.",
+        "Frontend Next.js 15 dengan shadcn/ui dan TanStack Table, detail tampil di side sheet.",
+        "API dengan pola repository dan service layer, AutoMapper, dan dokumentasi Swagger.",
+      ],
+    },
+    {
+      ...en.projects[6],
+      context: "Project pribadi",
+      description:
+        "Deverse, aplikasi komunitas ala Discord dengan chat teks, panggilan suara dan video, share screen, dan kirim file.",
+      highlights: [
+        "Pesan realtime dengan Socket.IO; panggilan dan share screen lewat LiveKit.",
+        "Autentikasi dengan Clerk, upload file dengan UploadThing, data lewat Prisma.",
+      ],
+    },
+    {
+      ...en.projects[7],
+      context: "Asisten AI pribadi",
+      description:
+        "Asisten AI pribadi yang bisa diajak ngobrol lewat Telegram atau suara, terhubung ke agent lokal yang bisa mengotomasi tugas di Windows.",
+      highlights: ["GPT untuk percakapan, Whisper untuk suara.", "Agent lokal untuk otomasi Windows, dengan alur MCP dan LangChain."],
+    },
+    {
+      ...en.projects[8],
+      context: "Tool scraping",
+      description:
+        "Tool command-line yang mengumpulkan berita per kata kunci, membuka tiap link sampai artikel aslinya, lalu export ke Excel beserta grafik.",
+      highlights: [
+        "Tiga tahap (collect, content, export) yang masing-masing bisa dihentikan dan dilanjutkan.",
+        "Mode uji untuk data satu bulan dan proses ulang untuk artikel yang gagal.",
+      ],
+    },
+    {
+      ...en.projects[9],
+      context: "Starter yang bisa dipakai ulang",
+      description: "Starter untuk aplikasi bisnis: REST API .NET 8 dengan autentikasi dan web UI Blazor, semuanya jalan di Docker.",
+      highlights: [
+        "Clean architecture dengan repository pattern, dependency injection, FluentValidation, dan Serilog.",
+        "Autentikasi dan otorisasi JWT, dokumentasi Swagger, SQL Server lewat EF Core.",
+      ],
+    },
+    {
+      ...en.projects[10],
+      context: "Web app Laravel",
+      description: "Aplikasi asesmen online dengan Laravel, aman dari submit ganda saat ramai.",
+      highlights: ["Race condition ditangani dengan transaksi database dan row locking (SELECT … FOR UPDATE)."],
+    },
+    {
+      ...en.projects[11],
+      context: "Platform BK sekolah",
+      description: "Layanan bimbingan dan konseling untuk sekolah: web app sebagai sistem utama dan aplikasi mobile untuk siswa.",
+      highlights: [
+        "Sesi konseling dengan guru, notifikasi realtime dan email.",
+        "Master data dengan import dan export otomatis, soft delete dan restore, serta monitoring user.",
+      ],
+    },
+    {
+      ...en.projects[12],
+      title: "Aplikasi Apotek",
+      context: "Desktop, mobile, dan API",
+      description: "Sistem apotek dengan aplikasi desktop Windows dan aplikasi mobile Flutter, keduanya terhubung ke satu API ASP.NET Core.",
+    },
+    {
+      ...en.projects[13],
+      context: "Web app Laravel",
+      description: "Aplikasi chat web dengan pesan realtime antar pengguna, dibangun dengan Laravel dan Pusher.",
+    },
+    {
+      ...en.projects[14],
+      context: "Tooling database",
+      description: "Script shell untuk backup MySQL InnoDB Cluster, dibuat saat bekerja di support database.",
     },
   ],
 

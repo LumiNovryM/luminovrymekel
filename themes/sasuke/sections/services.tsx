@@ -83,6 +83,15 @@ const Services = ({
             {freelance.languages}
           </p>
 
+          <dl className="mt-10 grid grid-cols-2 gap-6 lg:grid-cols-4">
+            {freelance.stats.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse justify-end gap-1">
+                <dt className="text-[14px] text-[#9d97b3]">{stat.label}</dt>
+                <dd className="text-[44px] font-semibold leading-none text-[#a058e0] sm:text-[52px]">{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
+
           <ol className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {freelance.process.map((step, index) => (
               <li key={step.title} className="border-t-2 border-[#a058e0] pt-4">
