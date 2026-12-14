@@ -34,12 +34,12 @@ export const THEMES = [
   {
     id: "terminal",
     name: "Terminal",
-    tagline: "Satu prompt. Ketik help, sisanya terserah lu.",
-    description: "Portfolio sebagai shell: history, tab completion, dan beberapa command tersembunyi.",
+    tagline: "Monitor fosfor hijau tahun 80-an. Ketik help, sisanya terserah lu.",
+    description: "Monitor CRT fosfor hijau: command, history, tab completion, dan command tersembunyi.",
     status: "ready",
     controls: "Keyboard",
-    switcher: "top-right",
-    preview: { background: "#13161a", foreground: "#cfd6d0", accent: "#8fd694" },
+    switcher: "none",
+    preview: { background: "#031309", foreground: "#8dffaa", accent: "#c6ffcf" },
   },
   {
     id: "dune",

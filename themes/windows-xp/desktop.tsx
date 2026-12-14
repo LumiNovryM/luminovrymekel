@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import Image from "next/image";
 import { AnimatePresence } from "motion/react";
 import type { Portfolio } from "@/content/types";
 import { APPS, type AppId } from "./apps";
@@ -8,6 +9,7 @@ import Icon from "./icons";
 import StartMenu from "./start-menu";
 import XpWindow, { type WindowRect } from "./window";
 import styles from "./xp.module.css";
+import wallpaper from "@/public/assets/xp/wallpaper.webp";
 
 type Win = {
   key: string;
@@ -31,35 +33,18 @@ const DESKTOP_ICONS: { app: AppId; label: string }[] = [
   { app: "recycle", label: "Recycle Bin" },
 ];
 
+/** Bukit hijau & langit, dirender dari SVG noise jadi gambar (bukan aset Microsoft) */
 const Wallpaper = () => (
-  <svg className={styles.wallpaper} viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
-    <defs>
-      <linearGradient id="xp-wall-sky" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#1f63d1" />
-        <stop offset="0.55" stopColor="#6aa8ee" />
-        <stop offset="1" stopColor="#bfe0fb" />
-      </linearGradient>
-      <linearGradient id="xp-wall-hill" x1="0" y1="0" x2="0.2" y2="1">
-        <stop offset="0" stopColor="#6cc63a" />
-        <stop offset="1" stopColor="#2c7a12" />
-      </linearGradient>
-      <linearGradient id="xp-wall-hill-far" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stopColor="#8fd16a" />
-        <stop offset="1" stopColor="#4f9a2a" />
-      </linearGradient>
-    </defs>
-    <rect width="1600" height="1000" fill="url(#xp-wall-sky)" />
-    <g fill="#fff">
-      <ellipse cx="300" cy="200" rx="210" ry="38" opacity="0.7" />
-      <ellipse cx="400" cy="178" rx="120" ry="36" opacity="0.8" />
-      <ellipse cx="1180" cy="140" rx="260" ry="34" opacity="0.55" />
-      <ellipse cx="1300" cy="118" rx="130" ry="30" opacity="0.7" />
-      <ellipse cx="820" cy="320" rx="170" ry="22" opacity="0.4" />
-    </g>
-    <path d="M-50 760 C300 640 700 650 1000 700 C1250 740 1450 700 1650 650 L1650 1000 L-50 1000 Z" fill="url(#xp-wall-hill-far)" />
-    <path d="M-50 720 C350 560 900 560 1650 760 L1650 1000 L-50 1000 Z" fill="url(#xp-wall-hill)" />
-    <path d="M-50 720 C350 560 900 560 1650 760" fill="none" stroke="#a6ea74" strokeWidth="5" opacity="0.5" />
-  </svg>
+  <Image
+    src={wallpaper}
+    alt=""
+    fill
+    priority
+    sizes="100vw"
+    placeholder="blur"
+    className={styles.wallpaper}
+    style={{ objectFit: "cover", objectPosition: "50% 60%" }}
+  />
 );
 
 const Clock = () => {
