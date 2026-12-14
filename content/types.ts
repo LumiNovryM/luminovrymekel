@@ -1,0 +1,77 @@
+/**
+ * Bentuk data portfolio. Semua tema membaca data lewat tipe ini,
+ * jadi tambah field di sini dulu sebelum dipakai di tema mana pun.
+ */
+
+export type SocialLink = {
+  id: "github" | "linkedin" | "email" | "website" | "dribbble" | "behance";
+  label: string;
+  href: string;
+  /** Teks pendek yang enak ditampilkan, mis. "github.com/LumiNovryM" */
+  handle: string;
+};
+
+export type Profile = {
+  name: string;
+  /** Jabatan utama, tampil paling besar */
+  role: string;
+  /** Skill sampingan, mis. design */
+  secondaryRole: string;
+  /** Satu kalimat headline */
+  tagline: string;
+  /** Paragraf pendek untuk section About */
+  summary: string;
+  location: string;
+  email: string;
+  availability: string;
+  /** Path foto/avatar netral (bukan aset khusus tema) */
+  avatar?: string;
+};
+
+export type Experience = {
+  company: string;
+  role: string;
+  /** Teks bebas, mis. "Jan 2024 – Sekarang" */
+  period: string;
+  location?: string;
+  highlights: string[];
+  stack?: string[];
+};
+
+export type Skill = {
+  name: string;
+  description: string;
+  /** Path ikon di /public, opsional */
+  icon?: string;
+};
+
+export type SkillCategory = {
+  id: "frontend" | "backend" | "infra" | "ai" | "design";
+  label: string;
+  skills: Skill[];
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: "Fullstack" | "Backend" | "Frontend" | "Design" | "AI";
+  description: string;
+  image: string;
+  stack: string[];
+  href?: string;
+  repo?: string;
+};
+
+export type Portfolio = {
+  profile: Profile;
+  socials: SocialLink[];
+  experience: Experience[];
+  skills: SkillCategory[];
+  projects: Project[];
+  cv: {
+    href: string;
+    fileName: string;
+  };
+  /** Link "lihat semua project" */
+  allProjectsHref: string;
+};

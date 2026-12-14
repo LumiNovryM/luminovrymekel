@@ -132,3 +132,21 @@
     @apply font-sans;
   }
 }
+
+/*
+ * Hormati prefers-reduced-motion untuk animasi CSS/Tailwind
+ * (animasi motion/react sudah diatur lewat MotionProvider).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
