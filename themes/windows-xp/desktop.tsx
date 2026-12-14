@@ -1,9 +1,17 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import { AnimatePresence } from "motion/react";
 import type { Portfolio } from "@/content/types";
+import { useCopy } from "@/lib/i18n/locale-context";
+import { COPY, type XpCopy } from "./copy";
 import { APPS, type AppId } from "./apps";
 import Icon from "./icons";
 import StartMenu from "./start-menu";
@@ -21,16 +29,16 @@ type Win = {
   maximized: boolean;
 };
 
-const DESKTOP_ICONS: { app: AppId; label: string }[] = [
-  { app: "about", label: "About Me" },
-  { app: "services", label: "Services" },
-  { app: "experience", label: "Experience" },
-  { app: "skills", label: "Skills" },
-  { app: "projects", label: "Projects" },
-  { app: "contact", label: "Contact" },
-  { app: "cv", label: "CV.pdf" },
-  { app: "readme", label: "Readme.txt" },
-  { app: "recycle", label: "Recycle Bin" },
+const desktopIcons = (t: XpCopy): { app: AppId; label: string }[] => [
+  { app: "about", label: t.places.about },
+  { app: "services", label: t.places.services },
+  { app: "experience", label: t.places.experience },
+  { app: "skills", label: t.places.skills },
+  { app: "projects", label: t.places.projects },
+  { app: "contact", label: t.places.contact },
+  { app: "cv", label: t.cvFile },
+  { app: "readme", label: t.readmeFile },
+  { app: "recycle", label: t.recycleBin },
 ];
 
 /** Bukit hijau & langit, dirender dari SVG noise jadi gambar (bukan aset Microsoft) */
@@ -58,7 +66,13 @@ const Clock = () => {
       window.clearInterval(id);
     };
   }, []);
-  return <time>{now ? now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : ""}</time>;
+  return (
+    <time>
+      {now
+        ? now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })
+        : ""}
+    </time>
+  );
 };
 
 const COMPACT_QUERY = "(max-width: 639px)";
@@ -78,8 +92,17 @@ function useCompact() {
   );
 }
 
-const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: () => void; onShutdown: () => void }) => {
+const Desktop = ({
+  data,
+  onLogOff,
+  onShutdown,
+}: {
+  data: Portfolio;
+  onLogOff: () => void;
+  onShutdown: () => void;
+}) => {
   const compact = useCompact();
+  const t = useCopy(COPY);
   const [windows, setWindows] = useState<Win[]>([]);
   const [selected, setSelected] = useState<AppId | null>(null);
   const [startOpen, setStartOpen] = useState(false);
@@ -87,7 +110,9 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
   const zRef = useRef(10);
   const opened = useRef(0);
 
-  const topKey = windows.filter((win) => !win.minimized).sort((a, b) => b.z - a.z)[0]?.key;
+  const topKey = windows
+    .filter((win) => !win.minimized)
+    .sort((a, b) => b.z - a.z)[0]?.key;
 
   const focus = useCallback((key: string) => {
     setWindows((prev) => {
@@ -95,40 +120,58 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
       if (!target) return prev;
       if (target.z === zRef.current && !target.minimized) return prev;
       zRef.current += 1;
-      return prev.map((win) => (win.key === key ? { ...win, z: zRef.current, minimized: false } : win));
+      return prev.map((win) =>
+        win.key === key ? { ...win, z: zRef.current, minimized: false } : win,
+      );
     });
   }, []);
 
-  const open = useCallback(
-    (app: AppId, payload?: string) => {
-      setStartOpen(false);
-      const key = payload ? `${app}:${payload}` : app;
-      setWindows((prev) => {
-        zRef.current += 1;
-        if (prev.some((win) => win.key === key)) {
-          return prev.map((win) => (win.key === key ? { ...win, z: zRef.current, minimized: false } : win));
-        }
-        const { w, h } = APPS[app].size;
-        const vw = window.innerWidth;
-        const vh = window.innerHeight - 34;
-        const width = Math.min(w, vw - 24);
-        const height = Math.min(h, vh - 24);
-        const cascade = (opened.current++ % 6) * 28;
-        const x = Math.max(12, Math.min((vw - width) / 2 - 80 + cascade, vw - width - 12));
-        const y = Math.max(12, Math.min((vh - height) / 2 - 60 + cascade, vh - height - 12));
-        return [
-          ...prev,
-          { key, app, payload, rect: { x, y, w: width, h: height }, z: zRef.current, minimized: false, maximized: false },
-        ];
-      });
-    },
-    [],
-  );
+  const open = useCallback((app: AppId, payload?: string) => {
+    setStartOpen(false);
+    const key = payload ? `${app}:${payload}` : app;
+    setWindows((prev) => {
+      zRef.current += 1;
+      if (prev.some((win) => win.key === key)) {
+        return prev.map((win) =>
+          win.key === key ? { ...win, z: zRef.current, minimized: false } : win,
+        );
+      }
+      const { w, h } = APPS[app].size;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 34;
+      const width = Math.min(w, vw - 24);
+      const height = Math.min(h, vh - 24);
+      const cascade = (opened.current++ % 6) * 28;
+      const x = Math.max(
+        12,
+        Math.min((vw - width) / 2 - 80 + cascade, vw - width - 12),
+      );
+      const y = Math.max(
+        12,
+        Math.min((vh - height) / 2 - 60 + cascade, vh - height - 12),
+      );
+      return [
+        ...prev,
+        {
+          key,
+          app,
+          payload,
+          rect: { x, y, w: width, h: height },
+          z: zRef.current,
+          minimized: false,
+          maximized: false,
+        },
+      ];
+    });
+  }, []);
 
   const update = (key: string, patch: Partial<Win>) =>
-    setWindows((prev) => prev.map((win) => (win.key === key ? { ...win, ...patch } : win)));
+    setWindows((prev) =>
+      prev.map((win) => (win.key === key ? { ...win, ...patch } : win)),
+    );
 
-  const close = (key: string) => setWindows((prev) => prev.filter((win) => win.key !== key));
+  const close = (key: string) =>
+    setWindows((prev) => prev.filter((win) => win.key !== key));
 
   // Buka "About Me" otomatis supaya pengunjung langsung lihat isi
   useEffect(() => {
@@ -143,7 +186,8 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setStartOpen(false);
-      if (event.key === "Meta" || (event.ctrlKey && event.key === "Escape")) setStartOpen((prev) => !prev);
+      if (event.key === "Meta" || (event.ctrlKey && event.key === "Escape"))
+        setStartOpen((prev) => !prev);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -155,13 +199,14 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
         className={styles.desktop}
         onPointerDown={(event) => {
           setStartOpen(false);
-          if (!(event.target as Element).closest("button, section")) setSelected(null);
+          if (!(event.target as Element).closest("button, section"))
+            setSelected(null);
         }}
       >
         <Wallpaper />
 
         <ul className={styles.icons} aria-label="Desktop">
-          {DESKTOP_ICONS.map((item) => (
+          {desktopIcons(t).map((item) => (
             <li key={item.app}>
               <button
                 type="button"
@@ -169,7 +214,9 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
                 onClick={() => setSelected(item.app)}
                 onDoubleClick={() => open(item.app)}
                 onKeyDown={(event) => event.key === "Enter" && open(item.app)}
-                onPointerUp={(event) => event.pointerType === "touch" && open(item.app)}
+                onPointerUp={(event) =>
+                  event.pointerType === "touch" && open(item.app)
+                }
               >
                 <Icon name={APPS[item.app].icon} />
                 <span>{item.label}</span>
@@ -183,7 +230,7 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
             .filter((win) => !win.minimized)
             .map((win) => {
               const app = APPS[win.app];
-              const ctx = { data, payload: win.payload, open };
+              const ctx = { data, payload: win.payload, open, t };
               return (
                 <XpWindow
                   key={win.key}
@@ -198,7 +245,9 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
                   onFocus={() => focus(win.key)}
                   onMove={(rect) => update(win.key, { rect })}
                   onMinimize={() => update(win.key, { minimized: true })}
-                  onToggleMaximize={() => update(win.key, { maximized: !win.maximized })}
+                  onToggleMaximize={() =>
+                    update(win.key, { maximized: !win.maximized })
+                  }
                   onClose={() => close(win.key)}
                 >
                   {app.render(ctx)}
@@ -224,12 +273,15 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
             <span style={{ width: 16, height: 16, display: "inline-block" }}>
               <Icon name="info" />
             </span>
-            Welcome
+            {t.welcome}
           </strong>
-          {compact
-            ? "Tap an icon to open it. Everything is also in the Start menu."
-            : "Double-click an icon to open it. Drag windows by the title bar. Other themes live in the Start menu."}
-          <button type="button" className={styles.balloonClose} onClick={() => setBalloon(false)} aria-label="Close tip">
+          {compact ? t.tipCompact : t.tipDesktop}
+          <button
+            type="button"
+            className={styles.balloonClose}
+            onClick={() => setBalloon(false)}
+            aria-label={t.closeTip}
+          >
             ✕
           </button>
         </div>
@@ -255,11 +307,15 @@ const Desktop = ({ data, onLogOff, onShutdown }: { data: Portfolio; onLogOff: ()
                 key={win.key}
                 type="button"
                 className={`${styles.task} ${active ? styles.taskActive : ""}`}
-                onClick={() => (active ? update(win.key, { minimized: true }) : focus(win.key))}
-                title={app.title({ data, payload: win.payload, open })}
+                onClick={() =>
+                  active ? update(win.key, { minimized: true }) : focus(win.key)
+                }
+                title={app.title({ data, payload: win.payload, open, t })}
               >
                 <Icon name={app.icon} />
-                <span>{app.title({ data, payload: win.payload, open })}</span>
+                <span>
+                  {app.title({ data, payload: win.payload, open, t })}
+                </span>
               </button>
             );
           })}

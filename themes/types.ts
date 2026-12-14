@@ -1,8 +1,10 @@
 import type { ComponentType } from "react";
 import type { Portfolio } from "@/content/types";
+import type { Locale } from "@/lib/i18n/locale";
 
 /** Props yang diterima SETIAP tema. Tema tidak boleh import data sendiri. */
 export type ThemeProps = {
+  /** Data sesuai bahasa halaman. Teks UI tema diambil lewat useCopy(). */
   data: Portfolio;
 };
 
@@ -17,13 +19,13 @@ export type ThemeMeta = {
   id: string;
   name: string;
   /** Satu baris, tampil di character select */
-  tagline: string;
+  tagline: Record<Locale, string>;
   /** Kalimat pendek tentang pengalaman tema */
-  description: string;
+  description: Record<Locale, string>;
   /** "ready" = sudah jadi, "wip" = masih placeholder */
   status: "ready" | "wip";
   /** Cara utama berinteraksi, tampil di character select */
-  controls: string;
+  controls: Record<Locale, string>;
   /**
    * Posisi tombol "Ganti tema" supaya tidak menabrak UI tema.
    * "none" = tema punya cara ganti tema sendiri (mis. Start menu XP).

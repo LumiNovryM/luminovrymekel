@@ -1,11 +1,13 @@
 import Image from "next/image";
 import bg from "@/public/assets/Skills-BG.png";
 import type { SkillCategory } from "@/content/types";
+import { useCopy } from "@/lib/i18n/locale-context";
+import { COPY } from "../copy";
 import SkillSlider from "./skill-slider";
 
 const Skills = ({ categories }: { categories: SkillCategory[] }) => {
-  const labels = categories.map((category) => category.label);
-  const subtitle = `Skills Across ${labels.slice(0, -1).join(", ")}, & ${labels.at(-1)}`;
+  const t = useCopy(COPY);
+  const subtitle = t.skillsAcross(categories.map((category) => category.label));
 
   return (
     <div
@@ -20,8 +22,13 @@ const Skills = ({ categories }: { categories: SkillCategory[] }) => {
       {/* Heading */}
       <div className="flex flex-col items-center justify-center mb-12">
         <p className="text-[#a058e0] text-[16px] flex items-center gap-2 font-bold">
-          <Image src="/assets/Sharinggan-Image.png" alt="" width={28} height={28} />
-          SKILLS
+          <Image
+            src="/assets/Sharinggan-Image.png"
+            alt=""
+            width={28}
+            height={28}
+          />
+          {t.skillsKicker}
         </p>
         <Image
           className="h-auto w-full max-w-[500px]"

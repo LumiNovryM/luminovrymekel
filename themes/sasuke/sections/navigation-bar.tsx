@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
+import { useCopy } from "@/lib/i18n/locale-context";
+import { COPY } from "../copy";
 import { summonCrows } from "../effects/crow-transition";
 import {
   NavigationMenu,
@@ -13,17 +15,19 @@ import {
   NavigationMenuList,
 } from "@/components/ui/navigation-menu";
 
-const NAV_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#services", label: "Services" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#contact", label: "Contact" },
-];
+const NAV_IDS = [
+  "home",
+  "about",
+  "services",
+  "experience",
+  "skills",
+  "projects",
+  "contact",
+] as const;
 
 export default function NavigationBar() {
+  const t = useCopy(COPY);
+  const NAV_LINKS = NAV_IDS.map((id) => ({ href: `#${id}`, label: t.nav[id] }));
   const audioRef = useRef<HTMLAudioElement>(null);
   const [isOpen, setIsOpen] = useState(false);
 
@@ -38,7 +42,7 @@ export default function NavigationBar() {
       <button
         type="button"
         onClick={handleHover}
-        aria-label="Aktifkan Sharingan"
+        aria-label={t.sharingan}
         className="rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#a058e0]"
       >
         <Image
@@ -59,9 +63,7 @@ export default function NavigationBar() {
   );
 
   return (
-    <NavigationMenu
-      className="rounded-none top-0 right-0 left-0 z-50 text-white py-4 px-5 sm:px-8 lg:px-11 pb-5 bg-transparent border-b-2 border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[2.2px] font-inter font-medium sticky max-w-none w-full"
-    >
+    <NavigationMenu className="rounded-none top-0 right-0 left-0 z-50 text-white py-4 px-5 sm:px-8 lg:px-11 pb-5 bg-transparent border-b-2 border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.1)] backdrop-blur-[2.2px] font-inter font-medium sticky max-w-none w-full">
       {/* Menu List */}
       <NavigationMenuList className="flex items-center justify-between gap-4 w-full">
         {/* Uchiha Clan & Katakana Name Icon */}
@@ -105,7 +107,7 @@ export default function NavigationBar() {
           {SharinganIcon}
           <button
             type="button"
-            aria-label={isOpen ? "Close menu" : "Open menu"}
+            aria-label={isOpen ? t.closeMenu : t.openMenu}
             aria-expanded={isOpen}
             onClick={() => setIsOpen((prev) => !prev)}
             className="p-1 text-white"

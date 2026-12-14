@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
+import { useCopy } from "@/lib/i18n/locale-context";
+import { COPY } from "./copy";
 import styles from "./xp.module.css";
 
 /**
@@ -15,6 +17,7 @@ const BootScreen = ({
   owner: string;
   onSkip: () => void;
 }) => {
+  const t = useCopy(COPY);
   useEffect(() => {
     const onKey = () => onSkip();
     window.addEventListener("keydown", onKey);
@@ -24,7 +27,7 @@ const BootScreen = ({
   if (stage === "welcome") {
     return (
       <div className={styles.welcome} onClick={onSkip} role="presentation">
-        welcome
+        {t.bootWelcome}
       </div>
     );
   }
@@ -34,9 +37,9 @@ const BootScreen = ({
       <div className={styles.bootMark}>
         <p className={styles.wordmark}>
           Lumi<sup>xp</sup>
-          <small>Portfolio Edition</small>
+          <small>{t.edition}</small>
         </p>
-        <div className={styles.progress} aria-label="Loading">
+        <div className={styles.progress} aria-label={t.loading}>
           <div className={styles.progressBlocks}>
             <span />
             <span />
@@ -46,7 +49,7 @@ const BootScreen = ({
       </div>
       <div className={styles.bootFooter}>
         <span>Copyright © {owner}</span>
-        <span>Click to skip</span>
+        <span>{t.clickToSkip}</span>
       </div>
     </div>
   );

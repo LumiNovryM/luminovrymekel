@@ -8,7 +8,7 @@ import Chidori from "../effects/chidori";
  * Tombol utama hero. Hover/fokus = chidori menyala, klik = suara Sharingan.
  * Pakai <a> biasa supaya tab baru tidak diblokir browser.
  */
-const SharinganButton = ({ href }: { href: string }) => {
+const SharinganButton = ({ href, label }: { href: string; label: string }) => {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [charged, setCharged] = useState(false);
 
@@ -35,7 +35,7 @@ const SharinganButton = ({ href }: { href: string }) => {
           onBlur={() => setCharged(false)}
           className="group relative flex min-h-12 items-center justify-between gap-3 rounded-lg border-2 border-[#351d4f] bg-[#05040c] px-4 text-sm font-medium text-[#b48fd5] transition-colors hover:border-[#a058e0] hover:bg-[#0c0a1b] hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#a058e0]"
         >
-          View my work
+          {label}
           <Image
             className="transition-transform duration-500 ease-in-out group-hover:rotate-360"
             src="/assets/Sharinggan-Image.png"
@@ -47,7 +47,11 @@ const SharinganButton = ({ href }: { href: string }) => {
         </a>
       </Chidori>
 
-      <audio ref={audioRef} src="/assets/sound/sharinggan-effect.mp3" preload="none" />
+      <audio
+        ref={audioRef}
+        src="/assets/sound/sharinggan-effect.mp3"
+        preload="none"
+      />
     </>
   );
 };

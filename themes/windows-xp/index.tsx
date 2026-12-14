@@ -4,7 +4,9 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "motion/react";
 import type { ThemeProps } from "@/themes/types";
-import { SELECT_HREF } from "@/themes/registry";
+import { useCopy, useLocale } from "@/lib/i18n/locale-context";
+import { selectHref } from "@/themes/registry";
+import { COPY } from "./copy";
 import BootScreen from "./boot-screen";
 import Desktop from "./desktop";
 import styles from "./xp.module.css";
@@ -20,6 +22,8 @@ const BOOTED_KEY = "portfolio:xp-booted";
 
 const WindowsXpTheme = ({ data }: ThemeProps) => {
   const router = useRouter();
+  const locale = useLocale();
+  const t = useCopy(COPY);
   const reduceMotion = useReducedMotion();
   const [stage, setStage] = useState<Stage>("boot");
 
@@ -52,14 +56,29 @@ const WindowsXpTheme = ({ data }: ThemeProps) => {
     return (
       <div className={styles.root}>
         <div className={styles.shutdown}>
-          <p>It&apos;s now safe to close this tab.</p>
-          <p style={{ color: "#c9c9c9", fontSize: 15 }}>Thanks for stopping by.</p>
-          <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "center" }}>
-            <button type="button" className={styles.button} onClick={() => setStage("boot")}>
-              Restart
+          <p>{t.safeToClose}</p>
+          <p style={{ color: "#c9c9c9", fontSize: 15 }}>{t.thanks}</p>
+          <div
+            style={{
+              display: "flex",
+              gap: 10,
+              flexWrap: "wrap",
+              justifyContent: "center",
+            }}
+          >
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => setStage("boot")}
+            >
+              {t.restart}
             </button>
-            <button type="button" className={styles.button} onClick={() => router.push(SELECT_HREF)}>
-              Choose another theme
+            <button
+              type="button"
+              className={styles.button}
+              onClick={() => router.push(selectHref(locale))}
+            >
+              {t.chooseTheme}
             </button>
           </div>
         </div>
@@ -70,7 +89,11 @@ const WindowsXpTheme = ({ data }: ThemeProps) => {
   return (
     <>
       {stage === "desktop" ? (
-        <Desktop data={data} onLogOff={() => router.push(SELECT_HREF)} onShutdown={() => setStage("shutdown")} />
+        <Desktop
+          data={data}
+          onLogOff={() => router.push(selectHref(locale))}
+          onShutdown={() => setStage("shutdown")}
+        />
       ) : (
         <div className={styles.root}>
           <BootScreen
