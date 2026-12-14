@@ -16,7 +16,7 @@ import { vt } from "./fonts";
 
 type Entry = { id: number; input?: string; output: ReactNode };
 
-const QUICK = ["help", "services", "projects", "hire", "about", "experience", "skills", "cv", "themes"];
+const QUICK = ["help", "services", "jobs", "projects", "hire", "about", "experience", "skills", "cv", "themes"];
 
 const Prompt = () => (
   <span className="shrink-0 select-none">

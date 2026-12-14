@@ -45,24 +45,52 @@ export const portfolio: Portfolio = {
   services: [
     {
       id: "web",
-      title: "Web apps & dashboards",
+      title: "Websites & web apps",
       description:
-        "Company websites, admin panels and internal tools, built end to end and handed over with documentation.",
+        "Company profiles, landing pages, dashboards, admin panels and internal tools, built end to end with the backend and API behind them.",
       tools: ["Next.js", "React", "Vue / Nuxt", "Laravel", "ASP.NET"],
     },
     {
-      id: "backend",
-      title: "Backend & API integration",
+      id: "scraping",
+      title: "Web scraping & automation",
       description:
-        "REST APIs, authentication, payment or third-party integrations, and the business logic behind them.",
-      tools: [".NET", "Laravel", "Spring Boot", "Node.js"],
+        "Scripts that collect data from news sites, marketplaces or any web page and hand it back as clean Excel or CSV, with charts when you need them.",
+      tools: ["Python", "Requests", "Trafilatura", "openpyxl", "Excel"],
+    },
+    {
+      id: "data",
+      title: "Data processing & statistics",
+      description:
+        "Cleaning survey or research data, computing indicators, and turning the result into tables and charts ready for a report.",
+      tools: ["Stata", "Excel", "Python", "SQL"],
+    },
+    {
+      id: "gis",
+      title: "Maps & GIS",
+      description:
+        "Thematic and distribution maps per district or region, joined with your data and laid out print-ready as PDF or PNG.",
+      tools: ["QGIS", "GeoPackage", "GADM", "Stata"],
+    },
+    {
+      id: "ai",
+      title: "AI agents & consulting",
+      description:
+        "Scoping and building AI assistants for customer service, CRM and marketing, connected to the tools your business already uses.",
+      tools: ["OpenAI API", "Gemini API", "WhatsApp", "Python"],
+    },
+    {
+      id: "assignments",
+      title: "Assignments & documents",
+      description:
+        "Help with programming, data and office assignments, plus tidy Word and Excel work: formatting, templates, reports and batch documents.",
+      tools: ["Word", "Excel", "Python", "C# / Java / PHP"],
     },
     {
       id: "design",
-      title: "UI/UX & visual design",
+      title: "UI/UX, graphics & 3D",
       description:
-        "User flows, screens and design systems in Figma, plus graphics for web and social media.",
-      tools: ["Figma", "Photoshop", "Illustrator"],
+        "Screens and design systems in Figma, graphics for social media, and 3D scene mockups with rendered animation in Blender.",
+      tools: ["Figma", "Photoshop", "Illustrator", "Blender"],
     },
     {
       id: "database",
@@ -72,6 +100,79 @@ export const portfolio: Portfolio = {
       tools: ["SQL Server", "PostgreSQL", "MySQL", "ProxySQL"],
     },
   ],
+
+  freelance: {
+    intro:
+      "Besides my full-time role I take on freelance work: websites, scraping, data, maps, AI and help with assignments or documents. Send a short brief and I will reply with a scope, price and timeline.",
+    languages: "Bahasa Indonesia & English",
+    process: [
+      { title: "Brief", detail: "Tell me what you need, the deadline and any files or examples. A few lines is enough." },
+      { title: "Quote", detail: "I reply with the scope, price and timeline before any work starts." },
+      { title: "Build", detail: "I work on it and send progress along the way so nothing is a surprise." },
+      { title: "Handover", detail: "You get the final files and source, with revisions until it matches the brief." },
+    ],
+    jobs: [
+      {
+        code: "#007",
+        title: "Museum exhibition room in 3D",
+        field: "UI/UX, graphics & 3D",
+        summary: "Built a 3D mockup of a prehistoric museum gallery from a design proposal, with sea and swamp scenes.",
+        deliverables: "Blender scenes and rendered animation clips",
+        tools: ["Blender", "Python"],
+      },
+      {
+        code: "#006",
+        title: "Google News scraper",
+        field: "Web scraping & automation",
+        summary:
+          "Collects news by keyword and edition, follows each link to the original article, and can pause and resume.",
+        deliverables: "Python tool with an Excel export and charts",
+        tools: ["Python", "Requests", "Trafilatura", "openpyxl"],
+      },
+      {
+        code: "#005",
+        title: "Batch school report formatting",
+        field: "Assignments & documents",
+        summary: "Filled and formatted a set of student report documents from one Excel source to match reference files.",
+        deliverables: "One formatted Word document per student",
+        tools: ["Word", "Excel"],
+      },
+      {
+        code: "#004",
+        title: "Document control report",
+        field: "Assignments & documents",
+        summary: "Turned a document control template into a working report with the client's data and instructions.",
+        deliverables: "Completed Excel workbook",
+        tools: ["Excel"],
+      },
+      {
+        code: "#003",
+        title: "Mortality indicators in Stata",
+        field: "Data processing & statistics",
+        summary: "Computed mortality indicators from coded health data joined with population figures for a research project.",
+        deliverables: "Stata do-files, datasets and result logs",
+        tools: ["Stata"],
+      },
+      {
+        code: "#002",
+        title: "AI agent for CRM & marketing",
+        field: "AI agents & consulting",
+        summary:
+          "Scoped an AI agent for a manufacturer selling through WhatsApp and online marketplaces, covering customer chats and marketing.",
+        deliverables: "Requirements review and solution plan",
+        tools: ["OpenAI API", "WhatsApp"],
+      },
+      {
+        code: "#001",
+        title: "Health facility & mortality map",
+        field: "Maps & GIS",
+        summary:
+          "Mapped health facilities and causes of death per district, with top-10 charts by facility and gender for a city health study.",
+        deliverables: "Print-ready map and chart layouts as PDF and PNG",
+        tools: ["QGIS", "Stata", "Excel"],
+      },
+    ],
+  },
 
   experience: [
     {

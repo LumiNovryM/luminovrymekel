@@ -4,8 +4,8 @@ import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "motion/
 import { useState } from "react";
 
 const LEFT = [
-  { href: "#dossier", label: "Dossier" },
   { href: "#services", label: "Services" },
+  { href: "#freelance", label: "Freelance" },
 ];
 const RIGHT = [
   { href: "#work", label: "Work" },
@@ -93,7 +93,7 @@ const Header = () => {
             transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
             className="overflow-hidden px-5 md:hidden"
           >
-            {[...LEFT, ...RIGHT, { href: "#contact", label: "Contact" }].map((item, index) => (
+            {[{ href: "#dossier", label: "Dossier" }, ...LEFT, ...RIGHT, { href: "#contact", label: "Contact" }].map((item, index) => (
               <li key={item.href} className="border-t border-white/10 first:border-t-0">
                 <a
                   href={item.href}

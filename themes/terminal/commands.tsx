@@ -165,7 +165,44 @@ export const COMMANDS: Record<string, Command> = {
           </div>
         ))}
         <p>
-          <Dim>Ready? Run </Dim>
+          <Dim>Past freelance work: </Dim>
+          <Cmd run="jobs" />
+          <Dim>. Ready? Run </Dim>
+          <Cmd run="hire" />
+          <Dim>.</Dim>
+        </p>
+      </div>
+    ),
+  },
+
+  jobs: {
+    description: "Freelance jobs I have finished",
+    run: ({ data }) => (
+      <div className="grid max-w-[80ch] gap-3">
+        <p>{data.freelance.intro}</p>
+        <p>
+          <Dim>how it works: </Dim>
+          {data.freelance.process.map((step, index) => `${index + 1}. ${step.title}`).join("  ")}
+        </p>
+        <p>
+          <Dim>{"-".repeat(24)} client names kept private</Dim>
+        </p>
+        {data.freelance.jobs.map((job) => (
+          <div key={job.code}>
+            <p>
+              <Accent>
+                {job.code} {job.title}
+              </Accent>{" "}
+              <Dim>· {job.field}</Dim>
+            </p>
+            <p>{job.summary}</p>
+            <p>
+              <Blue>{job.tools.join("  ")}</Blue> <Dim>→ {job.deliverables}</Dim>
+            </p>
+          </div>
+        ))}
+        <p>
+          <Dim>Got something similar? Run </Dim>
           <Cmd run="hire" />
           <Dim>.</Dim>
         </p>
