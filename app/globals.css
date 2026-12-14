@@ -11,9 +11,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-heading: var(--font-sans);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono-code), ui-monospace, monospace;
+  --font-heading: var(--font-inter-tight), var(--font-inter), sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -131,4 +131,74 @@
   html {
     @apply font-sans;
   }
+}
+
+/*
+ * Hormati prefers-reduced-motion untuk animasi CSS/Tailwind
+ * (animasi motion/react sudah diatur lewat MotionProvider).
+ */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Sharingan: putaran tomoe (dimatikan oleh blok reduced-motion di atas) */
+@keyframes sharingan-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.sharingan-spin {
+  animation: sharingan-spin 6s linear infinite;
+}
+
+.sharingan-spin-fast {
+  animation: sharingan-spin 0.9s linear infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.caret-blink {
+  animation: caret-blink 1.05s steps(1) infinite;
+}
+
+/* Tema Sasuke: tirai pembuka (CSS murni, tetap jalan walau JS telat) */
+@keyframes sasuke-veil {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.sasuke-veil {
+  animation: sasuke-veil 0.9s 0.35s ease-out forwards;
+}
+
+@keyframes crow-flap {
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+.crow-flap {
+  animation: crow-flap 0.22s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
 }

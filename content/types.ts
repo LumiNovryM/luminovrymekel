@@ -1,0 +1,110 @@
+/**
+ * Bentuk data portfolio. Semua tema membaca data lewat tipe ini,
+ * jadi tambah field di sini dulu sebelum dipakai di tema mana pun.
+ */
+
+export type SocialLink = {
+  id: "github" | "linkedin" | "email" | "website" | "dribbble" | "behance";
+  label: string;
+  href: string;
+  /** Teks pendek yang enak ditampilkan, mis. "github.com/LumiNovryM" */
+  handle: string;
+};
+
+export type Profile = {
+  name: string;
+  /** Jabatan utama, tampil paling besar */
+  role: string;
+  /** Skill sampingan, mis. design */
+  secondaryRole: string;
+  /** Satu kalimat headline */
+  tagline: string;
+  /** Paragraf pendek untuk section About */
+  summary: string;
+  location: string;
+  email: string;
+  availability: string;
+  /** Path foto/avatar netral (bukan aset khusus tema) */
+  avatar?: string;
+};
+
+export type Experience = {
+  company: string;
+  role: string;
+  /** Teks bebas, mis. "Jan 2024 – Sekarang" */
+  period: string;
+  location?: string;
+  highlights: string[];
+  stack?: string[];
+};
+
+export type Skill = {
+  name: string;
+  description: string;
+  /** Path ikon di /public, opsional */
+  icon?: string;
+};
+
+export type SkillCategory = {
+  id: "frontend" | "backend" | "database" | "infra" | "ai" | "design";
+  label: string;
+  skills: Skill[];
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  category: "Fullstack" | "Backend" | "Frontend" | "Design" | "AI";
+  /** Untuk siapa / konteks project, mis. "Telkomsel via PT Klik Digital Sinergi" */
+  context?: string;
+  period?: string;
+  description: string;
+  /** Poin detail (opsional), tampil di halaman detail / versi simpel */
+  highlights?: string[];
+  /** Screenshot di /public. Kosong = tema menampilkan sampul buatan sendiri */
+  image?: string;
+  stack: string[];
+  href?: string;
+  repo?: string;
+};
+
+export type Service = {
+  id: "web" | "backend" | "design" | "database";
+  title: string;
+  description: string;
+  tools: string[];
+};
+
+export type Education = {
+  school: string;
+  major: string;
+  period: string;
+  location?: string;
+  note?: string;
+};
+
+export type Leadership = {
+  role: string;
+  organization: string;
+  period: string;
+  highlights: string[];
+};
+
+export type Portfolio = {
+  profile: Profile;
+  socials: SocialLink[];
+  /** Jasa freelance yang ditawarkan */
+  services: Service[];
+  experience: Experience[];
+  skills: SkillCategory[];
+  projects: Project[];
+  education: Education[];
+  leadership: Leadership[];
+  certifications: string[];
+  cv: {
+    href: string;
+    fileName: string;
+  };
+  /** Link "lihat semua project" */
+  allProjectsHref: string;
+};
