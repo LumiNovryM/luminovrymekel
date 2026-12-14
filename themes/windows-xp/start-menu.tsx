@@ -17,6 +17,7 @@ type StartMenuProps = {
 
 const PROGRAMS: { app: AppId; label: string; hint: string; icon: IconName }[] = [
   { app: "about", label: "About Me", hint: "Who I am", icon: "about" },
+  { app: "services", label: "Services", hint: "Hire me for a project", icon: "services" },
   { app: "experience", label: "Experience", hint: "Where I've worked", icon: "experience" },
   { app: "skills", label: "Skills", hint: "What I work with", icon: "skills" },
   { app: "projects", label: "Projects", hint: "What I've built", icon: "projects" },

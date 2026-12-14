@@ -68,6 +68,13 @@ export type Project = {
   repo?: string;
 };
 
+export type Service = {
+  id: "web" | "backend" | "design" | "database";
+  title: string;
+  description: string;
+  tools: string[];
+};
+
 export type Education = {
   school: string;
   major: string;
@@ -86,6 +93,8 @@ export type Leadership = {
 export type Portfolio = {
   profile: Profile;
   socials: SocialLink[];
+  /** Jasa freelance yang ditawarkan */
+  services: Service[];
   experience: Experience[];
   skills: SkillCategory[];
   projects: Project[];

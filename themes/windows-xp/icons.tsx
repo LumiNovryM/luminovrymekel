@@ -5,6 +5,7 @@
 
 export type IconName =
   | "about"
+  | "services"
   | "experience"
   | "skills"
   | "projects"
@@ -33,6 +34,16 @@ const Icon = ({ name }: { name: IconName }) => {
           <rect x="28" y="17" width="11" height="2.5" rx="1" fill="#7f94b8" />
           <rect x="28" y="22" width="11" height="2.5" rx="1" fill="#7f94b8" />
           <rect x="28" y="27" width="8" height="2.5" rx="1" fill="#7f94b8" />
+        </svg>
+      );
+    case "services":
+      return (
+        <svg viewBox="0 0 48 48" aria-hidden>
+          <path d="M6 20 L24 8 L42 20 V40 H6 Z" fill="#e8e2c8" stroke="#8a7d50" strokeWidth="1.5" />
+          <path d="M3 21 L24 6 L45 21" fill="none" stroke="#b5432a" strokeWidth="4" strokeLinejoin="round" />
+          <rect x="19" y="26" width="10" height="14" fill="#3b6fd8" />
+          <rect x="10" y="25" width="6" height="6" fill="#9cc8f5" stroke="#8a7d50" />
+          <rect x="32" y="25" width="6" height="6" fill="#9cc8f5" stroke="#8a7d50" />
         </svg>
       );
     case "experience":

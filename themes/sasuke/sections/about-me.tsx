@@ -93,7 +93,7 @@ const AboutMe = ({ profile, cv }: AboutMeProps) => {
           </div>
           <div className="details-item-2">
             <Detail icon="location" label="Location" value={profile.location} bordered />
-            <Detail icon="availability" label="Availability" value={profile.availability} />
+            <Detail icon="availability" label="Status" value={profile.availability} />
           </div>
         </div>
         <a

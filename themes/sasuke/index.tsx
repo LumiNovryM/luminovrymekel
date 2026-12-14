@@ -5,6 +5,7 @@ import CrowTransition from "./effects/crow-transition";
 import NavigationBar from "./sections/navigation-bar";
 import Jumbotron from "./sections/jumbotron";
 import AboutMe from "./sections/about-me";
+import Services from "./sections/services";
 import Experience from "./sections/experience";
 import Skills from "./sections/skills";
 import Projects from "./sections/projects";
@@ -24,6 +25,7 @@ const SasukeTheme = ({ data }: ThemeProps) => {
       <main className="-mt-20 flex w-full flex-1 flex-col">
         <Jumbotron profile={data.profile} socials={data.socials} allProjectsHref={data.allProjectsHref} />
         <AboutMe profile={data.profile} cv={data.cv} />
+        <Services services={data.services} availability={data.profile.availability} />
         <Experience experience={data.experience} education={data.education} certifications={data.certifications} />
         <Skills categories={data.skills} />
         <Projects projects={data.projects} allProjectsHref={data.allProjectsHref} />

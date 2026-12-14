@@ -61,7 +61,15 @@ const Jumbotron = ({ profile, socials, allProjectsHref }: JumbotronProps) => {
       <p className="mt-1 text-[15px] text-[#c9a8ff]/80">{profile.secondaryRole}</p>
       <p className="mt-4 max-w-md text-[1rem] text-[#aeacb9]">{profile.tagline}</p>
       {/* Sharinggan Button */}
-      <SharinganButton href={allProjectsHref} />
+      <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <SharinganButton href={allProjectsHref} />
+        <a
+          href="#contact"
+          className="mt-6 text-sm text-[#c9a8ff] underline decoration-[#351d4f] decoration-2 underline-offset-8 hover:text-white hover:decoration-[#a058e0]"
+        >
+          Hire me for a project
+        </a>
+      </div>
       {/* List Icon */}
       <NavigationMenu className="mt-6">
         <NavigationMenuList className="flex items-center justify-between gap-4">

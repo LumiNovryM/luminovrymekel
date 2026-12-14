@@ -13,12 +13,12 @@ export const portfolio: Portfolio = {
     role: "Software Consultant · .NET Developer",
     secondaryRole: "UI/UX & Graphic Design",
     tagline:
-      "I build modern and scalable web applications with clean and sharp focus.",
+      "I design and build web apps for businesses, from the database to the last pixel.",
     summary:
-      "Software consultant and .NET developer with 4+ years of building web applications, from enterprise ASP.NET systems to Vue, React and Laravel products, with a background in database administration. I also design the interfaces: from Figma flows to the final pixel.",
+      "Software consultant and .NET developer with 4+ years of building web applications, including 3+ years of freelance work for international clients on Upwork. I take a project from requirements and Figma screens through the backend, the database and deployment.",
     location: "Depok, Indonesia",
     email: "luminovrymekel@gmail.com",
-    availability: "Open to work immediately",
+    availability: "Taking on freelance projects",
   },
 
   socials: [
@@ -39,6 +39,37 @@ export const portfolio: Portfolio = {
       label: "Email",
       href: "mailto:luminovrymekel@gmail.com",
       handle: "luminovrymekel@gmail.com",
+    },
+  ],
+
+  services: [
+    {
+      id: "web",
+      title: "Web apps & dashboards",
+      description:
+        "Company websites, admin panels and internal tools, built end to end and handed over with documentation.",
+      tools: ["Next.js", "React", "Vue / Nuxt", "Laravel", "ASP.NET"],
+    },
+    {
+      id: "backend",
+      title: "Backend & API integration",
+      description:
+        "REST APIs, authentication, payment or third-party integrations, and the business logic behind them.",
+      tools: [".NET", "Laravel", "Spring Boot", "Node.js"],
+    },
+    {
+      id: "design",
+      title: "UI/UX & visual design",
+      description:
+        "User flows, screens and design systems in Figma, plus graphics for web and social media.",
+      tools: ["Figma", "Photoshop", "Illustrator"],
+    },
+    {
+      id: "database",
+      title: "Database tuning & migration",
+      description:
+        "Slow queries, schema design, migrations, backups and high availability for SQL Server, PostgreSQL and MySQL.",
+      tools: ["SQL Server", "PostgreSQL", "MySQL", "ProxySQL"],
     },
   ],
 

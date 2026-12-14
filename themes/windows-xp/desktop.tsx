@@ -21,6 +21,7 @@ type Win = {
 
 const DESKTOP_ICONS: { app: AppId; label: string }[] = [
   { app: "about", label: "About Me" },
+  { app: "services", label: "Services" },
   { app: "experience", label: "Experience" },
   { app: "skills", label: "Skills" },
   { app: "projects", label: "Projects" },

@@ -8,6 +8,7 @@ import styles from "./xp.module.css";
 
 export type AppId =
   | "about"
+  | "services"
   | "experience"
   | "skills"
   | "projects"
@@ -36,6 +37,7 @@ type AppDefinition = {
 const OtherPlaces = ({ open, except }: { open: AppContext["open"]; except: AppId }) => {
   const places: { app: AppId; label: string; icon: IconName }[] = [
     { app: "about", label: "About Me", icon: "about" },
+    { app: "services", label: "Services", icon: "services" },
     { app: "experience", label: "Experience", icon: "experience" },
     { app: "skills", label: "Skills", icon: "skills" },
     { app: "projects", label: "Projects", icon: "projects" },
@@ -149,6 +151,42 @@ const About = ({ data, open }: AppContext) => {
     </div>
   );
 };
+
+const ServicesApp = (ctx: AppContext) => (
+  <Explorer
+    ctx={ctx}
+    self="services"
+    tasks={
+      <section className={styles.taskGroup}>
+        <h4>Hire Tasks</h4>
+        <ul>
+          <li>
+            <button type="button" onClick={() => ctx.open("contact")}>
+              Start a project
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={() => ctx.open("projects")}>
+              See past work
+            </button>
+          </li>
+        </ul>
+      </section>
+    }
+    details={ctx.data.profile.availability}
+  >
+    {ctx.data.services.map((service) => (
+      <section key={service.id} style={{ marginBottom: 18 }}>
+        <h3 className={styles.groupTitle}>{service.title}</h3>
+        <p style={{ margin: "0 0 6px", lineHeight: 1.55 }}>{service.description}</p>
+        <p style={{ margin: 0, color: "#215dc6" }}>{service.tools.join(", ")}</p>
+      </section>
+    ))}
+    <button type="button" className={styles.button} onClick={() => ctx.open("contact")}>
+      Start a project…
+    </button>
+  </Explorer>
+);
 
 const ExperienceApp = (ctx: AppContext) => (
   <Explorer ctx={ctx} self="experience" details={`${ctx.data.experience.length} role(s)`}>
@@ -295,7 +333,7 @@ const ProjectApp = ({ data, payload }: AppContext) => {
 };
 
 const ContactApp = ({ data }: AppContext) => {
-  const [subject, setSubject] = useState("");
+  const [subject, setSubject] = useState("Project inquiry");
   const [message, setMessage] = useState("");
   const mailto = `mailto:${data.profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message)}`;
   const socials = data.socials.filter((social) => social.id !== "email");
@@ -330,7 +368,7 @@ const ContactApp = ({ data }: AppContext) => {
           className={styles.field}
           value={subject}
           onChange={(event) => setSubject(event.target.value)}
-          placeholder="Let's work together"
+          placeholder="Project inquiry"
         />
       </div>
       <label htmlFor="xp-message" className="sr-only">
@@ -342,7 +380,7 @@ const ContactApp = ({ data }: AppContext) => {
         style={{ flex: 1, resize: "none", border: 0, borderTop: "1px solid #7f9db9", minHeight: 180 }}
         value={message}
         onChange={(event) => setMessage(event.target.value)}
-        placeholder={`Hi ${data.profile.name.split(" ")[0]},`}
+        placeholder={`Hi ${data.profile.name.split(" ")[0]}, I'd like to build… Timeline: … Budget: …`}
       />
     </form>
   );
@@ -380,10 +418,12 @@ const ReadmeApp = ({ data }: AppContext) => (
     }}
   >
     {`Welcome to ${data.profile.name.split(" ")[0]}'s PC.
+${data.profile.availability}.
 
 Everything in my portfolio lives on this desktop:
 
   About Me ........ who I am
+  Services ........ what I can build for you
   Experience ...... where I've worked
   Skills .......... what I work with
   Projects ........ what I've built
@@ -412,6 +452,13 @@ const RecycleApp = () => (
 
 export const APPS: Record<AppId, AppDefinition> = {
   about: { title: () => "System Properties: About Me", icon: "about", size: { w: 480, h: 600 }, render: (ctx) => <About {...ctx} /> },
+  services: {
+    title: () => "Services",
+    icon: "services",
+    size: { w: 680, h: 500 },
+    menubar: ["File", "Edit", "View", "Favorites", "Tools", "Help"],
+    render: (ctx) => <ServicesApp {...ctx} />,
+  },
   experience: {
     title: () => "Experience",
     icon: "experience",

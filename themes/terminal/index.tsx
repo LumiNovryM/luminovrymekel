@@ -14,7 +14,7 @@ import { COMMANDS, Cmd, NotFound, TerminalContext, complete } from "./commands";
 
 type Entry = { id: number; input?: string; output: ReactNode };
 
-const QUICK = ["help", "about", "experience", "skills", "projects", "contact", "cv", "themes"];
+const QUICK = ["help", "services", "projects", "hire", "about", "experience", "skills", "cv", "themes"];
 
 const Prompt = () => (
   <span className="shrink-0 select-none">
@@ -44,7 +44,8 @@ const welcomeEntries = (data: ThemeProps["data"]): Entry[] => [
           goSelect: NOOP,
         })}
         <p>
-          Type <Cmd run="help" /> to see what this shell can do, or click any underlined word.
+          Need something built? Try <Cmd run="services" /> or <Cmd run="hire" />. Type <Cmd run="help" /> for
+          everything else, or click any underlined word.
         </p>
       </div>
     ),

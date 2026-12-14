@@ -29,15 +29,16 @@ const Contact = ({ profile, socials, cv }: ContactProps) => {
             CONTACT
           </p>
           <h2 id="sasuke-contact-title" className="mt-4 text-[32px] font-medium leading-tight sm:text-[44px]">
-            Got a project, a role, or a wild idea?
+            Have a project in mind?
           </h2>
           <p className="mt-4 text-[16px] text-[#908ea1]">
-            {profile.availability}. Based in {profile.location}, happy to work remote.
+            {profile.availability}. Tell me what you want to build, your timeline and budget, and I&apos;ll reply
+            with how I&apos;d approach it. Based in {profile.location}, working with clients anywhere.
           </p>
         </header>
 
         <a
-          href={`mailto:${profile.email}`}
+          href={`mailto:${profile.email}?subject=${encodeURIComponent("Project inquiry")}`}
           className="w-fit break-all text-[22px] font-semibold text-[#c9a8ff] underline decoration-[#351d4f] decoration-2 underline-offset-8 hover:decoration-[#a058e0] sm:text-[32px]"
         >
           {profile.email}

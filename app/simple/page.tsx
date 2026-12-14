@@ -12,7 +12,7 @@ export const metadata: Metadata = {
  * Server Component murni: tanpa animasi, tanpa JS tema, ramah print.
  */
 const SimplePage = () => {
-  const { profile, socials, experience, skills, projects, education, leadership, certifications, cv } = portfolio;
+  const { profile, socials, services, experience, skills, projects, education, leadership, certifications, cv } = portfolio;
 
   return (
     <div className="min-h-screen bg-white text-neutral-900 print:bg-white">
@@ -44,6 +44,26 @@ const SimplePage = () => {
             <li>{profile.availability}</li>
           </ul>
         </header>
+
+        {/* Services */}
+        <section id="services" aria-labelledby="services-title" className="flex flex-col gap-4">
+          <h2 id="services-title" className="border-b border-neutral-200 pb-2 text-xl font-bold">
+            Services
+          </h2>
+          {services.map((service) => (
+            <div key={service.id}>
+              <h3 className="font-semibold">{service.title}</h3>
+              <p className="text-neutral-700">{service.description}</p>
+              <p className="text-sm text-neutral-500">{service.tools.join(" · ")}</p>
+            </div>
+          ))}
+          <a
+            href={`mailto:${profile.email}?subject=${encodeURIComponent("Project inquiry")}`}
+            className="w-fit rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-700"
+          >
+            Start a project
+          </a>
+        </section>
 
         {/* Experience */}
         <section id="experience" aria-labelledby="experience-title" className="flex flex-col gap-6">

@@ -140,7 +140,55 @@ export const COMMANDS: Record<string, Command> = {
         </p>
         <p>{data.profile.summary}</p>
         <p>
-          <Dim>Next:</Dim> <Cmd run="experience" /> · <Cmd run="projects" /> · <Cmd run="contact" />
+          <Dim>Next:</Dim> <Cmd run="services" /> · <Cmd run="projects" /> · <Cmd run="hire" />
+        </p>
+      </div>
+    ),
+  },
+
+  services: {
+    description: "What I can build for you",
+    run: ({ data }) => (
+      <div className="grid max-w-[80ch] gap-3">
+        <p>
+          <Accent>{data.profile.availability}.</Accent>
+        </p>
+        {data.services.map((service) => (
+          <div key={service.id}>
+            <p>
+              <Accent>{service.title}</Accent>
+            </p>
+            <p>{service.description}</p>
+            <p>
+              <Blue>{service.tools.join("  ")}</Blue>
+            </p>
+          </div>
+        ))}
+        <p>
+          <Dim>Ready? Run </Dim>
+          <Cmd run="hire" />
+          <Dim>.</Dim>
+        </p>
+      </div>
+    ),
+  },
+
+  hire: {
+    description: "Start a project with me",
+    run: ({ data }) => (
+      <div className="grid gap-2">
+        <p>
+          Send a short brief: what you want to build, timeline and budget.
+        </p>
+        <p>
+          <ExtLink href={`mailto:${data.profile.email}?subject=${encodeURIComponent("Project inquiry")}`}>
+            {data.profile.email}
+          </ExtLink>
+        </p>
+        <p>
+          <Dim>Or see </Dim>
+          <Cmd run="projects" />
+          <Dim> first.</Dim>
         </p>
       </div>
     ),
