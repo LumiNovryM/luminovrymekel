@@ -161,8 +161,20 @@ export const Freelance = ({ data }: { data: Portfolio }) => {
           </Reveal>
         </div>
 
+        {/* Rekam jejak dalam angka */}
+        <dl className="mt-20 grid grid-cols-2 gap-px overflow-hidden border border-white/12 bg-white/12 lg:grid-cols-4">
+          {freelance.stats.map((stat) => (
+            <div key={stat.label} className="flex flex-col-reverse justify-end gap-3 bg-[#06052a] p-6">
+              <dt className="font-[family-name:var(--dn-sans)] text-[14px] leading-snug text-[#c9c9e6]">{stat.label}</dt>
+              <dd className="font-[family-name:var(--dn-display)] text-[clamp(48px,6vw,84px)] font-extralight leading-none tracking-[-0.045em] text-[#f4f4fb]">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
         {/* Cara kerja */}
-        <ol className="mt-20 grid gap-px overflow-hidden border border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="grid gap-px overflow-hidden border border-t-0 border-white/12 bg-white/12 sm:grid-cols-2 lg:grid-cols-4">
           {freelance.process.map((step, index) => (
             <li key={step.title} className="bg-[#06052a] p-6">
               <Label>

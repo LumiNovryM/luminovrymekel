@@ -172,6 +172,13 @@ const SimpleView = ({ locale }: { locale: Locale }) => {
               ))}
             </ol>
             <p className="text-sm text-neutral-500">{freelance.languages}</p>
+            <ul className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-neutral-700">
+              {freelance.stats.map((stat) => (
+                <li key={stat.label}>
+                  <span className="font-semibold">{stat.value}</span> {stat.label}
+                </li>
+              ))}
+            </ul>
             <h3 className="mt-2 font-semibold">{t.recentJobs}</h3>
             <ul className="flex flex-col gap-3">
               {freelance.jobs.map((job) => (

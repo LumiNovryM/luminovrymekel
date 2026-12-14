@@ -54,7 +54,7 @@ export type SkillCategory = {
 export type Project = {
   slug: string;
   title: string;
-  category: "Fullstack" | "Backend" | "Frontend" | "Design" | "AI";
+  category: "Fullstack" | "Backend" | "Frontend" | "Design" | "AI" | "Automation" | "Mobile";
   /** Untuk siapa / konteks project, mis. "Telkomsel via PT Klik Digital Sinergi" */
   context?: string;
   period?: string;
@@ -93,10 +93,18 @@ export type FreelanceStep = {
   detail: string;
 };
 
+/** Satu angka rekam jejak. Harus bisa dibuktikan (CV, job, project). */
+export type FreelanceStat = {
+  value: string;
+  label: string;
+};
+
 export type Freelance = {
   intro: string;
   /** Bahasa yang dipakai dengan klien */
   languages: string;
+  /** Rekam jejak dalam angka, pengganti testimoni sampai ada kutipan klien */
+  stats: FreelanceStat[];
   process: FreelanceStep[];
   jobs: FreelanceJob[];
 };

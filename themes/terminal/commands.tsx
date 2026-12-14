@@ -352,6 +352,13 @@ export const COMMANDS: Record<string, Command> = {
     run: ({ data, locale }) => (
       <div className="grid max-w-[80ch] gap-3">
         <p>{data.freelance.intro}</p>
+        <Rows
+          keyWidth="5ch"
+          rows={data.freelance.stats.map((stat) => [
+            <Accent key={stat.label}>{stat.value}</Accent>,
+            stat.label,
+          ])}
+        />
         <p>
           <Dim>{T[locale].howItWorks}</Dim>
           {data.freelance.process

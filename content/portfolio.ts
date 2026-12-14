@@ -105,6 +105,14 @@ export const portfolio: Portfolio = {
     intro:
       "Besides my full-time role I take on freelance work: websites, scraping, data, maps, AI and help with assignments or documents. Send a short brief and I will reply with a scope, price and timeline.",
     languages: "Bahasa Indonesia & English",
+    // Angka di sini harus bisa dibuktikan: tahun dari CV, jumlah job dari freelance.jobs,
+    // jumlah project dari projects. Update kalau datanya bertambah.
+    stats: [
+      { value: "4+", label: "years building web apps" },
+      { value: "3+", label: "years freelancing on Upwork" },
+      { value: "7", label: "freelance jobs delivered" },
+      { value: "15", label: "projects in this portfolio" },
+    ],
     process: [
       { title: "Brief", detail: "Tell me what you need, the deadline and any files or examples. A few lines is enough." },
       { title: "Quote", detail: "I reply with the scope, price and timeline before any work starts." },
@@ -411,6 +419,132 @@ export const portfolio: Portfolio = {
       description: "Admin dashboard for managing products, orders, and customers.",
       image: "/assets/E-Commerce.png",
       stack: ["Nuxt.js", "Tailwind CSS", "Spring Boot", "PostgreSQL", "GitHub Actions", "Docker", "Nginx", "Vercel"],
+    },
+    {
+      slug: "employee-management",
+      title: "Employee Management",
+      context: "Next.js frontend and .NET 8 API, two repositories",
+      category: "Fullstack",
+      description:
+        "Employee management system with a responsive data table on top of a separate ASP.NET Core API.",
+      highlights: [
+        "Server-side pagination, search, sorting and filtering done in EF Core, so only the requested page leaves the database.",
+        "Next.js 15 frontend with shadcn/ui and TanStack Table, detail views in a side sheet.",
+        "API built with the repository and service layer patterns, AutoMapper and Swagger docs.",
+      ],
+      stack: ["Next.js 15", "React 19", "TypeScript", "shadcn/ui", "TanStack Table", "ASP.NET Core 8", "EF Core", "SQL Server"],
+      href: "https://react-frontend-crud-base-model.vercel.app",
+      repo: "https://github.com/LumiNovryM/react-frontend-crud-base-model",
+    },
+    {
+      slug: "deverse",
+      title: "Developer Universe",
+      context: "Personal project",
+      category: "Fullstack",
+      description:
+        "Deverse, a Discord-style community app with text chat, voice and video calls, screen sharing and file sending.",
+      highlights: [
+        "Realtime messaging with Socket.IO; calls and screen sharing on LiveKit.",
+        "Auth with Clerk, file uploads with UploadThing, data in Prisma.",
+      ],
+      stack: ["Next.js", "TypeScript", "Prisma", "Socket.IO", "LiveKit", "Clerk", "UploadThing", "Tailwind CSS"],
+      href: "https://developer-universe-web-app.vercel.app",
+      repo: "https://github.com/LumiNovryM/Developer-Universe-Web-App",
+    },
+    {
+      slug: "astra-ai",
+      title: "ASTRA AI",
+      context: "Personal AI assistant",
+      category: "AI",
+      description:
+        "A personal AI assistant you talk to through Telegram or voice, connected to a local agent that can automate tasks on Windows.",
+      highlights: [
+        "GPT for conversation, Whisper for voice.",
+        "Local agent for Windows automation, with MCP and LangChain workflows.",
+      ],
+      stack: ["Python", "Node.js", "OpenAI API", "Telegram Bot API", "Whisper", "MCP", "LangChain"],
+      repo: "https://github.com/LumiNovryM/Astra-AI-Personal-Assistant",
+    },
+    {
+      slug: "google-news-scraper",
+      title: "Google News Scraper",
+      context: "Scraping tool",
+      category: "Automation",
+      description:
+        "Command-line tool that collects news by keyword, follows each link to the original article and exports the result to Excel with charts.",
+      highlights: [
+        "Three stages (collect, content, export) that can each stop and resume where they left off.",
+        "Test mode for one month of data and a retry pass for failed articles.",
+      ],
+      stack: ["Python", "Requests", "Trafilatura", "openpyxl"],
+      repo: "https://github.com/LumiNovryM/Scraping-Tools-For-Google-News",
+    },
+    {
+      slug: "dotnet-auth-base",
+      title: ".NET Auth Base Model",
+      context: "Reusable starter",
+      category: "Backend",
+      description:
+        "Starter for business apps: a .NET 8 REST API with authentication and a Blazor web UI, all running in Docker.",
+      highlights: [
+        "Clean architecture with repository pattern, dependency injection, FluentValidation and Serilog.",
+        "JWT authentication and authorization, Swagger docs, SQL Server through EF Core.",
+      ],
+      stack: [".NET 8", "ASP.NET Core", "Blazor", "EF Core", "JWT", "SQL Server", "Docker"],
+      repo: "https://github.com/LumiNovryM/Base-Model-Auth-Dotnet-App",
+    },
+    {
+      slug: "assessment-app",
+      title: "Assessment App",
+      context: "Laravel web app",
+      category: "Fullstack",
+      description: "Online assessment app built with Laravel, safe against double submissions under load.",
+      highlights: ["Race conditions handled with database transactions and row locking (SELECT … FOR UPDATE)."],
+      stack: ["Laravel", "PHP", "Blade", "Sanctum"],
+      href: "https://assessment-app-pink.vercel.app",
+      repo: "https://github.com/LumiNovryM/assessment-app",
+    },
+    {
+      slug: "lifeguidance",
+      title: "LifeGuidance",
+      context: "School counseling platform",
+      category: "Fullstack",
+      description:
+        "Guidance and counseling service for schools: a web app as the main system and a mobile app for students.",
+      highlights: [
+        "Counseling sessions with teachers, realtime and email notifications.",
+        "Master data with automatic import and export, soft delete and restore, user monitoring.",
+      ],
+      stack: ["Laravel", "MySQL", "Bootstrap", "SCSS", "JavaScript"],
+      repo: "https://github.com/LumiNovryM/LifeGuidance",
+    },
+    {
+      slug: "aplikasi-apotek",
+      title: "Pharmacy App",
+      context: "Desktop, mobile and API",
+      category: "Fullstack",
+      description:
+        "Pharmacy system with a Windows desktop app and a Flutter mobile app, both connected to one ASP.NET Core API.",
+      stack: ["C#", "WPF", "Flutter", "ASP.NET Core API", "SQL Server"],
+      repo: "https://github.com/LumiNovryM/Aplikasi-Apotek",
+    },
+    {
+      slug: "realtime-chat",
+      title: "Realtime Chat App",
+      context: "Laravel web app",
+      category: "Fullstack",
+      description: "Web chat app with realtime messages between users, built on Laravel and Pusher.",
+      stack: ["Laravel", "PHP", "Pusher", "Chatify", "MySQL"],
+      repo: "https://github.com/LumiNovryM/realtime-chat-app-laravel",
+    },
+    {
+      slug: "innodb-backup",
+      title: "MySQL InnoDB Cluster Backup",
+      context: "Database tooling",
+      category: "Backend",
+      description: "Shell script that backs up a MySQL InnoDB Cluster, written during my database support work.",
+      stack: ["Shell", "MySQL", "InnoDB Cluster", "Linux"],
+      repo: "https://github.com/LumiNovryM/MEB-Backup-Script-MySQL-InnoDB",
     },
   ],
 

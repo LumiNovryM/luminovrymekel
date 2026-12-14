@@ -254,6 +254,14 @@ const ServicesApp = (ctx: AppContext) => (
       <p style={{ margin: "6px 0 0", color: "#6f6f6f" }}>
         {ctx.data.freelance.languages}
       </p>
+      <p style={{ margin: "8px 0 0", lineHeight: 1.6 }}>
+        {ctx.data.freelance.stats.map((stat, index) => (
+          <span key={stat.label}>
+            {index > 0 && " · "}
+            <b>{stat.value}</b> {stat.label}
+          </span>
+        ))}
+      </p>
     </section>
 
     <section style={{ marginBottom: 18 }}>
