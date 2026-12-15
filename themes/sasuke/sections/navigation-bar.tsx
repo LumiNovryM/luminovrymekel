@@ -19,6 +19,7 @@ const NAV_IDS = [
   "home",
   "about",
   "services",
+  "portfolio",
   "experience",
   "skills",
   "projects",
@@ -87,7 +88,7 @@ export default function NavigationBar() {
         </NavigationMenuItem>
 
         {/* Desktop nav (lg and up) */}
-        <NavigationMenuItem className="hidden lg:flex items-center justify-center gap-11">
+        <NavigationMenuItem className="hidden lg:flex items-center justify-center gap-7 xl:gap-11">
           {NAV_LINKS.map((link) => (
             <NavigationMenuLink
               key={link.href}

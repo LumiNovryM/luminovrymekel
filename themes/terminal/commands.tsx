@@ -1,7 +1,9 @@
 "use client";
 
-import { createContext, useContext, type ReactNode } from "react";
-import type { Portfolio } from "@/content/types";
+import { createContext, useContext, useState, type ReactNode } from "react";
+import Image from "next/image";
+import type { FreelanceJob, Portfolio, WorkShot } from "@/content/types";
+import { jobsWithShots } from "@/components/work/shot-viewer";
 import {
   LOCALES,
   LOCALE_NAMES,
@@ -72,6 +74,13 @@ export const T = {
     welcomeB: " or ",
     welcomeC: ". Type ",
     welcomeD: " for everything else, or click any underlined word.",
+    galleryIntro: "Screens, renders and maps from finished jobs. Private details are blurred.",
+    galleryHint: "Click a picture to switch between phosphor and true colour.",
+    viewUsage: "Usage: view <job>, for example",
+    viewNotFound: "no pictures for that job.",
+    trueColour: "true colour",
+    phosphor: "phosphor",
+    screenshots: "Screenshots: ",
     statusSimple: "SIMPLE VIEW",
     statusSwitch: "SWITCH THEME",
     quickCommands: "Quick commands",
@@ -130,6 +139,13 @@ export const T = {
     welcomeB: " atau ",
     welcomeC: ". Ketik ",
     welcomeD: " untuk yang lain, atau klik kata yang bergaris bawah.",
+    galleryIntro: "Layar, render, dan peta dari job yang sudah selesai. Detail pribadi diburamkan.",
+    galleryHint: "Klik gambar untuk ganti antara warna fosfor dan warna asli.",
+    viewUsage: "Cara pakai: view <job>, contoh",
+    viewNotFound: "tidak ada gambar untuk job itu.",
+    trueColour: "warna asli",
+    phosphor: "fosfor",
+    screenshots: "Tangkapan layar: ",
     statusSimple: "VERSI SIMPEL",
     statusSwitch: "GANTI TEMA",
     quickCommands: "Command cepat",
@@ -217,6 +233,61 @@ const Rows = ({
   </dl>
 );
 
+/**
+ * Gambar yang tampil seperti di monitor fosfor hijau (grayscale × hijau).
+ * Klik = warna asli, klik lagi = balik ke fosfor.
+ */
+const PhosphorImage = ({
+  shot,
+  sizes,
+  locale,
+}: {
+  shot: WorkShot;
+  sizes: string;
+  locale: Locale;
+}) => {
+  const [colour, setColour] = useState(false);
+  return (
+    <button
+      type="button"
+      onClick={(event) => {
+        event.stopPropagation();
+        setColour((prev) => !prev);
+      }}
+      aria-pressed={colour}
+      title={colour ? T[locale].phosphor : T[locale].trueColour}
+      className="group/ph relative block w-full overflow-hidden border border-[#3f9a5a] bg-[#8dffaa] text-left focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#c6ffcf]"
+      style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+    >
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        fill
+        sizes={sizes}
+        className={`object-cover transition-[filter] duration-300 ${
+          colour
+            ? ""
+            : "grayscale contrast-[1.15] brightness-[0.95] mix-blend-multiply"
+        }`}
+      />
+      {!colour && (
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-[#031309]/25 mix-blend-multiply"
+        />
+      )}
+    </button>
+  );
+};
+
+function findJob(data: Portfolio, key?: string): FreelanceJob | undefined {
+  if (!key) return undefined;
+  const digits = key.replace(/^#/, "");
+  return jobsWithShots(data.freelance.jobs).find(
+    (job) => Number(job.code.slice(1)) === Number(digits),
+  );
+}
+
 export const LOGO = String.raw` _      _   _  __  __  ___
 | |    | | | ||  \/  ||_ _|
 | |    | | | || |\/| | | |
@@ -253,6 +324,7 @@ const FILES: Record<string, string> = {
   "education.md": "education",
   "skills/": "skills",
   "projects/": "projects",
+  "pictures/": "gallery",
   "contact.vcf": "contact",
   "cv.pdf": "cv",
 };
@@ -383,6 +455,14 @@ export const COMMANDS: Record<string, Command> = {
               <Blue>{job.tools.join("  ")}</Blue>{" "}
               <Dim>→ {job.deliverables}</Dim>
             </p>
+            {job.shots && job.shots.length > 0 && (
+              <p>
+                <Dim>{T[locale].screenshots}</Dim>
+                <Cmd run={`view ${job.code.slice(1)}`}>
+                  view {job.code.slice(1)}
+                </Cmd>
+              </p>
+            )}
           </div>
         ))}
         <p>
@@ -392,6 +472,119 @@ export const COMMANDS: Record<string, Command> = {
         </p>
       </div>
     ),
+  },
+
+  gallery: {
+    description: {
+      en: "Freelance work in pictures",
+      id: "Hasil freelance dalam gambar",
+    },
+    run: ({ data, locale }) => {
+      const jobs = jobsWithShots(data.freelance.jobs);
+      return (
+        <div className="grid max-w-[96ch] gap-4">
+          <p>{T[locale].galleryIntro}</p>
+          {jobs.map((job) => (
+            <div key={job.code} className="grid gap-2">
+              <p>
+                <Accent>
+                  {job.code} {job.title}
+                </Accent>{" "}
+                <Dim>· {job.field} · </Dim>
+                <Cmd run={`view ${job.code.slice(1)}`}>
+                  view {job.code.slice(1)}
+                </Cmd>
+              </p>
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {(job.shots ?? []).map((shot, index) => (
+                  <figure key={shot.src} className="grid content-start gap-1">
+                    <PhosphorImage
+                      shot={shot}
+                      sizes="(min-width: 640px) 30ch, 45vw"
+                      locale={locale}
+                    />
+                    <figcaption className="text-[0.85em] leading-tight">
+                      <Dim>[{index + 1}]</Dim> {shot.src.split("/").pop()}{" "}
+                      <Dim>
+                        {shot.width}×{shot.height}
+                      </Dim>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          ))}
+          <p>
+            <Dim>{T[locale].galleryHint}</Dim>
+          </p>
+        </div>
+      );
+    },
+  },
+
+  view: {
+    description: {
+      en: "Open the pictures of one job",
+      id: "Buka gambar satu job",
+    },
+    usage: "view <job>",
+    complete: (data) =>
+      jobsWithShots(data.freelance.jobs).map((job) => job.code.slice(1)),
+    run: ({ data, args, locale }) => {
+      const job = findJob(data, args[0]);
+      const first = jobsWithShots(data.freelance.jobs)[0]?.code.slice(1);
+      if (!job) {
+        return (
+          <p>
+            {args[0] ? (
+              <>
+                <Err>
+                  view: {args[0]}: {T[locale].viewNotFound}
+                </Err>{" "}
+              </>
+            ) : null}
+            <Dim>{T[locale].viewUsage} </Dim>
+            {first && <Cmd run={`view ${first}`}>view {first}</Cmd>}
+            <Dim>. </Dim>
+            <Cmd run="gallery" />
+          </p>
+        );
+      }
+      return (
+        <div className="grid max-w-[80ch] gap-4">
+          <p>
+            <Accent>
+              {job.code} {job.title}
+            </Accent>{" "}
+            <Dim>· {job.field}</Dim>
+          </p>
+          <p>{job.summary}</p>
+          {(job.shots ?? []).map((shot, index) => (
+            <figure key={shot.src} className="grid gap-1.5">
+              <PhosphorImage
+                shot={shot}
+                sizes="(min-width: 900px) 80ch, 92vw"
+                locale={locale}
+              />
+              <figcaption>
+                <Dim>[{index + 1}] </Dim>
+                {shot.caption}
+              </figcaption>
+            </figure>
+          ))}
+          <p>
+            <Blue>{job.tools.join("  ")}</Blue>{" "}
+            <Dim>→ {job.deliverables}</Dim>
+          </p>
+          <p>
+            <Dim>{T[locale].galleryHint} </Dim>
+            <Cmd run="gallery" />
+            <Dim> · </Dim>
+            <Cmd run="hire" />
+          </p>
+        </div>
+      );
+    },
   },
 
   hire: {

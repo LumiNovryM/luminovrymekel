@@ -46,7 +46,32 @@
   mask-image: radial-gradient(ellipse at 100% 0%, #000 0%, transparent 55%);
 }
 
+/* Panel komik: sedikit miring bergantian, lurus saat hover */
+.mv-panel {
+  transform: rotate(var(--mv-tilt, 0deg));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mv-panel:hover,
+.mv-panel:focus-visible {
+  transform: rotate(0deg) translateY(-4px);
+}
+
+/* Kotak narasi di pojok panel, seperti caption komik */
+.mv-narration {
+  background: #07040f;
+  border: 1px solid #1ee8ff;
+  box-shadow: 3px 3px 0 #ff2bd6;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .mv-panel,
+  .mv-panel:hover,
+  .mv-panel:focus-visible {
+    transition: none;
+    transform: none;
+  }
+
   .mv-split,
   .mv-misprint {
     transition: none;

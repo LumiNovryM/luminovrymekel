@@ -9,6 +9,7 @@ export type IconName =
   | "experience"
   | "skills"
   | "projects"
+  | "pictures"
   | "project"
   | "contact"
   | "cv"
@@ -72,6 +73,20 @@ const Icon = ({ name }: { name: IconName }) => {
           <path d="M4 12 A2 2 0 0 1 6 10 H18 L22 14 H42 A2 2 0 0 1 44 16 V38 A2 2 0 0 1 42 40 H6 A2 2 0 0 1 4 38 Z" fill="#d9a520" />
           <path d="M4 18 H44 V38 A2 2 0 0 1 42 40 H6 A2 2 0 0 1 4 38 Z" fill="#f5c542" />
           <path d="M4 18 H44" stroke="#fde49a" strokeWidth="1.5" />
+        </svg>
+      );
+    case "pictures":
+      return (
+        <svg viewBox="0 0 48 48" aria-hidden>
+          <path d="M4 12 A2 2 0 0 1 6 10 H18 L22 14 H42 A2 2 0 0 1 44 16 V38 A2 2 0 0 1 42 40 H6 A2 2 0 0 1 4 38 Z" fill="#d9a520" />
+          <path d="M4 18 H44 V38 A2 2 0 0 1 42 40 H6 A2 2 0 0 1 4 38 Z" fill="#f5c542" />
+          <path d="M4 18 H44" stroke="#fde49a" strokeWidth="1.5" />
+          <g transform="rotate(-8 27 29)">
+            <rect x="15" y="19" width="24" height="18" fill="#fff" stroke="#8a8a8a" strokeWidth="1" />
+            <rect x="17" y="21" width="20" height="13" fill="#7ec0f2" />
+            <path d="M17 34 L23 26 L28 31 L31 28 L37 34 Z" fill="#3f9a3a" />
+            <circle cx="32" cy="24.5" r="2" fill="#ffe066" />
+          </g>
         </svg>
       );
     case "project":

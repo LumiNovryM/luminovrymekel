@@ -32,6 +32,7 @@ const Header = () => {
     { href: "#freelance", label: t.nav.freelance },
   ];
   const RIGHT = [
+    { href: "#portfolio", label: t.nav.portfolio },
     { href: "#work", label: t.nav.work },
     { href: "#record", label: t.nav.record },
   ];

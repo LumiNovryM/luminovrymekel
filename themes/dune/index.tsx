@@ -11,6 +11,7 @@ import {
   Dossier,
   Footer,
   Freelance,
+  CaseFiles,
   Record,
   Services,
   Work,
@@ -30,6 +31,7 @@ const DuneTheme = ({ data }: ThemeProps) => (
       <Dossier data={data} />
       <Services data={data} />
       <Freelance data={data} />
+      <CaseFiles data={data} />
       <Work data={data} />
       <Record data={data} />
       <Arsenal data={data} />

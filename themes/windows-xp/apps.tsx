@@ -1,8 +1,13 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import type { Portfolio } from "@/content/types";
+import {
+  flattenShots,
+  jobsWithShots,
+  shotOffset,
+} from "@/components/work/shot-viewer";
 import type { XpCopy } from "./copy";
 import Icon, { type IconName } from "./icons";
 import styles from "./xp.module.css";
@@ -14,6 +19,8 @@ export type AppId =
   | "skills"
   | "projects"
   | "project"
+  | "pictures"
+  | "picture"
   | "contact"
   | "cv"
   | "readme"
@@ -32,6 +39,8 @@ type AppDefinition = {
   icon: IconName;
   size: { w: number; h: number };
   menubar?: string[];
+  /** Satu jendela saja; buka lagi dengan payload lain = ganti isinya */
+  single?: boolean;
   render: (ctx: AppContext) => ReactNode;
 };
 
@@ -52,6 +61,7 @@ const OtherPlaces = ({
     { app: "experience", label: t.places.experience, icon: "experience" },
     { app: "skills", label: t.places.skills, icon: "skills" },
     { app: "projects", label: t.places.projects, icon: "projects" },
+    { app: "pictures", label: t.places.pictures, icon: "pictures" },
     { app: "contact", label: t.places.contact, icon: "contact" },
   ];
   return (
@@ -497,6 +507,178 @@ const ProjectApp = ({ data, payload, t }: AppContext) => {
   );
 };
 
+/** Nama file dari path gambar, mis. "ig-scraper-results.webp" */
+const fileName = (src: string) => src.split("/").pop() ?? src;
+
+const PicturesApp = (ctx: AppContext) => {
+  const jobs = jobsWithShots(ctx.data.freelance.jobs);
+  const total = flattenShots(jobs).length;
+  const openAt = (index: number) => ctx.open("picture", String(index));
+  return (
+    <Explorer
+      ctx={ctx}
+      self="pictures"
+      tasks={
+        <section className={styles.taskGroup}>
+          <h4>{ctx.t.pictureTasks}</h4>
+          <ul>
+            <li>
+              <button type="button" onClick={() => openAt(0)}>
+                <span style={{ width: 16, height: 16, display: "inline-block" }}>
+                  <Icon name="project" />
+                </span>
+                {ctx.t.slideShow}
+              </button>
+            </li>
+          </ul>
+        </section>
+      }
+      details={ctx.t.picturesDetail(total, jobs.length)}
+    >
+      {jobs.map((job) => {
+        const start = shotOffset(jobs, job.code);
+        return (
+          <section key={job.code} style={{ marginBottom: 18 }}>
+            <h3 className={styles.groupTitle}>
+              {job.code} {job.title}
+            </h3>
+            <p style={{ margin: "-4px 0 10px", color: "#6f6f6f" }}>
+              {job.field} · {job.tools.join(", ")}
+            </p>
+            <div className={styles.thumbs}>
+              {(job.shots ?? []).map((shot, n) => (
+                <button
+                  key={shot.src}
+                  type="button"
+                  className={styles.thumb}
+                  title={shot.caption}
+                  onDoubleClick={() => openAt(start + n)}
+                  onKeyDown={(event) =>
+                    event.key === "Enter" && openAt(start + n)
+                  }
+                  onPointerUp={(event) =>
+                    event.pointerType === "touch" && openAt(start + n)
+                  }
+                >
+                  <span className={styles.thumbFrame}>
+                    <Image
+                      src={shot.src}
+                      alt={shot.alt}
+                      fill
+                      sizes="200px"
+                      style={{ objectFit: "cover", objectPosition: "top" }}
+                    />
+                  </span>
+                  <span style={{ overflowWrap: "anywhere" }}>
+                    {fileName(shot.src)}
+                  </span>
+                </button>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </Explorer>
+  );
+};
+
+/** Tombol bulat ala Picture and Fax Viewer */
+const ViewerArrow = ({ dir }: { dir: "left" | "right" }) => (
+  <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+    <defs>
+      <linearGradient id={`xp-arrow-${dir}`} x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stopColor="#8fd16a" />
+        <stop offset="1" stopColor="#2f8f1f" />
+      </linearGradient>
+    </defs>
+    <circle cx="12" cy="12" r="10.5" fill={`url(#xp-arrow-${dir})`} stroke="#1f6a14" />
+    <path
+      d={dir === "left" ? "M14 7 L9 12 L14 17" : "M10 7 L15 12 L10 17"}
+      fill="none"
+      stroke="#fff"
+      strokeWidth="2.6"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);
+
+const PictureViewer = ({ data, payload, t }: AppContext) => {
+  const items = flattenShots(jobsWithShots(data.freelance.jobs));
+  const [index, setIndex] = useState(() =>
+    Math.min(Math.max(Number(payload) || 0, 0), Math.max(items.length - 1, 0)),
+  );
+  const go = (step: number) =>
+    setIndex((prev) => (prev + step + items.length) % items.length);
+
+  // Panah kiri/kanan seperti viewer asli, hanya saat fokus ada di jendela ini
+  const [root, setRoot] = useState<HTMLDivElement | null>(null);
+  useEffect(() => {
+    if (!root) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (!root.contains(document.activeElement)) return;
+      if (event.key === "ArrowRight") go(1);
+      if (event.key === "ArrowLeft") go(-1);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  });
+
+  const shot = items[index];
+  if (!shot) return <p style={{ padding: 16 }}>{t.fileNotFound}</p>;
+  return (
+    <div ref={setRoot} className={styles.viewer}>
+      <div className={styles.viewerStage}>
+        <Image
+          key={shot.src}
+          src={shot.src}
+          alt={shot.alt}
+          fill
+          sizes="(max-width: 639px) 100vw, 760px"
+          quality={85}
+          style={{ objectFit: "contain" }}
+        />
+      </div>
+      <p className={styles.viewerCaption}>
+        <b>{shot.label}</b>
+        <br />
+        {shot.caption}
+      </p>
+      <div className={styles.viewerBar}>
+        <button
+          type="button"
+          className={styles.viewerButton}
+          onClick={() => go(-1)}
+          title={t.previous}
+          aria-label={t.previous}
+        >
+          <ViewerArrow dir="left" />
+        </button>
+        <button
+          type="button"
+          className={styles.viewerButton}
+          onClick={() => go(1)}
+          title={t.next}
+          aria-label={t.next}
+        >
+          <ViewerArrow dir="right" />
+        </button>
+        <span className={styles.viewerStatus} aria-live="polite">
+          {fileName(shot.src)} · {t.pictureOf(index + 1, items.length)}
+        </span>
+        <a
+          className={styles.button}
+          href={shot.src}
+          target="_blank"
+          rel="noreferrer"
+        >
+          {t.openOriginal}
+        </a>
+      </div>
+    </div>
+  );
+};
+
 const ContactApp = ({ data, t }: AppContext) => {
   const [subject, setSubject] = useState(t.mailSubject);
   const [message, setMessage] = useState("");
@@ -710,6 +892,21 @@ export const APPS: Record<AppId, AppDefinition> = {
     icon: "project",
     size: { w: 560, h: 560 },
     render: (ctx) => <ProjectApp {...ctx} />,
+  },
+  pictures: {
+    title: ({ t }) => t.titles.pictures,
+    icon: "pictures",
+    size: { w: 760, h: 540 },
+    menubar: ["File", "Edit", "View", "Favorites", "Tools", "Help"],
+    render: (ctx) => <PicturesApp {...ctx} />,
+  },
+  picture: {
+    title: ({ t }) => t.titles.viewer,
+    icon: "project",
+    size: { w: 800, h: 620 },
+    single: true,
+    // key = payload: buka gambar lain dari folder = viewer mulai dari gambar itu
+    render: (ctx) => <PictureViewer key={ctx.payload} {...ctx} />,
   },
   contact: {
     title: ({ t }) => t.titles.contact,

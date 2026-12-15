@@ -13,6 +13,7 @@ export const COPY = {
       experience: "Experience",
       skills: "Skills",
       projects: "Projects",
+      pictures: "My Pictures",
       contact: "Contact",
     },
     hints: {
@@ -21,6 +22,7 @@ export const COPY = {
       experience: "Where I've worked",
       skills: "What I work with",
       projects: "What I've built",
+      pictures: "Freelance work, in pictures",
       contact: "Send me a message",
     },
     cvFile: "CV.pdf",
@@ -51,6 +53,14 @@ export const COPY = {
     viewAllGithub: "View all on GitHub",
     projectsDetail: (n: number) => `${n} projects. Double-click to open.`,
     fileNotFound: "File not found.",
+    pictureTasks: "Picture Tasks",
+    slideShow: "View as a slide show",
+    picturesDetail: (n: number, folders: number) =>
+      `${n} pictures in ${folders} folders. Double-click to open. Client names kept private.`,
+    previous: "Previous Image (Left Arrow)",
+    next: "Next Image (Right Arrow)",
+    pictureOf: (n: number, total: number) => `Picture ${n} of ${total}`,
+    openOriginal: "Open original",
     openLive: "Open live",
     source: "Source",
     mailSubject: "Project inquiry",
@@ -72,6 +82,7 @@ Everything in my portfolio lives on this desktop:
   Experience ...... where I've worked
   Skills .......... what I work with
   Projects ........ what I've built
+  My Pictures ..... freelance work, in pictures
   Contact ......... say hi
   CV.pdf .......... the printable version
 
@@ -89,6 +100,8 @@ In a hurry? Start > Simple view.`,
       skills: "Skills",
       projects: "Projects",
       project: "Project",
+      pictures: "My Pictures",
+      viewer: "Picture and Fax Viewer",
       contact: "New Message",
       reader: "Reader",
       readme: "Readme.txt - Notepad",
@@ -122,6 +135,7 @@ In a hurry? Start > Simple view.`,
       experience: "Pengalaman",
       skills: "Skill",
       projects: "Project",
+      pictures: "Gambar Saya",
       contact: "Kontak",
     },
     hints: {
@@ -130,6 +144,7 @@ In a hurry? Start > Simple view.`,
       experience: "Tempat saya bekerja",
       skills: "Tools yang saya pakai",
       projects: "Yang sudah saya bangun",
+      pictures: "Hasil freelance dalam gambar",
       contact: "Kirim pesan",
     },
     cvFile: "CV.pdf",
@@ -160,6 +175,14 @@ In a hurry? Start > Simple view.`,
     viewAllGithub: "Lihat semua di GitHub",
     projectsDetail: (n: number) => `${n} project. Klik dua kali untuk membuka.`,
     fileNotFound: "File tidak ditemukan.",
+    pictureTasks: "Tugas Gambar",
+    slideShow: "Lihat sebagai slide show",
+    picturesDetail: (n: number, folders: number) =>
+      `${n} gambar dalam ${folders} folder. Klik dua kali untuk membuka. Nama klien dirahasiakan.`,
+    previous: "Gambar Sebelumnya (Panah Kiri)",
+    next: "Gambar Berikutnya (Panah Kanan)",
+    pictureOf: (n: number, total: number) => `Gambar ${n} dari ${total}`,
+    openOriginal: "Buka file asli",
     openLive: "Buka versi live",
     source: "Source",
     mailSubject: "Tanya project",
@@ -184,6 +207,7 @@ Semua isi portfolio saya ada di desktop ini:
   Pengalaman ...... tempat saya bekerja
   Skill ........... tools yang saya pakai
   Project ......... yang sudah saya bangun
+  Gambar Saya ..... hasil freelance dalam gambar
   Kontak .......... sapa saya
   CV.pdf .......... versi yang bisa dicetak
 
@@ -201,6 +225,8 @@ Buru-buru? Start > Versi simpel.`,
       skills: "Skill",
       projects: "Project",
       project: "Project",
+      pictures: "Gambar Saya",
+      viewer: "Picture and Fax Viewer",
       contact: "Pesan Baru",
       reader: "Reader",
       readme: "BacaSaya.txt - Notepad",

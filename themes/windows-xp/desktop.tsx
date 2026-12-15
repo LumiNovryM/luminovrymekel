@@ -35,6 +35,7 @@ const desktopIcons = (t: XpCopy): { app: AppId; label: string }[] => [
   { app: "experience", label: t.places.experience },
   { app: "skills", label: t.places.skills },
   { app: "projects", label: t.places.projects },
+  { app: "pictures", label: t.places.pictures },
   { app: "contact", label: t.places.contact },
   { app: "cv", label: t.cvFile },
   { app: "readme", label: t.readmeFile },
@@ -128,12 +129,15 @@ const Desktop = ({
 
   const open = useCallback((app: AppId, payload?: string) => {
     setStartOpen(false);
-    const key = payload ? `${app}:${payload}` : app;
+    // Picture viewer cuma satu jendela (seperti XP asli): buka gambar lain = ganti isinya
+    const key = payload && !APPS[app].single ? `${app}:${payload}` : app;
     setWindows((prev) => {
       zRef.current += 1;
       if (prev.some((win) => win.key === key)) {
         return prev.map((win) =>
-          win.key === key ? { ...win, z: zRef.current, minimized: false } : win,
+          win.key === key
+            ? { ...win, payload, z: zRef.current, minimized: false }
+            : win,
         );
       }
       const { w, h } = APPS[app].size;

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { getPortfolio } from "@/content";
 import { LocaleProvider } from "@/lib/i18n/locale-context";
@@ -16,6 +17,7 @@ const COPY = {
     mailSubject: "Project inquiry",
     freelance: "Freelance",
     recentJobs: "Recent jobs (client names kept private)",
+    openImage: "Open full size",
     experience: "Experience",
     skills: "Skills",
     projects: "Projects",
@@ -32,6 +34,7 @@ const COPY = {
     mailSubject: "Tanya project",
     freelance: "Freelance",
     recentJobs: "Job terbaru (nama klien dirahasiakan)",
+    openImage: "Buka ukuran penuh",
     experience: "Pengalaman",
     skills: "Skill",
     projects: "Project",
@@ -202,6 +205,34 @@ const SimpleView = ({ locale }: { locale: Locale }) => {
                   <p className="text-sm text-neutral-500">
                     {job.deliverables} · {job.tools.join(" · ")}
                   </p>
+                  {job.shots && job.shots.length > 0 && (
+                    <ul className="mt-2 grid grid-cols-2 gap-2 sm:grid-cols-3 print:hidden">
+                      {job.shots.map((shot) => (
+                        <li key={shot.src}>
+                          <a
+                            href={shot.src}
+                            target="_blank"
+                            rel="noreferrer"
+                            title={`${t.openImage}: ${shot.caption}`}
+                            className="group block"
+                          >
+                            <span className="relative block aspect-[16/10] overflow-hidden rounded border border-neutral-200 bg-neutral-100">
+                              <Image
+                                src={shot.src}
+                                alt={shot.alt}
+                                fill
+                                sizes="(min-width: 640px) 220px, 45vw"
+                                className="object-cover object-top transition-opacity group-hover:opacity-85"
+                              />
+                            </span>
+                            <span className="mt-1 block text-xs leading-snug text-neutral-500">
+                              {shot.caption}
+                            </span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </li>
               ))}
             </ul>

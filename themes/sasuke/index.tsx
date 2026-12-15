@@ -6,6 +6,7 @@ import NavigationBar from "./sections/navigation-bar";
 import Jumbotron from "./sections/jumbotron";
 import AboutMe from "./sections/about-me";
 import Services from "./sections/services";
+import FreelanceWork from "./sections/freelance-work";
 import Experience from "./sections/experience";
 import Skills from "./sections/skills";
 import Projects from "./sections/projects";
@@ -26,6 +27,7 @@ const SasukeTheme = ({ data }: ThemeProps) => {
         <Jumbotron profile={data.profile} socials={data.socials} allProjectsHref={data.allProjectsHref} />
         <AboutMe profile={data.profile} cv={data.cv} />
         <Services services={data.services} availability={data.profile.availability} freelance={data.freelance} />
+        <FreelanceWork jobs={data.freelance.jobs} />
         <Experience experience={data.experience} education={data.education} certifications={data.certifications} />
         <Skills categories={data.skills} />
         <Projects projects={data.projects} allProjectsHref={data.allProjectsHref} />

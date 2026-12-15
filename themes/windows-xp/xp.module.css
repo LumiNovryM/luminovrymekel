@@ -477,6 +477,69 @@
   overflow: hidden;
 }
 
+/* ---------- Picture and Fax Viewer ---------- */
+
+.viewer {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 320px;
+  background: #fff;
+}
+
+.viewerStage {
+  position: relative;
+  flex: 1;
+  min-height: 220px;
+  margin: 10px 10px 0;
+  background: #fff;
+}
+
+.viewerCaption {
+  margin: 0;
+  padding: 8px 14px 6px;
+  text-align: center;
+  line-height: 1.45;
+  color: #333;
+}
+
+.viewerBar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  padding: 6px 8px 8px;
+  border-top: 1px solid #d6d2c2;
+  background: linear-gradient(180deg, #f6f5f0 0%, #e7e4d8 100%);
+}
+
+.viewerButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.viewerButton:hover,
+.viewerButton:focus-visible {
+  outline: none;
+  border-color: #a8b8d8;
+  background: linear-gradient(180deg, #fff 0%, #e3ebfa 100%);
+}
+
+.viewerStatus {
+  padding: 0 10px;
+  font-size: 12px;
+  color: #555;
+}
+
 /* ---------- Buttons & fields ---------- */
 
 .button {

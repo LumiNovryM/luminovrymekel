@@ -1,5 +1,5 @@
 import { portfolio as en } from "./portfolio";
-import type { Portfolio, Skill } from "./types";
+import type { Portfolio, Skill, WorkShot } from "./types";
 
 /**
  * Versi Bahasa Indonesia dari content/portfolio.ts.
@@ -8,6 +8,15 @@ import type { Portfolio, Skill } from "./types";
  * dan urutan item tetap ikut versi Inggris, jadi kalau nambah project
  * atau skill: tambah di portfolio.ts dulu, lalu terjemahannya di sini.
  */
+
+/**
+ * Gambar job freelance: file dan ukurannya ikut versi Inggris,
+ * yang diganti cuma alt dan caption (urutannya harus sama).
+ */
+function shotsFor(code: string, text: Pick<WorkShot, "alt" | "caption">[]): WorkShot[] {
+  const shots = en.freelance.jobs.find((job) => job.code === code)?.shots ?? [];
+  return shots.map((shot, index) => ({ ...shot, ...text[index] }));
+}
 
 /** Deskripsi skill per nama. Nama yang tidak ada di sini tetap pakai teks Inggris. */
 const SKILL_COPY: Record<string, string> = {
@@ -166,7 +175,7 @@ export const portfolioId: Portfolio = {
     stats: [
       { value: "4+", label: "tahun membangun web app" },
       { value: "3+", label: "tahun freelance di Upwork" },
-      { value: "7", label: "job freelance selesai" },
+      { value: "8", label: "job freelance selesai" },
       { value: "15", label: "project di portfolio ini" },
     ],
     process: [
@@ -193,6 +202,29 @@ export const portfolioId: Portfolio = {
     ],
     jobs: [
       {
+        code: "#008",
+        title: "Scraper keyword Instagram",
+        field: "Web scraping & otomasi",
+        summary:
+          "Aplikasi desktop yang mengumpulkan post Instagram per keyword dan hashtag, menelusuri akun pengunggahnya, lalu memilah tiap post jadi nasional atau internasional.",
+        deliverables: "Aplikasi Windows dengan export Excel dan grafik sekali klik",
+        tools: ["Python", "Chrome automation", "Excel"],
+        shots: shotsFor("#008", [
+          {
+            alt: "Layar hasil aplikasi scraper: total post, pembagian nasional dan internasional per keyword dan per tipe akun, serta tabel akun teratas",
+            caption: "Hasil: 2.382 post dipilah per keyword, asal, dan tipe akun, siap di-export",
+          },
+          {
+            alt: "Layar proses dengan empat tahap scraping, log aktivitas langsung, dan bar kuota harian",
+            caption: "Proses: empat tahap yang bisa dijeda dan dilanjutkan, dengan log langsung dan kuota harian",
+          },
+          {
+            alt: "Layar masuk yang menjelaskan empat langkah: login, atur keyword, mulai, dapat Excel",
+            caption: "Masuk: pakai akun khusus, password tidak pernah disimpan",
+          },
+        ]),
+      },
+      {
         code: "#007",
         title: "Ruang pameran museum dalam 3D",
         field: "UI/UX, grafis & 3D",
@@ -200,6 +232,20 @@ export const portfolioId: Portfolio = {
           "Membuat mockup 3D galeri museum prasejarah dari proposal desain, dengan adegan laut dan rawa.",
         deliverables: "Scene Blender dan klip animasi hasil render",
         tools: ["Blender", "Python"],
+        shots: shotsFor("#007", [
+          {
+            alt: "Render 3D lorong museum dengan adegan bawah laut di layar langit-langit yang melengkung",
+            caption: "Walkthrough galeri dengan adegan laut berjalan di layar langit-langit",
+          },
+          {
+            alt: "Tiga frame render vertikal: laut purba dengan karang, hiu dilihat dari bawah, dan padang rumput dengan pohon pinus",
+            caption: "Frame dari animasi untuk layar dinding vertikal: laut, laut dalam, daratan",
+          },
+          {
+            alt: "Mockup 3D ruang pameran dengan tekstur karang di seluruh langit-langit",
+            caption: "Mockup ruangan yang dibangun dari proposal desain",
+          },
+        ]),
       },
       {
         code: "#006",
@@ -254,6 +300,16 @@ export const portfolioId: Portfolio = {
           "Memetakan fasilitas kesehatan dan penyebab kematian per kecamatan, dengan grafik top-10 per faskes dan jenis kelamin untuk studi kesehatan kota.",
         deliverables: "Layout peta dan grafik siap cetak dalam PDF dan PNG",
         tools: ["QGIS", "Stata", "Excel"],
+        shots: shotsFor("#001", [
+          {
+            alt: "Peta koroplet jumlah kematian per kecamatan dengan titik rumah sakit dan puskesmas, legenda, dan skala",
+            caption: "Kematian per kecamatan dengan semua rumah sakit dan puskesmas dipetakan",
+          },
+          {
+            alt: "Peta kecamatan berdampingan dengan grafik batang bertumpuk kematian per jenis faskes dan jenis kelamin",
+            caption: "Peta dasar yang sama, dipasangkan dengan grafik per jenis faskes dan jenis kelamin",
+          },
+        ]),
       },
     ],
   },
