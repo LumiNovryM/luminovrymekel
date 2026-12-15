@@ -89,6 +89,8 @@ const Hero = ({ data }: { data: Portfolio }) => {
                 }}
               >
                 {line}
+                {/* Spasi untuk teks yang dibaca Google & screen reader ("Lumi Novri", bukan "LumiNovri") */}
+                {index === 0 && <span className="sr-only"> </span>}
               </motion.span>
             </span>
           ))}
