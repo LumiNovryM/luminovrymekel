@@ -55,7 +55,8 @@ const CharacterSelect = ({
   const [focusId, setFocusId] = useState<ThemeId | null>(null);
   const [chosen, setChosen] = useState<ThemeId | null>(null);
 
-  const activeId: ThemeId = focusId ?? lastTheme ?? THEMES[0].id;
+  // Selalu mulai dari tema nomor 1; tema terakhir cuma ditandai "last used".
+  const activeId: ThemeId = focusId ?? THEMES[0].id;
   const active = THEMES.find((theme) => theme.id === activeId) ?? THEMES[0];
   const activeIndex = THEMES.findIndex((theme) => theme.id === activeId);
 
