@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Portfolio, Project } from "@/content/types";
+import type { FreelanceJob, Portfolio, Project, WorkShot } from "@/content/types";
+import ShotViewer, {
+  flattenShots,
+  jobsWithShots,
+  shotOffset,
+  useShotViewer,
+} from "@/components/work/shot-viewer";
 import art from "@/public/assets/multiverse/portal.webp";
 import { useCopy, useLocale } from "@/lib/i18n/locale-context";
 import { otherLocale } from "@/lib/i18n/locale";
@@ -222,6 +228,190 @@ export const Freelance = ({ data }: { data: Portfolio }) => {
           </ol>
         </div>
       </div>
+    </section>
+  );
+};
+
+/* ───────────────────────── Issues (portfolio freelance) ───────────────────────── */
+
+/** Kemiringan panel bergantian, stabil (tanpa random) supaya SSR = client */
+const TILTS = ["-0.6deg", "0.8deg", "-0.4deg", "0.5deg"];
+
+/**
+ * Satu panel komik: gambar dicetak duotone magenta→cyan dengan bingkai meleset,
+ * kotak narasi di pojok. Hover/fokus = warna asli dan panel jadi lurus.
+ */
+const Panel = ({
+  shot,
+  number,
+  tilt,
+  label,
+  sizes,
+  className = "",
+  onOpen,
+}: {
+  shot: WorkShot;
+  number: string;
+  tilt: string;
+  label: string;
+  sizes: string;
+  className?: string;
+  onOpen: () => void;
+}) => (
+  <button
+    type="button"
+    onClick={onOpen}
+    aria-label={label}
+    className={`mv-panel group/panel relative block w-full cursor-zoom-in text-left outline-none focus-visible:ring-2 focus-visible:ring-[#1ee8ff] ${className}`}
+    style={{ ["--mv-tilt" as string]: tilt }}
+  >
+    <span className="mv-misprint relative block h-full w-full overflow-hidden bg-[linear-gradient(135deg,#ff2bd6_0%,#8a3cff_50%,#1ee8ff_100%)]">
+      <Image
+        src={shot.src}
+        alt={shot.alt}
+        fill
+        sizes={sizes}
+        className="object-cover object-top grayscale brightness-[0.75] contrast-[1.3] mix-blend-luminosity transition-[filter,transform] duration-700 group-hover/panel:scale-[1.02] group-hover/panel:brightness-100 group-hover/panel:contrast-100 group-hover/panel:grayscale-0 group-hover/panel:mix-blend-normal group-focus-visible/panel:grayscale-0 group-focus-visible/panel:mix-blend-normal group-focus-visible/panel:brightness-100 group-focus-visible/panel:contrast-100"
+      />
+      {/* Titik halftone tipis di atas gambar, hilang saat warna asli muncul */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-40 mix-blend-multiply transition-opacity duration-700 group-hover/panel:opacity-0 group-focus-visible/panel:opacity-0"
+        style={{
+          backgroundImage: "radial-gradient(circle, rgba(7,4,15,0.75) 1px, transparent 1.4px)",
+          backgroundSize: "5px 5px",
+        }}
+      />
+    </span>
+    <span className="mv-narration absolute left-3 top-3 px-2 py-1 font-[family-name:var(--mv-mono)] text-[10px] uppercase tracking-[0.1em] text-[#86d9ec]">
+      {number}
+    </span>
+  </button>
+);
+
+const Issue = ({
+  job,
+  start,
+  index,
+  onOpen,
+}: {
+  job: FreelanceJob;
+  start: number;
+  index: number;
+  onOpen: (at: number) => void;
+}) => {
+  const t = useCopy(COPY);
+  const shots = job.shots ?? [];
+  const [lead, ...rest] = shots;
+  if (!lead) return null;
+  const number = (n: number) => `${t.panel} ${String(n + 1).padStart(2, "0")}`;
+  const tilt = (n: number) => TILTS[(index + n) % TILTS.length];
+
+  return (
+    <article className="grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+      <Reveal>
+        <div className="lg:sticky lg:top-28">
+          <div className="flex items-baseline gap-4">
+            <Label>
+              {t.issue} {job.code}
+            </Label>
+            <span aria-hidden className="h-px flex-1 bg-gradient-to-r from-[#ff2bd6] via-[#8a3cff] to-transparent" />
+          </div>
+          <h3 className="mv-split mt-6 font-[family-name:var(--mv-display)] text-[clamp(36px,4.4vw,60px)] font-extralight leading-[1] tracking-[-0.04em] text-[#f0f0f8]">
+            {job.title}
+          </h3>
+          <p className="mt-3 font-[family-name:var(--mv-sans)] text-[14px] text-[#e07ad0]">{job.field}</p>
+          <p className={`mt-5 max-w-[44ch] ${body}`}>{job.summary}</p>
+          <p className="mt-6 font-[family-name:var(--mv-sans)] text-[14px] text-[#ececf6]">{job.deliverables}</p>
+          <p className="mt-2 font-[family-name:var(--mv-mono)] text-[12px] text-[#1ee8ff]">{job.tools.join(" / ")}</p>
+
+          {/* Caption tiap panel, terbaca tanpa harus membuka lightbox */}
+          <ol className="mt-8 grid gap-2 border-t border-white/12 pt-5">
+            {shots.map((shot, n) => (
+              <li key={shot.src} className="grid grid-cols-[72px_1fr] gap-3 font-[family-name:var(--mv-sans)] text-[13px] leading-snug text-[#d2c9ea]">
+                <span className="font-[family-name:var(--mv-mono)] text-[11px] uppercase tracking-[0.08em] text-[#86d9ec]">
+                  {number(n)}
+                </span>
+                {shot.caption}
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Reveal>
+
+      <Reveal delay={0.1}>
+        <div className="grid grid-cols-2 gap-5 sm:gap-7">
+          <Panel
+            shot={lead}
+            number={number(0)}
+            tilt={tilt(0)}
+            label={t.viewPanel(lead.caption)}
+            className="col-span-2 aspect-[16/10]"
+            sizes="(min-width: 1320px) 700px, (min-width: 1024px) 54vw, 92vw"
+            onOpen={() => onOpen(start)}
+          />
+          {rest.map((shot, n) => (
+            <Panel
+              key={shot.src}
+              shot={shot}
+              number={number(n + 1)}
+              tilt={tilt(n + 1)}
+              label={t.viewPanel(shot.caption)}
+              className={rest.length === 1 ? "col-span-2 aspect-[16/9]" : "aspect-[4/3]"}
+              sizes="(min-width: 1024px) 340px, 46vw"
+              onOpen={() => onOpen(start + n + 1)}
+            />
+          ))}
+        </div>
+      </Reveal>
+    </article>
+  );
+};
+
+export const Issues = ({ data }: { data: Portfolio }) => {
+  const t = useCopy(COPY);
+  const jobs = jobsWithShots(data.freelance.jobs);
+  const items = flattenShots(jobs);
+  const viewer = useShotViewer();
+  if (jobs.length === 0) return null;
+
+  return (
+    <section id="portfolio" className="mv-halftone scroll-mt-20 bg-[#0e0820] py-[clamp(80px,12vw,160px)]">
+      <div className={shell}>
+        <SectionTitle count={jobs.length}>{t.issues}</SectionTitle>
+        <Label className="mt-6">
+          {"// "}
+          {t.issuesNote}
+        </Label>
+        <div className="mt-20 grid gap-28">
+          {jobs.map((job, index) => (
+            <Issue
+              key={job.code}
+              job={job}
+              index={index}
+              start={shotOffset(jobs, job.code)}
+              onOpen={viewer.open}
+            />
+          ))}
+        </div>
+      </div>
+      <ShotViewer
+        items={items}
+        index={viewer.index}
+        onIndex={viewer.setIndex}
+        onClose={viewer.close}
+        text={t.viewer}
+        skin={{
+          backdrop: "bg-[#07040f]/95 backdrop-blur-sm font-[family-name:var(--mv-sans)]",
+          frame: "",
+          counter: "font-[family-name:var(--mv-mono)] text-[12px] tracking-[0.08em] text-[#1ee8ff]",
+          button:
+            "flex min-h-10 min-w-10 items-center justify-center rounded-[3px] bg-[#ff2bd6] px-3 font-[family-name:var(--mv-mono)] text-[12px] uppercase tracking-[0.08em] text-[#07040f] shadow-[3px_3px_0_#1ee8ff] transition-[background-color,box-shadow] hover:bg-[#ff5ce0] hover:shadow-[5px_5px_0_#1ee8ff] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#1ee8ff]",
+          label: "font-[family-name:var(--mv-mono)] text-[11px] uppercase tracking-[0.08em] text-[#86d9ec]",
+          caption:
+            "mv-split font-[family-name:var(--mv-display)] text-[clamp(20px,2.2vw,28px)] font-light leading-tight tracking-[-0.02em] text-[#f0f0f8]",
+        }}
+      />
     </section>
   );
 };

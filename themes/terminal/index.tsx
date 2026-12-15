@@ -36,6 +36,7 @@ const QUICK = [
   "help",
   "services",
   "jobs",
+  "gallery",
   "projects",
   "hire",
   "about",

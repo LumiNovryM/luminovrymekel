@@ -2,7 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import type { Portfolio, Project } from "@/content/types";
+import type { FreelanceJob, Portfolio, Project, WorkShot } from "@/content/types";
+import ShotViewer, {
+  flattenShots,
+  jobsWithShots,
+  shotOffset,
+  useShotViewer,
+} from "@/components/work/shot-viewer";
 import art from "@/public/assets/dune/saint-laurent.webp";
 import { useCopy, useLocale } from "@/lib/i18n/locale-context";
 import { otherLocale } from "@/lib/i18n/locale";
@@ -223,6 +229,187 @@ export const Freelance = ({ data }: { data: Portfolio }) => {
           </ol>
         </div>
       </div>
+    </section>
+  );
+};
+
+/* ───────────────────────── Case files (portfolio freelance) ───────────────────────── */
+
+/**
+ * Satu gambar dicetak biru seperti plat engraving. Hover/fokus = warna asli.
+ * Tombol, karena klik membuka lightbox.
+ */
+const Plate = ({
+  shot,
+  label,
+  sizes,
+  ratio,
+  onOpen,
+}: {
+  shot: WorkShot;
+  label: string;
+  sizes: string;
+  ratio: string;
+  onOpen: () => void;
+}) => (
+  <button
+    type="button"
+    onClick={onOpen}
+    aria-label={label}
+    className="group/plate relative block w-full cursor-zoom-in overflow-hidden bg-[#2a22ff] outline-none focus-visible:ring-1 focus-visible:ring-[#8f8fff] focus-visible:ring-offset-4 focus-visible:ring-offset-[#0d0c38]"
+    style={{ aspectRatio: ratio }}
+  >
+    <Image
+      src={shot.src}
+      alt={shot.alt}
+      fill
+      sizes={sizes}
+      className="object-cover object-top grayscale brightness-[0.72] contrast-[1.35] mix-blend-luminosity transition-[filter,transform] duration-700 group-hover/plate:scale-[1.015] group-hover/plate:brightness-100 group-hover/plate:contrast-100 group-hover/plate:grayscale-0 group-hover/plate:mix-blend-normal group-focus-visible/plate:grayscale-0 group-focus-visible/plate:mix-blend-normal group-focus-visible/plate:brightness-100 group-focus-visible/plate:contrast-100"
+    />
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-0 opacity-30 mix-blend-multiply transition-opacity duration-700 group-hover/plate:opacity-0 group-focus-visible/plate:opacity-0"
+      style={{ backgroundImage: "repeating-linear-gradient(0deg, rgba(4,3,40,0.9) 0 1px, transparent 1px 3px)" }}
+    />
+    {/* Tanda sudut gaya cetak, muncul saat hover */}
+    <span
+      aria-hidden
+      className="pointer-events-none absolute inset-3 border border-white/0 transition-colors duration-700 group-hover/plate:border-white/25"
+    />
+  </button>
+);
+
+const CaseFile = ({
+  job,
+  start,
+  index,
+  onOpen,
+}: {
+  job: FreelanceJob;
+  start: number;
+  index: number;
+  onOpen: (at: number) => void;
+}) => {
+  const t = useCopy(COPY);
+  const [lead, ...rest] = job.shots ?? [];
+  const flip = index % 2 === 1;
+  if (!lead) return null;
+  const fig = (n: number) => `${t.fig} ${String(start + n + 1).padStart(2, "0")}`;
+
+  return (
+    <article className="grid gap-10 border-t border-white/12 pt-10 lg:grid-cols-12 lg:gap-16">
+      <Reveal className={`lg:col-span-4 ${flip ? "lg:order-2" : ""}`}>
+        <div className="lg:sticky lg:top-28">
+          <p className="font-[family-name:var(--dn-display)] text-[clamp(64px,7vw,112px)] font-extralight leading-[0.85] tracking-[-0.05em] text-[#6f6fff]">
+            {job.code}
+          </p>
+          <Label className="mt-8">{job.field}</Label>
+          <h3 className={`mt-3 ${h3}`}>{job.title}</h3>
+          <p className={`mt-4 max-w-[42ch] ${body}`}>{job.summary}</p>
+          <dl className="mt-8 border-t border-white/12">
+            <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-3">
+              <dt>
+                <Label className="pt-0.5">{"// out"}</Label>
+              </dt>
+              <dd className="font-[family-name:var(--dn-sans)] text-[14px] text-[#ececf6]">{job.deliverables}</dd>
+            </div>
+            <div className="grid grid-cols-[110px_1fr] gap-4 border-b border-white/12 py-3">
+              <dt>
+                <Label className="pt-0.5">{"// tools"}</Label>
+              </dt>
+              <dd className="font-[family-name:var(--dn-mono)] text-[12px] leading-[1.9] text-[#8f8fff]">
+                {job.tools.join(" / ")}
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </Reveal>
+
+      <div className={`lg:col-span-8 ${flip ? "lg:order-1" : ""}`}>
+        <Reveal>
+          <figure>
+            <Plate
+              shot={lead}
+              label={t.viewPlate(lead.caption)}
+              ratio="16 / 10"
+              sizes="(min-width: 1320px) 840px, (min-width: 1024px) 64vw, 92vw"
+              onOpen={() => onOpen(start)}
+            />
+            <figcaption className="mt-3 flex gap-4 font-[family-name:var(--dn-mono)] text-[11px] uppercase tracking-[0.08em] text-[#a9a9d6]">
+              <span className="shrink-0 text-[#6f6fff]">{fig(0)}</span>
+              <span className="normal-case tracking-normal">{lead.caption}</span>
+            </figcaption>
+          </figure>
+        </Reveal>
+        {rest.length > 0 && (
+          <div className={`mt-8 grid gap-6 ${rest.length > 1 ? "sm:grid-cols-2" : ""}`}>
+            {rest.map((shot, n) => (
+              <Reveal key={shot.src} delay={0.08 * (n + 1)}>
+                <figure>
+                  <Plate
+                    shot={shot}
+                    label={t.viewPlate(shot.caption)}
+                    ratio={rest.length > 1 ? "4 / 3" : "16 / 9"}
+                    sizes="(min-width: 1024px) 420px, (min-width: 640px) 46vw, 92vw"
+                    onOpen={() => onOpen(start + n + 1)}
+                  />
+                  <figcaption className="mt-3 flex gap-4 font-[family-name:var(--dn-mono)] text-[11px] uppercase tracking-[0.08em] text-[#a9a9d6]">
+                    <span className="shrink-0 text-[#6f6fff]">{fig(n + 1)}</span>
+                    <span className="normal-case tracking-normal">{shot.caption}</span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        )}
+      </div>
+    </article>
+  );
+};
+
+export const CaseFiles = ({ data }: { data: Portfolio }) => {
+  const t = useCopy(COPY);
+  const jobs = jobsWithShots(data.freelance.jobs);
+  const items = flattenShots(jobs);
+  const viewer = useShotViewer();
+  if (jobs.length === 0) return null;
+
+  return (
+    <section id="portfolio" className="scroll-mt-20 bg-[#0d0c38] py-[clamp(80px,12vw,160px)]">
+      <div className={shell}>
+        <SectionTitle count={jobs.length}>{t.caseFiles}</SectionTitle>
+        <Label className="mt-6">
+          {"// "}
+          {t.caseNote}
+        </Label>
+        <div className="mt-16 grid gap-24">
+          {jobs.map((job, index) => (
+            <CaseFile
+              key={job.code}
+              job={job}
+              index={index}
+              start={shotOffset(jobs, job.code)}
+              onOpen={viewer.open}
+            />
+          ))}
+        </div>
+      </div>
+      <ShotViewer
+        items={items}
+        index={viewer.index}
+        onIndex={viewer.setIndex}
+        onClose={viewer.close}
+        text={t.viewer}
+        skin={{
+          backdrop: "bg-[#04031c]/95 backdrop-blur-sm font-[family-name:var(--dn-sans)]",
+          counter: "font-[family-name:var(--dn-mono)] text-[12px] tracking-[0.08em] text-[#6f6fff]",
+          button:
+            "flex min-h-10 min-w-10 items-center justify-center rounded-[3px] border border-white/15 px-3 font-[family-name:var(--dn-mono)] text-[12px] uppercase tracking-[0.08em] text-[#ececf6] transition-colors hover:border-[#2a22ff] hover:bg-[#2a22ff] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#8f8fff]",
+          label: "font-[family-name:var(--dn-mono)] text-[11px] uppercase tracking-[0.08em] text-[#a9a9d6]",
+          caption:
+            "font-[family-name:var(--dn-display)] text-[clamp(20px,2.2vw,28px)] font-light leading-tight tracking-[-0.02em] text-[#f0f0f8]",
+        }}
+      />
     </section>
   );
 };

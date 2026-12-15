@@ -19,7 +19,14 @@ type StartMenuProps = {
 };
 
 const PROGRAMS: {
-  app: "about" | "services" | "experience" | "skills" | "projects" | "contact";
+  app:
+    | "about"
+    | "services"
+    | "experience"
+    | "skills"
+    | "projects"
+    | "pictures"
+    | "contact";
   icon: IconName;
 }[] = [
   { app: "about", icon: "about" },
@@ -27,6 +34,7 @@ const PROGRAMS: {
   { app: "experience", icon: "experience" },
   { app: "skills", icon: "skills" },
   { app: "projects", icon: "projects" },
+  { app: "pictures", icon: "pictures" },
   { app: "contact", icon: "contact" },
 ];
 

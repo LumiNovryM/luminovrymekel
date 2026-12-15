@@ -12,6 +12,7 @@ import {
   Dossier,
   Footer,
   Freelance,
+  Issues,
   Record,
   Services,
   Work,
@@ -32,6 +33,7 @@ const MultiverseTheme = ({ data }: ThemeProps) => (
       <Dossier data={data} />
       <Services data={data} />
       <Freelance data={data} />
+      <Issues data={data} />
       <Work data={data} />
       <Record data={data} />
       <Arsenal data={data} />

@@ -110,7 +110,7 @@ export const portfolio: Portfolio = {
     stats: [
       { value: "4+", label: "years building web apps" },
       { value: "3+", label: "years freelancing on Upwork" },
-      { value: "7", label: "freelance jobs delivered" },
+      { value: "8", label: "freelance jobs delivered" },
       { value: "15", label: "projects in this portfolio" },
     ],
     process: [
@@ -121,12 +121,67 @@ export const portfolio: Portfolio = {
     ],
     jobs: [
       {
+        code: "#008",
+        title: "Instagram keyword scraper",
+        field: "Web scraping & automation",
+        summary:
+          "A desktop app that collects Instagram posts per keyword and hashtag, follows the accounts behind them, and sorts every post into national or international.",
+        deliverables: "Windows app with a one-click Excel export and charts",
+        tools: ["Python", "Chrome automation", "Excel"],
+        shots: [
+          {
+            src: "/assets/work/ig-scraper-results.webp",
+            width: 1600,
+            height: 855,
+            alt: "Results screen of the scraper app: post totals, a national versus international split per keyword and per account type, and a top accounts table",
+            caption: "Results: 2,382 posts sorted by keyword, origin and account type, ready to export",
+          },
+          {
+            src: "/assets/work/ig-scraper-run.webp",
+            width: 1600,
+            height: 807,
+            alt: "Run screen with four scraping stages, a live activity log and a daily quota bar",
+            caption: "Run: four stages that can pause and resume, with a live log and a daily quota",
+          },
+          {
+            src: "/assets/work/ig-scraper-login.webp",
+            width: 1600,
+            height: 853,
+            alt: "Sign-in screen explaining the four steps: log in, set keywords, start, get Excel",
+            caption: "Sign-in: a dedicated account, the password is never stored",
+          },
+        ],
+      },
+      {
         code: "#007",
         title: "Museum exhibition room in 3D",
         field: "UI/UX, graphics & 3D",
         summary: "Built a 3D mockup of a prehistoric museum gallery from a design proposal, with sea and swamp scenes.",
         deliverables: "Blender scenes and rendered animation clips",
         tools: ["Blender", "Python"],
+        shots: [
+          {
+            src: "/assets/work/museum-walkthrough.webp",
+            width: 1280,
+            height: 720,
+            alt: "3D render of a museum corridor with an underwater scene projected on the curved ceiling",
+            caption: "Walkthrough of the gallery with the sea scene running on the ceiling screen",
+          },
+          {
+            src: "/assets/work/museum-screens.webp",
+            width: 1600,
+            height: 1516,
+            alt: "Three tall rendered frames: an ancient sea with a reef, a shark seen from below, and a grassland with pine trees",
+            caption: "Frames from the animations made for the tall wall screens: sea, deep water, land",
+          },
+          {
+            src: "/assets/work/museum-gallery.webp",
+            width: 1600,
+            height: 900,
+            alt: "3D mockup of the exhibition room with a reef texture across the ceiling",
+            caption: "Room mockup built from the design proposal",
+          },
+        ],
       },
       {
         code: "#006",
@@ -178,6 +233,22 @@ export const portfolio: Portfolio = {
           "Mapped health facilities and causes of death per district, with top-10 charts by facility and gender for a city health study.",
         deliverables: "Print-ready map and chart layouts as PDF and PNG",
         tools: ["QGIS", "Stata", "Excel"],
+        shots: [
+          {
+            src: "/assets/work/gis-map-overview.webp",
+            width: 2000,
+            height: 1414,
+            alt: "Choropleth map of deaths per district with hospital and health centre points, a legend and a scale bar",
+            caption: "Deaths per district with every hospital and health centre plotted",
+          },
+          {
+            src: "/assets/work/gis-map-gender.webp",
+            width: 2000,
+            height: 1414,
+            alt: "District map paired with a stacked bar chart of deaths by facility type and gender",
+            caption: "Same base map, paired with a chart by facility type and gender",
+          },
+        ],
       },
     ],
   },

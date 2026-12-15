@@ -75,6 +75,20 @@ export type Service = {
   tools: string[];
 };
 
+/**
+ * Satu gambar hasil kerja freelance (screenshot, render, peta).
+ * File ada di public/assets/work, sudah webp dan sudah di-blur
+ * bagian yang menyangkut data klien atau orang lain.
+ */
+export type WorkShot = {
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  /** Satu kalimat pendek di bawah gambar */
+  caption: string;
+};
+
 /** Satu job freelance yang sudah selesai. Tanpa nama klien. */
 export type FreelanceJob = {
   /** Nomor urut job, mis. "#006" */
@@ -86,6 +100,8 @@ export type FreelanceJob = {
   /** Hasil yang diserahkan ke klien */
   deliverables: string;
   tools: string[];
+  /** Bukti visual. Gambar pertama dipakai sebagai sampul. Kosong = job tidak tampil di galeri */
+  shots?: WorkShot[];
 };
 
 export type FreelanceStep = {
