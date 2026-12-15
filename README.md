@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## SEO
+
+Semua pengaturan SEO ada di `lib/seo/`:
+
+- `site.ts`: alamat situs, judul, deskripsi, keyword (EN & ID), helper `pageMetadata()` untuk canonical, hreflang, OpenGraph, Twitter.
+- `json-ld.tsx`: structured data schema.org (WebSite, Person, ProfessionalService, ProfilePage). Tanpa nomor telepon, handle Threads, atau nama klien.
+- `og-image.tsx`: gambar preview link 1200×630, disajikan di `/og/en.png` dan `/og/id.png`.
+
+File otomatis: `/sitemap.xml`, `/robots.txt`, `/manifest.webmanifest`.
+
+Dua root layout (`app/(en)` dan `app/(id)`) supaya halaman `/id/...` dikirim dengan `<html lang="id">` dari server. Karena itu 404 ada di `app/global-not-found.tsx`.
+
+Env opsional di Vercel:
+
+| Variabel | Isi |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Domain final kalau nanti pakai domain sendiri. Default `https://luminovrymekel.vercel.app` |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Kode verifikasi Google Search Console (metode tag HTML) |
+| `NEXT_PUBLIC_BING_SITE_VERIFICATION` | Kode verifikasi Bing Webmaster Tools |

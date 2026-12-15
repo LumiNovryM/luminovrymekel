@@ -3,6 +3,8 @@ import Link from "next/link";
 import { getPortfolio } from "@/content";
 import { LocaleProvider } from "@/lib/i18n/locale-context";
 import { LOCALE_NAMES, otherLocale, type Locale } from "@/lib/i18n/locale";
+import { ProfilePageJsonLd } from "@/lib/seo/json-ld";
+import { SEO, pageMetadata } from "@/lib/seo/site";
 import { selectHref, simpleHref } from "@/themes/registry";
 
 const COPY = {
@@ -41,12 +43,12 @@ const COPY = {
 } satisfies Record<Locale, Record<string, string>>;
 
 export function simpleMetadata(locale: Locale): Metadata {
-  const { profile } = getPortfolio(locale);
-  return {
-    title: `${profile.name} · Resume`,
-    description: `${profile.role} · ${profile.secondaryRole}. ${profile.tagline}`,
-    alternates: { languages: { en: "/simple", id: "/id/simple" } },
-  };
+  return pageMetadata({
+    locale,
+    paths: { en: simpleHref("en"), id: simpleHref("id") },
+    title: SEO[locale].resumeTitle,
+    description: SEO[locale].resumeDescription,
+  });
 }
 
 /**
@@ -73,6 +75,12 @@ const SimpleView = ({ locale }: { locale: Locale }) => {
 
   return (
     <LocaleProvider locale={locale}>
+      <ProfilePageJsonLd
+        locale={locale}
+        path={simpleHref(locale)}
+        name={`${profile.name} · ${SEO[locale].resumeTitle}`}
+        description={SEO[locale].resumeDescription}
+      />
       <div className="min-h-screen bg-white text-neutral-900 print:bg-white">
         <nav className="sticky top-0 z-10 border-b border-neutral-200 bg-white/90 backdrop-blur print:hidden">
           <div className="mx-auto flex max-w-3xl items-center justify-between gap-4 px-6 py-3 text-sm">

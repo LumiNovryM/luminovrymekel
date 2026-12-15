@@ -1,8 +1,8 @@
-import type { Metadata } from "next";
 import { Inter, Inter_Tight, JetBrains_Mono, Noto_Sans } from "next/font/google";
 import MotionProvider from "@/lib/motion/motion-provider";
-import { portfolio } from "@/content/portfolio";
-import "./globals.css";
+import type { Locale } from "@/lib/i18n/locale";
+import JsonLd from "@/lib/seo/json-ld";
+import "@/app/globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -29,22 +29,30 @@ const mono = JetBrains_Mono({
   preload: false,
 });
 
-export const metadata: Metadata = {
-  title: portfolio.profile.name,
-  description: `Portfolio ${portfolio.profile.name} · ${portfolio.profile.role}`,
-};
-
-const RootLayout = ({ children }: { children: React.ReactNode }) => {
+/**
+ * Kerangka <html> yang dipakai dua root layout:
+ * app/(en)/layout.tsx (lang="en") dan app/(id)/layout.tsx (lang="id").
+ * Dipisah begitu supaya halaman /id/... benar-benar dikirim dengan
+ * lang="id" dari server, bukan cuma diganti lewat JavaScript.
+ */
+const RootDocument = ({
+  locale,
+  children,
+}: {
+  locale: Locale;
+  children: React.ReactNode;
+}) => {
   return (
     <html
-      lang="en"
+      lang={locale}
       className={`${inter.variable} ${noto.variable} ${interTight.variable} ${mono.variable} h-full antialiased scroll-smooth`}
     >
       <body className="min-h-full flex flex-col">
+        <JsonLd locale={locale} />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
   );
 };
 
-export default RootLayout;
+export default RootDocument;

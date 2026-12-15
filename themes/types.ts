@@ -31,6 +31,12 @@ export type ThemeMeta = {
    * "none" = tema punya cara ganti tema sendiri (mis. Start menu XP).
    */
   switcher: "bottom-right" | "top-right" | "none";
+  /**
+   * True kalau isi tema baru muncul setelah interaksi (jendela XP, command
+   * Terminal), jadi HTML dari server hampir kosong. Halaman tema ini
+   * ditambah ringkasan teks sr-only supaya tetap terbaca mesin pencari.
+   */
+  crawlSummary?: boolean;
   /** Warna untuk kartu pilihan tema & switcher */
   preview: {
     background: string;

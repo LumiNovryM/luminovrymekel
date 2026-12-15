@@ -46,6 +46,7 @@ export const THEMES = [
     status: "ready",
     controls: { en: "Double-click & drag", id: "Double-click & geser" },
     switcher: "none",
+    crawlSummary: true,
     preview: {
       background: "#245edb",
       foreground: "#ffffff",
@@ -66,6 +67,7 @@ export const THEMES = [
     status: "ready",
     controls: { en: "Keyboard", id: "Keyboard" },
     switcher: "none",
+    crawlSummary: true,
     preview: {
       background: "#031309",
       foreground: "#8dffaa",
