@@ -3,8 +3,9 @@ import type { ThemeMeta } from "./types";
 
 /**
  * Daftar tema. Urutan di sini = urutan di character select, switcher, intro,
- * Start menu XP, command Terminal, dan sitemap. Tema terbaru di atas
- * (Multiverse 01 ... Sasuke 05), tema baru ditaruh paling atas.
+ * Start menu XP, command Terminal, dan sitemap: Dune 01, Multiverse 02,
+ * Terminal 03, Windows XP 04, Sasuke 05. Character select selalu mulai
+ * dengan sorotan di tema nomor 1.
  *
  * Cara nambah tema baru:
  * 1. Bikin folder themes/<id>/ dengan index.tsx (default export komponen tema).
@@ -14,26 +15,6 @@ import type { ThemeMeta } from "./types";
  * TypeScript akan error kalau langkah 2, 3, dan 4 tidak sinkron.
  */
 export const THEMES = [
-  {
-    id: "multiverse",
-    name: "Multiverse",
-    tagline: {
-      en: "Spider-Verse style magenta and cyan neon, still sharp and clean.",
-      id: "Neon magenta dan cyan ala Spider-Verse, tetap tajam dan rapi.",
-    },
-    description: {
-      en: "Dark editorial with a neon portal, halftone and magenta-cyan misprints.",
-      id: "Editorial gelap dengan portal neon, halftone, dan cetak meleset magenta-cyan.",
-    },
-    status: "ready",
-    controls: { en: "Scroll", id: "Scroll" },
-    switcher: "bottom-right",
-    preview: {
-      background: "#07040f",
-      foreground: "#f4f0ff",
-      accent: "#ff2bd6",
-    },
-  },
   {
     id: "dune",
     name: "Dune",
@@ -52,6 +33,26 @@ export const THEMES = [
       background: "#06052a",
       foreground: "#ececf6",
       accent: "#2a22ff",
+    },
+  },
+  {
+    id: "multiverse",
+    name: "Multiverse",
+    tagline: {
+      en: "Spider-Verse style magenta and cyan neon, still sharp and clean.",
+      id: "Neon magenta dan cyan ala Spider-Verse, tetap tajam dan rapi.",
+    },
+    description: {
+      en: "Dark editorial with a neon portal, halftone and magenta-cyan misprints.",
+      id: "Editorial gelap dengan portal neon, halftone, dan cetak meleset magenta-cyan.",
+    },
+    status: "ready",
+    controls: { en: "Scroll", id: "Scroll" },
+    switcher: "bottom-right",
+    preview: {
+      background: "#07040f",
+      foreground: "#f4f0ff",
+      accent: "#ff2bd6",
     },
   },
   {
