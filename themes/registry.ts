@@ -2,7 +2,9 @@ import { localePrefix, type Locale } from "@/lib/i18n/locale";
 import type { ThemeMeta } from "./types";
 
 /**
- * Daftar tema. Urutan di sini = urutan di character select & switcher.
+ * Daftar tema. Urutan di sini = urutan di character select, switcher, intro,
+ * Start menu XP, command Terminal, dan sitemap. Tema terbaru di atas
+ * (Multiverse 01 ... Sasuke 05), tema baru ditaruh paling atas.
  *
  * Cara nambah tema baru:
  * 1. Bikin folder themes/<id>/ dengan index.tsx (default export komponen tema).
@@ -13,44 +15,43 @@ import type { ThemeMeta } from "./types";
  */
 export const THEMES = [
   {
-    id: "sasuke",
-    name: "Sasuke",
+    id: "multiverse",
+    name: "Multiverse",
     tagline: {
-      en: "Night over Konoha, a Sharingan eye and a murder of crows.",
-      id: "Malam di Konoha, mata Sharingan, dan kawanan gagak.",
+      en: "Spider-Verse style magenta and cyan neon, still sharp and clean.",
+      id: "Neon magenta dan cyan ala Spider-Verse, tetap tajam dan rapi.",
     },
     description: {
-      en: "A long cinematic scroll. Crows open the page, chidori sparks on the main button.",
-      id: "Scroll panjang yang sinematik. Gagak membuka halaman, chidori menyala di tombol utama.",
+      en: "Dark editorial with a neon portal, halftone and magenta-cyan misprints.",
+      id: "Editorial gelap dengan portal neon, halftone, dan cetak meleset magenta-cyan.",
     },
     status: "ready",
-    controls: { en: "Scroll & click", id: "Scroll & klik" },
+    controls: { en: "Scroll", id: "Scroll" },
     switcher: "bottom-right",
     preview: {
-      background: "#07051a",
-      foreground: "#f4f1ff",
-      accent: "#a058e0",
+      background: "#07040f",
+      foreground: "#f4f0ff",
+      accent: "#ff2bd6",
     },
   },
   {
-    id: "windows-xp",
-    name: "Windows XP",
+    id: "dune",
+    name: "Dune",
     tagline: {
-      en: "Boot up a PC from 2003. The whole portfolio lives on the desktop.",
-      id: "Nyalakan PC tahun 2003. Semua isi portfolio ada di desktop.",
+      en: "Saint Laurent. Cold, sharp and silent under the sun.",
+      id: "Saint Laurent. Dingin, tajam, dan sunyi di bawah matahari.",
     },
     description: {
-      en: "Boot screen, desktop icons, draggable windows, Start menu and taskbar.",
-      id: "Boot screen, ikon desktop, jendela yang bisa digeser, Start menu, dan taskbar.",
+      en: "Dark editorial: thin type, blue engraved art, slow motion.",
+      id: "Editorial gelap: tipografi tipis, art engraving biru, gerak pelan.",
     },
     status: "ready",
-    controls: { en: "Double-click & drag", id: "Double-click & geser" },
-    switcher: "none",
-    crawlSummary: true,
+    controls: { en: "Scroll", id: "Scroll" },
+    switcher: "bottom-right",
     preview: {
-      background: "#245edb",
-      foreground: "#ffffff",
-      accent: "#3a9a2f",
+      background: "#06052a",
+      foreground: "#ececf6",
+      accent: "#2a22ff",
     },
   },
   {
@@ -75,43 +76,44 @@ export const THEMES = [
     },
   },
   {
-    id: "dune",
-    name: "Dune",
+    id: "windows-xp",
+    name: "Windows XP",
     tagline: {
-      en: "Saint Laurent. Cold, sharp and silent under the sun.",
-      id: "Saint Laurent. Dingin, tajam, dan sunyi di bawah matahari.",
+      en: "Boot up a PC from 2003. The whole portfolio lives on the desktop.",
+      id: "Nyalakan PC tahun 2003. Semua isi portfolio ada di desktop.",
     },
     description: {
-      en: "Dark editorial: thin type, blue engraved art, slow motion.",
-      id: "Editorial gelap: tipografi tipis, art engraving biru, gerak pelan.",
+      en: "Boot screen, desktop icons, draggable windows, Start menu and taskbar.",
+      id: "Boot screen, ikon desktop, jendela yang bisa digeser, Start menu, dan taskbar.",
     },
     status: "ready",
-    controls: { en: "Scroll", id: "Scroll" },
-    switcher: "bottom-right",
+    controls: { en: "Double-click & drag", id: "Double-click & geser" },
+    switcher: "none",
+    crawlSummary: true,
     preview: {
-      background: "#06052a",
-      foreground: "#ececf6",
-      accent: "#2a22ff",
+      background: "#245edb",
+      foreground: "#ffffff",
+      accent: "#3a9a2f",
     },
   },
   {
-    id: "multiverse",
-    name: "Multiverse",
+    id: "sasuke",
+    name: "Sasuke",
     tagline: {
-      en: "Spider-Verse style magenta and cyan neon, still sharp and clean.",
-      id: "Neon magenta dan cyan ala Spider-Verse, tetap tajam dan rapi.",
+      en: "Night over Konoha, a Sharingan eye and a murder of crows.",
+      id: "Malam di Konoha, mata Sharingan, dan kawanan gagak.",
     },
     description: {
-      en: "Dark editorial with a neon portal, halftone and magenta-cyan misprints.",
-      id: "Editorial gelap dengan portal neon, halftone, dan cetak meleset magenta-cyan.",
+      en: "A long cinematic scroll. Crows open the page, chidori sparks on the main button.",
+      id: "Scroll panjang yang sinematik. Gagak membuka halaman, chidori menyala di tombol utama.",
     },
     status: "ready",
-    controls: { en: "Scroll", id: "Scroll" },
+    controls: { en: "Scroll & click", id: "Scroll & klik" },
     switcher: "bottom-right",
     preview: {
-      background: "#07040f",
-      foreground: "#f4f0ff",
-      accent: "#ff2bd6",
+      background: "#07051a",
+      foreground: "#f4f1ff",
+      accent: "#a058e0",
     },
   },
 ] as const satisfies readonly ThemeMeta[];
